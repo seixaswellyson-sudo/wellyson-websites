@@ -60,3 +60,10 @@ Audio in ref 3: voice-over in PT-BR, a soft music bed, and soft UI sounds on alm
 - intro-v2-preview.mp4: first cut of the new intro (16 s, 1920x1080, SFX stem mixed in).
 - sfx/intro-v2-sfx-stem.mp3: SFX stem alone.
 - intro-v2-source.html.txt: editable HyperFrames/GSAP source (render: `hyperframes render . --fps 30`).
+
+## 7. Changelog
+
+- v2b (Dec 4, 2026): removed "6 sites. 6 styles." (he builds any style). New proof scene: search "dentist near me", 2 competitors with websites and "Your business: No website", then a real screenshot of the source page zooms into the sentence and a yellow highlighter swipes behind the stat. Small source label: dreamhost.com, Local Business Trust Index 2026.
+  - Source: https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/ (Jan 6, 2026, survey of 1,200+ US consumers): "39% report they have declined to visit or buy from a business specifically because it lacked a website; a figure that rises to 45% among consumers ages 18-44."
+  - Rule: stats only from a real, citable source, shown on screen with its source.
+  - SFX on hold: he's sending his own UI sound file/repo to use instead of uisfx.
