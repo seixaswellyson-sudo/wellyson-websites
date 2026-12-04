@@ -51,6 +51,12 @@ box-shadow:inset -14px -18px 30px rgba(60,12,0,.55),inset 8px 10px 22px rgba(255
 @media(max-width:700px){.hx1{display:none!important}.ball.b1{width:40px;height:40px;right:6%;top:80px}.ball.b2,.ball.b3{display:none}}
 
 .vid{z-index:4}
+a[data-t^="book-"] .dot{background:#22c55e!important;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:gp 2s infinite;transition:background .3s}
+a[data-t^="book-"]:before{background:#22c55e!important}
+a[data-t^="book-"]:hover{color:#030303!important}
+a[data-t^="book-"]:hover:before{transform:translateY(0)!important}
+a[data-t^="book-"]:hover .dot{background:#052e16!important;animation:none}
+@keyframes gp{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .stat b.ww{font-size:clamp(30px,3.3vw,46px);line-height:.98;letter-spacing:-.035em}
 @media(max-width:520px){.stat{padding-left:18px!important;padding-right:14px!important}.stat b.ww{font-size:6.1vw}}
 /* liquid glass nav */
