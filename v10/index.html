@@ -38,6 +38,8 @@ html,body{overflow-x:clip}.grain{inset:0!important;width:100%;height:100%}
 .hxbig,.hx3,.hx4,.hx5,.band{display:none!important}
 .card:after,.get .glow{display:none!important}
 .vid{box-shadow:0 30px 80px rgba(0,0,0,.6)!important}
+.vid{background:#fff!important;max-width:100%}.vid video{object-fit:contain!important;background:#fff;width:100%!important;height:100%!important}
+@media(max-width:700px){.vid{width:100%!important;margin-left:0!important;margin-right:0!important}}
 .ball{position:absolute;border-radius:50%;pointer-events:none;z-index:1;will-change:transform;
 background:radial-gradient(circle at 32% 28%,#ffd2b0 0,#ff9a5e 14%,#ee6a33 42%,#b4400f 72%,#4a1503 100%);
 box-shadow:inset -14px -18px 30px rgba(60,12,0,.55),inset 8px 10px 22px rgba(255,200,150,.35)}
@@ -164,6 +166,7 @@ addEventListener("pointerdown",function(e){for(var i=0;i<10;i++){var d=document.
 })();
 </script><script>(function(){if(!window.gsap)return;var hero=document.querySelector(".hero");if(!hero)return;
 var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+if(!fine){gsap.killTweensOf('.vid');gsap.killTweensOf('.vid video');gsap.set('.vid,.vid video',{clearProps:'transform,opacity'})}
 var bs=[["b1",1],["b2",1.6],["b3",2.2]].map(function(a){var d=document.createElement("div");d.className="ball "+a[0];hero.insertBefore(d,hero.firstChild);return[d,a[1]]});
 bs.forEach(function(p,i){var d=p[0];gsap.fromTo(d,{scale:0,y:-300,opacity:0},{scale:1,y:0,opacity:1,duration:1.6,delay:1.6+i*.25,ease:"bounce.out",onComplete:function(){gsap.to(d,{y:(i%2?18:-22),duration:3.2+i,yoyo:true,repeat:-1,ease:"sine.inOut"})}});
 gsap.to(d,{yPercent:-60*p[1],xPercent:(i%2?-30:30),ease:"none",scrollTrigger:{trigger:hero,start:"top top",end:"bottom top",scrub:.6}})});
