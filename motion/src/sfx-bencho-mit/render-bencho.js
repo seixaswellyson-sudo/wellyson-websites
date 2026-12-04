@@ -1,0 +1,7 @@
+const p=require('/tmp/openmotion/node_modules/puppeteer-core');const fs=require('fs');
+(async()=>{const b=await p.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
+const pg=await b.newPage();await pg.setContent('<html></html>');await pg.addScriptTag({content:fs.readFileSync('b.js','utf8')});
+const out=await pg.evaluate(async()=>{const r={};for(const n of B.SOUND_NAMES){const notes=B.SOUNDS[n];let end=0;for(const x of notes)end=Math.max(end,((x.at||0)+x.ms)/1000);const sr=48000;const c=new OfflineAudioContext(1,Math.ceil((end+0.1)*sr),sr);B.schedule(c,notes,0.005,1,1);const buf=await c.startRendering();const d=buf.getChannelData(0);let m=0;for(const v of d)m=Math.max(m,Math.abs(v));const k=m>0?0.89/m:1;const i16=new Int16Array(d.length);for(let i=0;i<d.length;i++)i16[i]=Math.max(-32767,Math.min(32767,d[i]*k*32767));r[n]=Array.from(new Uint8Array(i16.buffer));}return r;});
+fs.mkdirSync('wav',{recursive:true});
+for(const [n,bytes] of Object.entries(out)){const data=Buffer.from(bytes);const h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(36+data.length,4);h.write('WAVE',8);h.write('fmt ',12);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(1,22);h.writeUInt32LE(48000,24);h.writeUInt32LE(96000,28);h.writeUInt16LE(2,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(data.length,40);fs.writeFileSync('wav/bencho-'+n+'.wav',Buffer.concat([h,data]));}
+await b.close();console.log(Object.keys(out).length)})();

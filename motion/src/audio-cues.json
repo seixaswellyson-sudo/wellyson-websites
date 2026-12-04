@@ -1,0 +1,321 @@
+{
+ "duration_s": 17.7,
+ "note": "Cue map of the v2c-v2e preview stem. Sound names are cut-outs from his reference reels (set 2): license unknown, NOT in this repo. For a public cut, swap each name for a free sound (sfx-bencho-mit/ is MIT, uisfx is CC0). Mix: ffmpeg adelay + volume per cue, amix normalize=0, alimiter 0.89.",
+ "cues": [
+  {
+   "t": 0.05,
+   "sound": "r5-pop",
+   "gain": 0.7
+  },
+  {
+   "t": 0.4,
+   "sound": "r2-whoosh-ui-dissolve",
+   "gain": 0.45
+  },
+  {
+   "t": 0.78,
+   "sound": "r2-click-ui-button",
+   "gain": 0.75
+  },
+  {
+   "t": 1.48,
+   "sound": "r2-whoosh-ui-dissolve",
+   "gain": 0.3
+  },
+  {
+   "t": 1.72,
+   "sound": "r5-pop",
+   "gain": 0.6
+  },
+  {
+   "t": 1.85,
+   "sound": "r2-notification",
+   "gain": 0.55
+  },
+  {
+   "t": 2.25,
+   "sound": "r5-toggle-click",
+   "gain": 0.35
+  },
+  {
+   "t": 2.32,
+   "sound": "r5-toggle-click",
+   "gain": 0.35
+  },
+  {
+   "t": 2.39,
+   "sound": "r5-toggle-click",
+   "gain": 0.35
+  },
+  {
+   "t": 2.46,
+   "sound": "r5-toggle-click",
+   "gain": 0.35
+  },
+  {
+   "t": 2.5300000000000002,
+   "sound": "r5-toggle-click",
+   "gain": 0.35
+  },
+  {
+   "t": 2.6,
+   "sound": "r2-whoosh-ui-dissolve",
+   "gain": 0.4
+  },
+  {
+   "t": 3.2,
+   "sound": "r3-whoosh-cyber-shift",
+   "gain": 0.45
+  },
+  {
+   "t": 3.5,
+   "sound": "r5-pop",
+   "gain": 0.6
+  },
+  {
+   "t": 3.72,
+   "sound": "r2-click-ui-button",
+   "gain": 0.8
+  },
+  {
+   "t": 3.88,
+   "sound": "r2-whoosh-ui-dissolve",
+   "gain": 0.4
+  },
+  {
+   "t": 4.4,
+   "sound": "r3-whoosh-text-in",
+   "gain": 0.45
+  },
+  {
+   "t": 4.62,
+   "sound": "r2-menu-open",
+   "gain": 0.6
+  },
+  {
+   "t": 4.8,
+   "sound": "r5-type-key-1",
+   "gain": 0.5
+  },
+  {
+   "t": 4.865,
+   "sound": "r5-type-key-2",
+   "gain": 0.5
+  },
+  {
+   "t": 4.93,
+   "sound": "r5-type-key-3",
+   "gain": 0.5
+  },
+  {
+   "t": 4.995,
+   "sound": "r5-type-key-1",
+   "gain": 0.5
+  },
+  {
+   "t": 5.06,
+   "sound": "r5-type-key-2",
+   "gain": 0.5
+  },
+  {
+   "t": 5.125,
+   "sound": "r5-type-key-3",
+   "gain": 0.5
+  },
+  {
+   "t": 5.1899999999999995,
+   "sound": "r5-type-key-1",
+   "gain": 0.5
+  },
+  {
+   "t": 5.255,
+   "sound": "r5-type-key-2",
+   "gain": 0.5
+  },
+  {
+   "t": 5.32,
+   "sound": "r5-type-key-3",
+   "gain": 0.5
+  },
+  {
+   "t": 5.385,
+   "sound": "r5-type-key-1",
+   "gain": 0.5
+  },
+  {
+   "t": 5.45,
+   "sound": "r5-type-key-2",
+   "gain": 0.5
+  },
+  {
+   "t": 5.515,
+   "sound": "r5-type-key-3",
+   "gain": 0.5
+  },
+  {
+   "t": 5.58,
+   "sound": "r5-type-key-1",
+   "gain": 0.5
+  },
+  {
+   "t": 5.62,
+   "sound": "r5-slide-unlock",
+   "gain": 0.4
+  },
+  {
+   "t": 5.95,
+   "sound": "r2-whoosh-ui-dissolve",
+   "gain": 0.45
+  },
+  {
+   "t": 6.6,
+   "sound": "r2-menu-open",
+   "gain": 0.5
+  },
+  {
+   "t": 7.15,
+   "sound": "r5-toggle-click",
+   "gain": 0.8
+  },
+  {
+   "t": 7.42,
+   "sound": "r5-toggle-click",
+   "gain": 0.8
+  },
+  {
+   "t": 7.69,
+   "sound": "r5-toggle-click",
+   "gain": 0.8
+  },
+  {
+   "t": 7.960000000000001,
+   "sound": "r5-toggle-click",
+   "gain": 0.8
+  },
+  {
+   "t": 8.45,
+   "sound": "r3-whoosh-warp-alienated",
+   "gain": 0.4
+  },
+  {
+   "t": 8.75,
+   "sound": "r2-menu-open",
+   "gain": 0.55
+  },
+  {
+   "t": 8.95,
+   "sound": "r5-type-key-1",
+   "gain": 0.5
+  },
+  {
+   "t": 9.02,
+   "sound": "r5-type-key-2",
+   "gain": 0.5
+  },
+  {
+   "t": 9.09,
+   "sound": "r5-type-key-3",
+   "gain": 0.5
+  },
+  {
+   "t": 9.16,
+   "sound": "r5-type-key-1",
+   "gain": 0.5
+  },
+  {
+   "t": 9.229999999999999,
+   "sound": "r5-type-key-2",
+   "gain": 0.5
+  },
+  {
+   "t": 9.299999999999999,
+   "sound": "r5-type-key-3",
+   "gain": 0.5
+  },
+  {
+   "t": 9.4,
+   "sound": "r5-slide-unlock",
+   "gain": 0.45
+  },
+  {
+   "t": 9.5,
+   "sound": "r5-pop",
+   "gain": 0.4
+  },
+  {
+   "t": 9.6,
+   "sound": "r5-pop",
+   "gain": 0.4
+  },
+  {
+   "t": 9.75,
+   "sound": "r2-error-failure",
+   "gain": 0.55
+  },
+  {
+   "t": 10.05,
+   "sound": "r3-whoosh-text-in",
+   "gain": 0.5
+  },
+  {
+   "t": 10.55,
+   "sound": "r2-data-load",
+   "gain": 0.45
+  },
+  {
+   "t": 11.5,
+   "sound": "r3-texture-ripple-2",
+   "gain": 0.35
+  },
+  {
+   "t": 11.5,
+   "sound": "r5-slide-unlock",
+   "gain": 0.55
+  },
+  {
+   "t": 12.7,
+   "sound": "r3-whoosh-cyber-shift",
+   "gain": 0.4
+  },
+  {
+   "t": 13.25,
+   "sound": "r5-pop",
+   "gain": 0.6
+  },
+  {
+   "t": 13.55,
+   "sound": "r2-menu-open",
+   "gain": 0.3
+  },
+  {
+   "t": 14.05,
+   "sound": "r5-toggle-click",
+   "gain": 0.85
+  },
+  {
+   "t": 14.15,
+   "sound": "r2-click-ui-button",
+   "gain": 0.7
+  },
+  {
+   "t": 14.5,
+   "sound": "r2-notification",
+   "gain": 0.5
+  },
+  {
+   "t": 15.1,
+   "sound": "r3-whoosh-warp-alienated",
+   "gain": 0.45
+  },
+  {
+   "t": 15.45,
+   "sound": "r3-impact-cinestrike",
+   "gain": 0.55
+  },
+  {
+   "t": 16.15,
+   "sound": "r5-pop",
+   "gain": 0.55
+  }
+ ]
+}
