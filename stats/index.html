@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio Analytics | Mission Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050506;--p:#0d0e10;--p2:#121317;--l:#1d1f24;--t:#e9e9ea;--m:#7d808a;--g:#22e07a;--r:#ff3b4f;--a:#ffb020}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif;padding:22px;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 0,rgba(34,224,122,.07),transparent 40%),radial-gradient(circle at 90% 100%,rgba(255,59,79,.07),transparent 40%);pointer-events:none}
+.mono{font-family:'JetBrains Mono',monospace}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap;position:relative}
+h1{font-size:20px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+h1 i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);animation:b 1.6s infinite}
+@keyframes b{50%{opacity:.3}}
+.meta{font-size:12px;color:var(--m)}
+.meta a{color:var(--g)}
+select{background:var(--p2);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:6px 10px;font:600 12px Inter}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px;position:relative}
+.k{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:16px}
+.k .lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--m);font-weight:600}
+.k .val{font:700 30px 'JetBrains Mono',monospace;margin-top:8px}
+.k .sub{font-size:12px;color:var(--m);margin-top:4px}
+.g{color:var(--g)}.r{color:var(--r)}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;position:relative}
+.box{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:16px;min-height:240px}
+.box h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--m);font-weight:700;margin-bottom:12px}
+.span2{grid-column:span 2}.span3{grid-column:span 3}
+canvas{width:100%!important}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--l);text-align:left}
+th{color:var(--m);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.bar{height:6px;background:var(--l);border-radius:3px;overflow:hidden;margin-top:4px}.bar b{display:block;height:100%;background:var(--g)}
+.empty{color:var(--m);font-size:13px;padding:20px 0}
+.err{background:rgba(255,59,79,.1);border:1px solid var(--r);color:var(--r);padding:12px;border-radius:10px;margin-bottom:12px;display:none}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.span2,.span3{grid-column:auto}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}body{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1><i></i>PORTFOLIO ANALYTICS</h1>
+  <div class="meta">Site <select id="site"><option value="/wellyson-websites/">/wellyson-websites/</option><option value="">All tracked sites</option></select> &nbsp; Updated <span id="upd" class="mono">-</span> &nbsp; Auto refresh 60 s</div>
+</header>
+<div class="err" id="err">Could not load stats. Retrying in 60 s.</div>
+<div class="kpis">
+  <div class="k"><div class="lab">Page views</div><div class="val" id="k-views">-</div><div class="sub">Today <span id="k-tv" class="g">-</span></div></div>
+  <div class="k"><div class="lab">Unique visitors</div><div class="val" id="k-vis">-</div><div class="sub">Today <span id="k-tvis" class="g">-</span></div></div>
+  <div class="k"><div class="lab">Avg time on page</div><div class="val" id="k-time">-</div><div class="sub">Sessions <span id="k-ses">-</span></div></div>
+  <div class="k"><div class="lab">Avg scroll depth</div><div class="val" id="k-scroll">-</div><div class="sub">of the page</div></div>
+  <div class="k"><div class="lab">Book a call clicks</div><div class="val g" id="k-book">-</div><div class="sub">Card clicks <span id="k-card">-</span></div></div>
+  <div class="k"><div class="lab">WhatsApp clicks</div><div class="val g" id="k-wa">-</div><div class="sub">Click rate <span id="k-ctr">-</span></div></div>
+</div>
+<div class="grid">
+  <div class="box span2"><h2>Last 30 days</h2><canvas id="c-series" height="110"></canvas></div>
+  <div class="box"><h2>Devices</h2><canvas id="c-dev" height="200"></canvas></div>
+  <div class="box"><h2>Site card clicks</h2><canvas id="c-cards" height="220"></canvas></div>
+  <div class="box"><h2>Referrers</h2><div id="t-ref"></div></div>
+  <div class="box"><h2>Browsers</h2><canvas id="c-br" height="200"></canvas></div>
+  <div class="box"><h2>All clicks</h2><div id="t-clicks"></div></div>
+  <div class="box"><h2>Campaigns (UTM)</h2><div id="t-utm"></div></div>
+  <div class="box"><h2>Tracked sites</h2><div id="t-sites"></div></div>
+  <div class="box span3"><h2>Recent activity</h2><div id="t-recent"></div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+var EP='https://script.google.com/macros/s/AKfycbyKsX5S2OYl6XH4rpA4my4x7F_NUV2X4Il7Wj0uR0hZZ-ZdCrS1qdVVDeHOwMf-J19mkQ/exec';
+var G='#22e07a',R='#ff3b4f',A='#ffb020',M='#7d808a',L='#1d1f24';
+Chart.defaults.color=M;Chart.defaults.borderColor=L;Chart.defaults.font.family='Inter';
+var charts={};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(s){s=+s||0;var m=Math.floor(s/60);return m?m+'m '+(s%60)+'s':s+'s'}
+function table(id,rows,cols){
+  var el=document.getElementById(id);
+  if(!rows||!rows.length){el.innerHTML='<div class="empty">No data yet</div>';return}
+  var max=Math.max.apply(null,rows.map(function(r){return r.n}));
+  el.innerHTML='<table>'+rows.map(function(r){return '<tr><td>'+esc(r.k)+'<div class="bar"><b style="width:'+(r.n/max*100)+'%"></b></div></td><td class="mono" style="text-align:right">'+r.n+'</td></tr>'}).join('')+'</table>';
+}
+function chart(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),cfg)}
+function load(){
+  var site=document.getElementById('site').value;
+  fetch(EP+'?a=stats&site='+encodeURIComponent(site)).then(function(r){return r.json()}).then(function(d){
+    document.getElementById('err').style.display='none';
+    var t=d.totals||{};
+    document.getElementById('upd').textContent=d.updated||'-';
+    document.getElementById('k-views').textContent=t.views;
+    document.getElementById('k-tv').textContent=t.todayViews;
+    document.getElementById('k-vis').textContent=t.visitors;
+    document.getElementById('k-tvis').textContent=t.todayVisitors;
+    document.getElementById('k-time').textContent=fmt(t.avgSecs);
+    document.getElementById('k-ses').textContent=t.sessions;
+    document.getElementById('k-scroll').textContent=(t.avgScroll||0)+'%';
+    document.getElementById('k-book').textContent=t.bookClicks;
+    document.getElementById('k-card').textContent=t.cardClicks;
+    document.getElementById('k-wa').textContent=t.waClicks;
+    var ctr=t.views?Math.round((t.bookClicks+t.waClicks+t.cardClicks)/t.views*100):0;
+    var ce=document.getElementById('k-ctr');ce.textContent=ctr+'%';ce.className=ctr>0?'g':'r';
+    var s=d.series||[];
+    chart('c-series',{type:'line',data:{labels:s.map(function(x){return x.d.slice(5)}),datasets:[
+      {label:'Views',data:s.map(function(x){return x.views}),borderColor:G,backgroundColor:'rgba(34,224,122,.12)',fill:true,tension:.35,pointRadius:0},
+      {label:'Visitors',data:s.map(function(x){return x.visitors}),borderColor:A,tension:.35,pointRadius:0},
+      {label:'Clicks',data:s.map(function(x){return x.clicks}),borderColor:R,tension:.35,pointRadius:0}]},
+      options:{plugins:{legend:{labels:{boxWidth:10}}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+    var dv=d.devices||[];
+    chart('c-dev',{type:'doughnut',data:{labels:dv.map(function(x){return x.k}),datasets:[{data:dv.map(function(x){return x.n}),backgroundColor:[G,R,A,M],borderWidth:0}]},options:{cutout:'70%',plugins:{legend:{position:'bottom',labels:{boxWidth:10}}}}});
+    var br=d.browsers||[];
+    chart('c-br',{type:'doughnut',data:{labels:br.map(function(x){return x.k}),datasets:[{data:br.map(function(x){return x.n}),backgroundColor:[G,A,R,'#4da3ff',M,'#a46bff'],borderWidth:0}]},options:{cutout:'70%',plugins:{legend:{position:'bottom',labels:{boxWidth:10}}}}});
+    var cards=(d.clicks||[]).filter(function(c){return c.k.indexOf('card:')===0});
+    chart('c-cards',{type:'bar',data:{labels:cards.map(function(c){return c.k.slice(5).replace(/-(site|demo|sample)$/,'')}),datasets:[{data:cards.map(function(c){return c.n}),backgroundColor:G,borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0}}}}});
+    table('t-ref',d.referrers);table('t-clicks',d.clicks);table('t-utm',d.utm);table('t-sites',d.sites);
+    var rc=d.recent||[],el=document.getElementById('t-recent');
+    el.innerHTML=rc.length?'<table><tr><th>Time</th><th>Event</th><th>Target</th><th>Referrer</th><th>Device</th><th>Secs</th></tr>'+rc.map(function(r){return '<tr><td class="mono">'+esc(r.t)+'</td><td class="'+(r.e==='click'?'g':'')+'">'+esc(r.e)+'</td><td>'+esc(r.target)+'</td><td>'+esc(r.ref)+'</td><td>'+esc(r.device)+'</td><td class="mono">'+esc(r.secs)+'</td></tr>'}).join('')+'</table>':'<div class="empty">No data yet</div>';
+  }).catch(function(){document.getElementById('err').style.display='block'});
+}
+document.getElementById('site').addEventListener('change',load);
+load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>
