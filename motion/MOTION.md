@@ -67,3 +67,33 @@ Audio in ref 3: voice-over in PT-BR, a soft music bed, and soft UI sounds on alm
   - Source: https://www.dreamhost.com/blog/dreamhost-2026-local-business-trust-index/ (Jan 6, 2026, survey of 1,200+ US consumers): "39% report they have declined to visit or buy from a business specifically because it lacked a website; a figure that rises to 45% among consumers ages 18-44."
   - Rule: stats only from a real, citable source, shown on screen with its source.
   - SFX on hold: he's sending his own UI sound file/repo to use instead of uisfx.
+
+## 8. Sound + motion references, set 2 (sent Dec 4, 2026, 15:15)
+
+| # | Link | What it shows |
+|---|------|---------------|
+| 1 | https://www.instagram.com/reel/DZxbERts4FI/ | "SFX Timeline": food-delivery app screens animating on a phone (logo, map, order, payment success) with the SFX timeline shown below. Every UI change gets its own short sound. |
+| 2 | https://www.instagram.com/reel/DYXZSJJOIaZ/ | "Essential SFX for your UI Designs": labelled one-shots (Notification, UI Button, UI Dissolve, Data Load, Digital Burst, UI Menu, Failure, System Alert) on a scrolling waveform strip. |
+| 3 | https://www.instagram.com/reel/DfG3B45x5nR/ | "Sound Effects UIMOTION": darker cinematic UI sounds (Ripple textures, Alienated warps, Basscrack, Cyber shift, Distortion Glitch, CineStrike) with orange waveforms. |
+| 4 | https://www.instagram.com/reel/DehO5gjSPgM/ | Playful 3D glossy UI (jelly blobs, glass icons over pink clouds, "All in one folder"). Bouncy squash-and-stretch motion with a music bed. |
+| 5 | https://www.instagram.com/reel/DNc_LUwBrTn/ | Labelled micro-interactions on white: Pop (chat bubble), Click (toggle), Keyboard (keys), Slide (padlock), Counter (rolling numbers), then a kinetic "COMMENT SFX" type smear. |
+| 6 | https://www.instagram.com/reel/Df28ijgS5Zy/ | Ref #3 (Djam) playing on a monitor, filmed. Same edit and audio as ref #3. |
+| 7 | https://www.instagram.com/reel/Ddaho8KMYB5/ | "Final render vs Designed SFX": a ChatGPT-style prompt box typing, with the SFX session in a DAW below. Shows how dense the sound design is (typing ticks, whooshes, logo hit). |
+| 8 | https://www.instagram.com/reel/DY0J4vJNY3p/ | "50+ UI sound": pack demo, short UI one-shots played in sequence under a lamp-lit scene. |
+| 9 | https://www.instagram.com/reel/DgIIersoWAq/ | "UIWAVE" (Dune themed): heavy cinematic sound design (Sand Shift, Storm Wall, Ground Pulse, Shield Flicker, Rotor Pulse, Worm Rise). |
+
+### Sound style taken from set 2
+- Every visible UI event gets one short, dry one-shot (30 to 300 ms): pop for bubbles/pills, a soft click for toggles and buttons, one key tick per typed character burst, a slide/unlock for things that slide in.
+- Scene changes use a short airy whoosh or a "dissolve"; big moments (logo, end card) get one low cinematic hit (CineStrike / Basscrack style).
+- Errors get a short descending "failure" tone. Data/progress gets a quick digital "data load" sweep.
+- Sounds sit tight on the frame (no lag), with almost no reverb. The cinematic layer stays quieter than the clicks.
+
+### Motion ideas from set 2
+- Phone-screen app flows where each screen state changes on a sound (reel 1).
+- Labelled showcase strip: a waveform track scrolling under a fixed playhead (reels 2, 3, 9).
+- Glossy 3D jelly objects with squash-and-stretch (reel 4).
+- Kinetic type smear for the CTA word (reel 5).
+
+### SFX library
+42 one-shots were cut from reels 2, 3, 5 and 8 and named by type (notification, click-ui-button, whoosh-ui-dissolve, data-load, burst-digital, menu-open, error-failure, alert-system, texture-ripple, whoosh-warp, impact-basscrack, whoosh-cyber-shift, glitch-distortion, impact-cinestrike, pop, toggle-click, type-key 1-3, slide-unlock, counter-roll, ui-01..17).
+They are NOT published here. They come from other creators' paid / comment-gated packs, so their license is unknown. Use them for previews only until we have the original packs or a confirmed license.
