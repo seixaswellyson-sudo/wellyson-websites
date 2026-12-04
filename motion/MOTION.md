@@ -97,3 +97,26 @@ Audio in ref 3: voice-over in PT-BR, a soft music bed, and soft UI sounds on alm
 ### SFX library
 42 one-shots were cut from reels 2, 3, 5 and 8 and named by type (notification, click-ui-button, whoosh-ui-dissolve, data-load, burst-digital, menu-open, error-failure, alert-system, texture-ripple, whoosh-warp, impact-basscrack, whoosh-cyber-shift, glitch-distortion, impact-cinestrike, pop, toggle-click, type-key 1-3, slide-unlock, counter-roll, ui-01..17).
 They are NOT published here. They come from other creators' paid / comment-gated packs, so their license is unknown. Use them for previews only until we have the original packs or a confirmed license.
+
+## 9. "Sfx Ui" references, set 3 (sent Dec 4, 2026, 15:24-15:26)
+
+He said to pay special attention to the first 5. Reel 5 points to UI sound libraries, so those sites are the source for the public SFX.
+
+| # | Link | What it shows | What we take |
+|---|------|---------------|--------------|
+| 1 | https://www.instagram.com/reel/DeMhrKNk1Ea/ | "Premium UI Sound Effects": deep red-to-black gradient, glowing neon headline (thin italic + bold glow), white rounded timeline card with waveform clips under a playhead. | Text glow / bloom on headlines, dark gradient vignette, waveform-card motif. |
+| 2 | https://www.instagram.com/reel/DasPM5kzmxc/ | Clean white chat-app UI (file icons, contacts, "Everything together", "Private when it matters") with a labelled SFX list (UI Button, Notification, Whoosh, Bubble Effect, Pop, Hitech GUI, Sci-Fi Game UI). | One sound per UI change; typed headline with a highlight sweep on the last word; airy white cards. |
+| 3 | https://www.instagram.com/reel/DZITvtzEmzM/ | "90% of Video Editors ignore these UI sounds": deep blue neon, glowing waveform chips crossing a white playhead, labels (UI typing, UI ping, UI click, message, digital data, confirm, notification, camera flash, minimal pop, paper flip, tactile click). | Glowing chips and outer glow; label swap on every cue. Our version uses orange glow on black. |
+| 4 | https://www.instagram.com/reel/Dc1AHDotwvU/ | "Essential SFX for your UI Designs": light grey grid timeline, black waveform pills, blue playhead, soft vignette. | Grid backgrounds, pill clips, constant horizontal flow. |
+| 5 | https://www.instagram.com/reel/Df5gxUGoMH0/ | "Your website needs SOUND": talking head presenting 3 UI sound sites: Bencho (bencho.dev, clicks + notifications), uisfx (uisfx.com, 900+ free sounds, 12 styles) and TypeUI (typeui.sh/ui-sounds, buttons/toggles/modals, each one playable live). | Sound sources. Licenses checked: Bencho free sounds = MIT (https://bencho.dev/licence), uisfx audio = CC0 (https://github.com/romainsimon/uisfx/blob/main/LICENSE-AUDIO), TypeUI sounds = covered by the TypeUI EULA (https://www.typeui.sh/license), so not used. |
+| 6-9 | DffDpWQCUGe, DehbZoHCNJL, DdiviiPSojo, DejlQL6BYFG | Not reviewed (frame review blocked on our side). | - |
+| 10 | https://www.instagram.com/reel/DclQoVdyCKy/ ("Mais UI", 15:26) | Soft white satin background with a faint dot grid, teal glowing waveform clips on two tracks under a black playhead, labels (Phone typing, Button, Click 07/08/09-10, Click Digital 1-3, Zoom 3). | Satin/soft-light backgrounds, glowing clips, label per cue; "Zoom" whoosh on camera pushes. |
+
+### Rules from his 15:25 voice note
+- Colors: keep the refs' palette feel (deep gradient backgrounds, bloom) but only black, orange and white.
+- Glow: soft glow on letters and key elements (premium look).
+- Transitions: more dynamic and varied. Alternate directions (left then right, up then down), and keep some elements alive across a cut so they flow into the next scene.
+- Always re-check the reels before each new cut.
+
+### Public SFX
+The public cut uses only Bencho free sounds (MIT, rendered from bencho/sounds/sounds.ts with an OfflineAudioContext) and, where needed, uisfx (CC0). Reel cut-outs stay preview-only.
