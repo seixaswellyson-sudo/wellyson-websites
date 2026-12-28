@@ -21,20 +21,38 @@ html,body{background:var(--ink);color:#fff;font-family:var(--sans);-webkit-font-
 .hero .art{
   position:absolute;inset:-2% -2% 0;z-index:-2;
   background:url('hero-art.jpg') center top/cover no-repeat;
-  animation:breathe 22s ease-in-out infinite alternate;
   will-change:transform;
 }
-@keyframes breathe{from{transform:scale(1.02)}to{transform:scale(1.075)}}
+
 .hero::before{ /* topo escuro pro menu + área do título sem glare */
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(3,3,3,.92) 0%,rgba(3,3,3,.55) 7%,rgba(3,3,3,.18) 15%,rgba(3,3,3,0) 24%),
     radial-gradient(95% 85% at 4% 58%,rgba(3,3,3,.80) 0%,rgba(3,3,3,.45) 45%,rgba(3,3,3,0) 72%);
 }
 .hero::after{ /* garante contraste do texto na metade de baixo */
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(3,3,3,0) 42%,rgba(3,3,3,.45) 66%,rgba(3,3,3,.88) 100%);
 }
+
+/* ---------- camadas vivas (raios, luz, estrelas) ---------- */
+.hero .rays{position:absolute;left:50%;top:38%;width:175vmax;height:175vmax;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,96,64,.085) 0deg 1.5deg,rgba(255,96,64,0) 1.5deg 9deg);
+  -webkit-mask-image:radial-gradient(closest-side,rgba(0,0,0,.95) 8%,rgba(0,0,0,.5) 34%,transparent 68%);
+  mask-image:radial-gradient(closest-side,rgba(0,0,0,.95) 8%,rgba(0,0,0,.5) 34%,transparent 68%);
+  filter:blur(7px) saturate(120%);mix-blend-mode:screen;opacity:.40;animation:spin 70s linear infinite}
+.hero .rays.b{background:repeating-conic-gradient(from 9deg at 50% 50%,rgba(255,170,130,.055) 0deg .9deg,rgba(255,170,130,0) .9deg 15deg);
+  filter:blur(14px);opacity:.26;animation:spin 46s linear infinite reverse}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero .bloom{position:absolute;left:50%;top:26%;width:130vmax;height:130vmax;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,72,46,.18),rgba(255,38,24,.06) 40%,transparent 66%);
+  mix-blend-mode:screen;filter:blur(26px);animation:bloom 6.5s ease-in-out infinite alternate}
+@keyframes bloom{from{opacity:.40;transform:translate(-50%,-50%) scale(.95)}to{opacity:.85;transform:translate(-50%,-50%) scale(1.09)}}
+.hero .stars{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.9}
+@media (prefers-reduced-motion:reduce){
+  .hero .rays,.hero .rays.b,.hero .bloom{animation:none}
+}
+
 .wrap{width:min(1180px,92vw);margin:0 auto}
 
 /* ---------- nav ---------- */
@@ -141,6 +159,10 @@ h1 .dot{color:var(--red)}
 <body>
 <section class="hero">
   <div class="art"></div>
+  <div class="bloom"></div>
+  <div class="rays"></div>
+  <div class="rays b"></div>
+  <canvas class="stars"></canvas>
   <div class="wrap">
     <header class="bar">
       <a class="brand" href="https://seixaswellyson-sudo.github.io/wellyson-websites/">Wellyson Seixas<i></i></a>
@@ -172,6 +194,39 @@ h1 .dot{color:var(--red)}
 </section>
 
 <script>
+
+(function(){
+  var cv=document.querySelector('.stars'), hero=document.querySelector('.hero');
+  if(!cv) return;
+  var ctx=cv.getContext('2d'), dpr=Math.min(devicePixelRatio||1,2), W=0,H=0, stars=[], reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    W=hero.clientWidth; H=hero.clientHeight;
+    cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(W*H/16000); stars=[];
+    for(var i=0;i<n;i++) stars.push({
+      x:Math.random()*W, y:Math.random()*H*0.92,
+      r:Math.random()*1.5+0.35, a:Math.random()*0.55+0.25,
+      s:Math.random()*0.0022+0.0007, p:Math.random()*6.283, vy:Math.random()*0.10+0.03
+    });
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var st=stars[i], tw=0.55+0.45*Math.sin(t*st.s+st.p);
+      var al=st.a*tw;
+      ctx.beginPath();
+      ctx.fillStyle='rgba(255,'+(215+Math.round(40*tw))+','+(205+Math.round(40*tw))+','+al.toFixed(3)+')';
+      ctx.arc(st.x,st.y,st.r,0,6.283); ctx.fill();
+      if(st.r>1.25){ ctx.fillStyle='rgba(255,120,90,'+(al*0.25).toFixed(3)+')'; ctx.beginPath(); ctx.arc(st.x,st.y,st.r*3.2,0,6.283); ctx.fill(); }
+      if(!reduce){ st.y-=st.vy; if(st.y<-4){ st.y=H*0.92; st.x=Math.random()*W; } }
+    }
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size);
+  if(reduce){ draw(0); } else { requestAnimationFrame(draw); }
+})();
+
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function splitWords(el){
@@ -201,6 +256,7 @@ h1 .dot{color:var(--red)}
   var h1 = document.querySelector('.split');
   if(h1){ splitWords(h1); }
   var items = document.querySelectorAll('.rv, .split');
+  if(location.search.indexOf('still')>-1){ items.forEach(function(el){ el.classList.add('on'); }); }
   if(reduce){ items.forEach(function(el){ el.classList.add('on'); }); return; }
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
