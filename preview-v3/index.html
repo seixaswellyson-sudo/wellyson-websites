@@ -40,19 +40,29 @@ html,body{background:var(--ink);color:#fff;font-family:var(--sans);-webkit-font-
   background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,96,64,.085) 0deg 1.5deg,rgba(255,96,64,0) 1.5deg 9deg);
   -webkit-mask-image:radial-gradient(closest-side,rgba(0,0,0,.95) 8%,rgba(0,0,0,.5) 34%,transparent 68%);
   mask-image:radial-gradient(closest-side,rgba(0,0,0,.95) 8%,rgba(0,0,0,.5) 34%,transparent 68%);
-  filter:blur(7px) saturate(120%);mix-blend-mode:screen;opacity:.40;animation:spin 70s linear infinite}
+  filter:blur(7px) saturate(120%);mix-blend-mode:screen;opacity:.40;animation:spin 120s linear infinite}
 .hero .rays.b{background:repeating-conic-gradient(from 9deg at 50% 50%,rgba(255,170,130,.055) 0deg .9deg,rgba(255,170,130,0) .9deg 15deg);
-  filter:blur(14px);opacity:.26;animation:spin 46s linear infinite reverse}
+  filter:blur(14px);opacity:.26;animation:spin 78s linear infinite reverse}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .hero .bloom{position:absolute;left:50%;top:26%;width:130vmax;height:130vmax;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,72,46,.18),rgba(255,38,24,.06) 40%,transparent 66%);
-  mix-blend-mode:screen;filter:blur(26px);animation:bloom 6.5s ease-in-out infinite alternate}
-@keyframes bloom{from{opacity:.40;transform:translate(-50%,-50%) scale(.95)}to{opacity:.85;transform:translate(-50%,-50%) scale(1.09)}}
+  mix-blend-mode:screen;filter:blur(26px);animation:bloom 7s ease-in-out infinite alternate}
+@keyframes bloom{from{opacity:.42}to{opacity:.82}}
 .hero .stars{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.9}
 @media (prefers-reduced-motion:reduce){
   .hero .rays,.hero .rays.b,.hero .bloom{animation:none}
 }
 
+
+.hero .sweep{position:absolute;inset:-30%;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  background:linear-gradient(104deg,rgba(255,255,255,0) 38%,rgba(255,150,120,.10) 46%,rgba(255,220,200,.16) 50%,rgba(255,150,120,.10) 54%,rgba(255,255,255,0) 62%);
+  animation:sweep 13s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep{0%{transform:translate3d(-42%,0,0)}55%{transform:translate3d(42%,0,0)}100%{transform:translate3d(42%,0,0)}}
+
+.hero .grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.055;mix-blend-mode:overlay}
+.side{position:absolute;left:26px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;
+  font-size:10.5px;letter-spacing:.34em;color:rgba(255,255,255,.34);text-transform:uppercase;z-index:3}
+.side b{color:var(--red);font-weight:500}
 .wrap{width:min(1180px,92vw);margin:0 auto}
 
 /* ---------- nav ---------- */
@@ -103,6 +113,7 @@ html,body{background:var(--ink);color:#fff;font-family:var(--sans);-webkit-font-
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:.98;letter-spacing:-.015em;
   margin:26px 0 0;max-width:14ch;color:var(--cream)}
 h1 .r{color:var(--red)}
+h1 .it{font-style:italic;letter-spacing:-.025em}
 .m{display:none}
 h1 .dot{color:var(--red)}
 .rule{width:min(560px,100%);height:1px;background:var(--line);margin:34px 0 20px}
@@ -129,6 +140,7 @@ h1 .dot{color:var(--red)}
   .w>i,.rv{transition:none;transform:none;opacity:1}
 }
 @media (max-width:720px){
+  .side{display:none}
   .m{display:inline}
   .nav{display:none}
   h1{max-width:none}
@@ -162,7 +174,10 @@ h1 .dot{color:var(--red)}
   <div class="bloom"></div>
   <div class="rays"></div>
   <div class="rays b"></div>
+  <div class="sweep"></div>
   <canvas class="stars"></canvas>
+  <canvas class="grain"></canvas>
+  <div class="side">Portfólio <b>2026</b> — Web Creator</div>
   <div class="wrap">
     <header class="bar">
       <a class="brand" href="https://seixaswellyson-sudo.github.io/wellyson-websites/">Wellyson Seixas<i></i></a>
@@ -177,7 +192,7 @@ h1 .dot{color:var(--red)}
 
     <div class="hero-in">
       <div class="badge rv"><i></i>SITES COMPLETOS, FEITOS PRA VOCÊ</div>
-      <h1 class="split">Sites profissionais<br class="m"> que convertem<span class="dot">.</span></h1>
+      <h1 class="split">Sites <em class="it">profissionais</em><br class="m"> que convertem<span class="dot">.</span></h1>
       <div class="rule rv"></div>
       <p class="lead rv">Seu site no ar em 7 dias.</p>
       <div class="cta rv">
@@ -194,6 +209,20 @@ h1 .dot{color:var(--red)}
 </section>
 
 <script>
+
+
+(function(){
+  var cv=document.querySelector('.grain'); if(!cv) return;
+  var ctx=cv.getContext('2d'), W=160, H=100, img=ctx.createImageData(W,H);
+  cv.width=W; cv.height=H;
+  function paint(){
+    var d=img.data;
+    for(var i=0;i<d.length;i+=4){ var v=Math.random()*255|0; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; }
+    ctx.putImageData(img,0,0);
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ paint(); return; }
+  setInterval(paint, 90);
+})();
 
 (function(){
   var cv=document.querySelector('.stars'), hero=document.querySelector('.hero');
