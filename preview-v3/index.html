@@ -63,6 +63,49 @@ html,body{background:var(--ink);color:#fff;font-family:var(--sans);-webkit-font-
 .side{position:absolute;left:26px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;
   font-size:10.5px;letter-spacing:.34em;color:rgba(255,255,255,.34);text-transform:uppercase;z-index:3}
 .side b{color:var(--red);font-weight:500}
+
+/* ---------- como funciona ---------- */
+.how{position:relative;padding:clamp(64px,11vh,130px) 0 0;background:linear-gradient(180deg,#030303,#0b0708 45%,#030303)}
+.how .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,64px);align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.how h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.8vw,56px);line-height:1.02;letter-spacing:-.012em;color:var(--cream);margin-top:14px;
+  opacity:0;transform:translateX(-58px);transition:opacity 1s ease,transform 1s cubic-bezier(.19,1,.22,1)}
+.how p{margin-top:18px;color:rgba(255,255,255,.6);font-size:15.5px;line-height:1.6;max-width:46ch;
+  opacity:0;transform:translateX(58px);transition:opacity 1s ease .12s,transform 1s cubic-bezier(.19,1,.22,1)}
+.how .cta{margin-top:24px}
+.how .panel{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6);
+  transform:scale(.84);opacity:.35;transition:transform 1.3s cubic-bezier(.19,1,.22,1),opacity 1s ease}
+.how .panel img{display:block;width:100%}
+.how.on h2,.how.on p{opacity:1;transform:none}
+.how.on .panel{transform:scale(1);opacity:1}
+/* ---------- passos ---------- */
+.steps{padding:clamp(40px,7vh,80px) 0 clamp(64px,10vh,120px);background:#030303}
+.step{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.19,1,.22,1)}
+.step:nth-child(odd){transform:translateX(-46px)}
+.step:nth-child(even){transform:translateX(46px)}
+.steps.on .step{opacity:1;transform:none}
+.steps.on .step:nth-child(2){transition-delay:.08s}
+.steps.on .step:nth-child(3){transition-delay:.16s}
+.steps.on .step:nth-child(4){transition-delay:.24s}
+.step b{font-family:var(--sans);font-size:12px;letter-spacing:.18em;color:var(--red);font-weight:600}
+.step h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.1;color:var(--cream);margin-top:10px}
+.step p{margin-top:8px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.55)}
+/* ---------- o que recebe ---------- */
+.receive{padding:clamp(64px,10vh,120px) 0;background:linear-gradient(180deg,#030303,#0a0607 50%,#030303)}
+.receive h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.8vw,56px);line-height:1.02;color:var(--cream);margin-top:14px}
+.receive h2 .l2{display:block;color:rgba(255,255,255,.45)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:36px}
+.item{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.025);
+  opacity:0;transform:scale(.9) rotate(-.8deg);transition:opacity .7s ease,transform .7s cubic-bezier(.19,1,.22,1)}
+.items.on .item{opacity:1;transform:none}
+.item span{font-size:11px;letter-spacing:.16em;color:var(--red);font-weight:600}
+.item strong{display:block;margin-top:8px;font-size:15px;font-weight:500;color:rgba(255,255,255,.92);letter-spacing:-.01em}
+.items.on .item:nth-child(2){transition-delay:.06s}.items.on .item:nth-child(3){transition-delay:.12s}
+.items.on .item:nth-child(4){transition-delay:.18s}.items.on .item:nth-child(5){transition-delay:.24s}
+.items.on .item:nth-child(6){transition-delay:.30s}.items.on .item:nth-child(7){transition-delay:.36s}
+@media (max-width:820px){.how .wrap{grid-template-columns:1fr}.how h2,.how p{transform:translateY(26px)}.how.on h2,.how.on p{transform:none}
+  .step:nth-child(odd),.step:nth-child(even){transform:translateY(26px)}}
+
 .wrap{width:min(1180px,92vw);margin:0 auto}
 
 /* ---------- nav ---------- */
@@ -240,13 +283,45 @@ h1.on .ln{opacity:1;transform:none}
   </div>
 </section>
 
-<section class="show" id="show">
+
+
+
+<section class="how" id="how">
   <div class="wrap">
     <div>
-      <h2>Site sob medida, no ar em 7 dias.</h2>
-      <p>Mais de 20 sites criados, todos feitos do zero para o negócio do cliente: texto, foto e layout próprios, nada de template repetido.</p>
+      <div class="eyebrow">Como funciona</div>
+      <h2>Da primeira conversa<br>ao site no ar.</h2>
+      <p>Se os visitantes saem sem falar com você ou a busca com IA não entende o que você faz, mudar só o visual não resolve. Veja como eu trabalho.</p>
+      <div class="cta"><a class="btn red" href="https://seixaswellyson-sudo.github.io/wellyson-websites/agenda-wellyson/"><span>Agendar conversa</span></a></div>
     </div>
-    <div class="panel"><img src="hero-art.jpg" alt="Arte do site" loading="lazy"></div>
+    <div class="panel"><img src="hero-art.jpg" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+      <div class="step"><b>01</b><h3>Me conte o que você vende</h3><p>Em uma conversa rápida, alinhamos sua oferta, seus clientes e a ação que você quer que eles tomem: ligar, agendar ou pedir orçamento.</p></div>
+      <div class="step"><b>02</b><h3>Planejo o site</h3><p>Planejo as páginas, escrevo com base nas dúvidas dos clientes e deixo claro o próximo passo em cada página.</p></div>
+      <div class="step"><b>03</b><h3>Construo e testo</h3><p>Cuido do texto, do design e da configuração. Depois testo no celular e confiro os links de contato e agendamento.</p></div>
+      <div class="step"><b>04</b><h3>No ar em 7 dias</h3><p>Coloco o site no ar e mostro como acompanhar o desempenho. Você não precisa mexer na configuração nem descobrir sozinho como atualizar o site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="receive" id="receive">
+  <div class="wrap">
+    <div class="eyebrow">O que você recebe</div>
+    <h2>Seja encontrado.<span class="l2">Receba contatos.</span></h2>
+    <div class="items">
+      <div class="item"><span>01</span><strong>Visibilidade na busca</strong></div>
+      <div class="item"><span>02</span><strong>Busca com IA</strong></div>
+      <div class="item"><span>03</span><strong>HTTPS e Cloudflare</strong></div>
+      <div class="item"><span>04</span><strong>Suporte direto</strong></div>
+      <div class="item"><span>05</span><strong>Próximo passo claro</strong></div>
+      <div class="item"><span>06</span><strong>Contato pelo celular</strong></div>
+      <div class="item"><span>07</span><strong>Acompanhamento de desempenho</strong></div>
+    </div>
   </div>
 </section>
 
@@ -326,7 +401,7 @@ h1.on .ln{opacity:1;transform:none}
   }
   var h1 = document.querySelector('.split');
   if(h1){ splitWords(h1); }
-  var items = document.querySelectorAll('.rv, h1, .badge, .rule, .lead, .cta, .cards, .show');
+  var items = document.querySelectorAll('.rv, h1, .badge, .rule, .lead, .cta, .cards, .how, .steps, .receive .items');
   if(location.search.indexOf('still')>-1){ items.forEach(function(el){ el.classList.add('on'); }); }
   if(!reduce){
     var artEl=document.querySelector('.hero .art');
