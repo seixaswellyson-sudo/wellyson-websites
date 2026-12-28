@@ -432,7 +432,7 @@ footer .fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   });
 
   // generic fade-up
-  document.querySelectorAll('.rv').forEach(function(el){
+  document.querySelectorAll('.rv:not(.step)').forEach(function(el){
     gsap.from(el,{y:26,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});
   });
 
