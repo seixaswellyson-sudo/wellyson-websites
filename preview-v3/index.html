@@ -906,7 +906,7 @@ footer.mv-on .bottom{transition-delay:.14s}
     el.innerHTML=''; el.appendChild(out);
     [].slice.call(el.querySelectorAll('.w>i')).forEach(function(i,k){ i.style.transitionDelay=(k*65)+'ms'; });
   }
-  if(!rm){ [].slice.call(document.querySelectorAll('h2')).forEach(split); }
+  if(!rm){ [].slice.call(document.querySelectorAll('h2, .hero h1')).forEach(split); }
 
   /* segunda faixa invertida */
   var mq=document.querySelector('.marquee');
