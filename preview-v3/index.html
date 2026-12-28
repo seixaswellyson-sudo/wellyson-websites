@@ -701,10 +701,29 @@ footer .bottom{display:flex;justify-content:space-between;align-items:center;gap
     }, {passive:true});
   }
   if(reduce){ items.forEach(function(el){ el.classList.add('on'); }); return; }
+  var pending = Array.prototype.slice.call(items);
+  function show(el){
+    el.classList.add('on');
+    io.unobserve(el);
+    var i = pending.indexOf(el);
+    if(i > -1) pending.splice(i,1);
+  }
   var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
-  },{threshold:.15});
+    entries.forEach(function(e){ if(e.isIntersecting){ show(e.target); } });
+  },{threshold:0, rootMargin:'0px 0px -6% 0px'});
   items.forEach(function(el){ io.observe(el); });
+  // segurança: o que já passou da dobra aparece mesmo em salto rápido ou reload com scroll restaurado
+  function sweep(){
+    var lim = innerHeight*0.94;
+    pending.slice().forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < lim) show(el);
+    });
+  }
+  addEventListener('scroll', sweep, {passive:true});
+  addEventListener('resize', sweep, {passive:true});
+  addEventListener('load', sweep);
+  setTimeout(sweep, 400); setTimeout(sweep, 1600);
 })();
 </script>
 
@@ -757,8 +776,18 @@ footer .bottom{display:flex;justify-content:space-between;align-items:center;gap
   }
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
   // seções com revelação por máscara
-  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io2.unobserve(e.target);}})},{threshold:.2});
-  document.querySelectorAll('.work,.receive,.contact').forEach(function(el){io2.observe(el)});
+  var secs=Array.prototype.slice.call(document.querySelectorAll('.work,.receive,.contact'));
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io2.unobserve(e.target);}})},{threshold:0, rootMargin:'0px 0px -6% 0px'});
+  secs.forEach(function(el){io2.observe(el)});
+  function sweep2(){
+    var lim=innerHeight*0.94;
+    secs.forEach(function(el){
+      if(!el.classList.contains('on') && el.getBoundingClientRect().top < lim){ el.classList.add('on'); io2.unobserve(el); }
+    });
+  }
+  addEventListener('scroll', sweep2, {passive:true});
+  addEventListener('load', sweep2);
+  setTimeout(sweep2, 400); setTimeout(sweep2, 1600);
 })();
 </script>
 </body>
