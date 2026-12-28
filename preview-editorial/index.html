@@ -16,8 +16,8 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --paper:#f7f5f0;--ink:#101010;--mut:#8b877e;--line:rgba(16,16,16,.14);--line2:rgba(16,16,16,.07);
-  --red:#c8102e;--green:#12b76a;
+  --paper:#f7f5f0;--ink:#030303;--mut:#8b877e;--line:rgba(16,16,16,.14);--line2:rgba(16,16,16,.07);
+  --red:#ff1e38;--red-deep:#c20e1f;--green:#12b76a;
   --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --ease:cubic-bezier(.16,1,.3,1);
@@ -196,9 +196,64 @@ body.open .menu a.mi:nth-of-type(5){transition-delay:.2s}
   *{animation:none!important;transition:none!important}
   .rv,.hero .display,.hero .kick,.hero .hero-foot{opacity:1!important;transform:none!important}
 }
+
+/* ---- brand pass: red + black, glow, invert block, motion ---- */
+.kick{color:var(--red)}
+.rd{color:var(--red)}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .12s linear}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hglow{position:absolute;left:0;right:0;top:0;height:min(52vh,430px);pointer-events:none;z-index:1}
+.hglow-svg{position:absolute;inset:0;width:100%;height:100%;display:block;animation:hgb 16s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes hgb{from{transform:scale(1)}to{transform:scale(1.022)}}
+.btn:hover{box-shadow:0 0 0 1px rgba(255,30,56,.55),0 18px 44px -18px rgba(255,30,56,.8)}
+.stmt{position:relative;background:#030303;color:#f7f5f0;padding:clamp(58px,10vh,124px) 0;overflow:hidden}
+.stmt p{color:#f7f5f0;max-width:22ch}
+.stmt-in{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(24px,5vw,64px)}
+.wheel{flex:0 0 auto;width:clamp(96px,11vw,150px);aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%}
+.wheel>svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
+.wheel-core svg{width:34%;height:34%}
+.wheel text{fill:rgba(247,245,240,.7);font-family:var(--sans);font-size:6.6px;letter-spacing:.02em;text-transform:uppercase}
+.wheel-core{position:relative;width:36%;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;transition:transform .55s var(--ease),background .4s}
+.wheel:hover .wheel-core{transform:scale(1.14);background:var(--red-deep)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.w{display:inline-block;will-change:transform}
+.split .w>i{display:inline-block;font-style:inherit;transform:translateY(.85em);opacity:0;
+  transition:transform .95s var(--ease),opacity .7s var(--ease)}
+.split .on .w>i,.split .in .w>i{transform:none;opacity:1}
+@media (max-width:760px){
+  .stmt-in{flex-direction:column;align-items:flex-start}
+}
+
+.bar .mark span,.bar .nav a,.bar .lang button,.bar .book, .bar .burger,.chips span{animation:fadeUp .9s var(--ease) both}
+.bar .mark span:nth-child(1){animation-delay:.02s}
+.bar .mark span:nth-child(2){animation-delay:.08s}
+.bar .mark span:nth-child(3){animation-delay:.16s}
+.bar .nav a:nth-child(1){animation-delay:.1s}
+.bar .nav a:nth-child(2){animation-delay:.16s}
+.bar .nav a:nth-child(3){animation-delay:.22s}
+.bar .nav a:nth-child(4){animation-delay:.28s}
+.bar .lang button:nth-child(1){animation-delay:.32s}
+.bar .lang button:nth-child(2){animation-delay:.36s}
+.bar .book, .bar .burger{animation-delay:.4s}
+.chips span:nth-child(1){animation-delay:.46s}
+.chips span:nth-child(2){animation-delay:.5s}
+.chips span:nth-child(3){animation-delay:.54s}
+.chips span:nth-child(4){animation-delay:.58s}
+.chips span:nth-child(5){animation-delay:.62s}
+.chips span:nth-child(6){animation-delay:.66s}
+.chips span:nth-child(7){animation-delay:.7s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.bar .mark span,.bar .nav a,.bar .lang button,.bar .book, .bar .burger,.chips span{animation:none!important}}
+@media (prefers-reduced-motion: reduce){
+  .split .w>i{transform:none!important;opacity:1!important}
+  .wheel svg,
+}
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"><i></i></div>
 <header class="bar" id="bar">
   <a class="mark" href="#top" aria-label="Web Creator">
     <span>Web</span><span>Creator</span><span class="tag" data-t="mark.tag">Websites that convert</span>
@@ -231,9 +286,24 @@ body.open .menu a.mi:nth-of-type(5){transition-delay:.2s}
 
 <main id="top">
   <section class="hero">
+    <div class="hglow" aria-hidden="true">
+      <svg class="hglow-svg" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hgg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff1e38" stop-opacity=".09"/>
+            <stop offset=".45" stop-color="#ff1e38" stop-opacity=".025"/>
+            <stop offset="1" stop-color="#ff1e38" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="hgb" x="-20%" y="-60%" width="140%" height="240%"><feGaussianBlur stdDeviation="14"/></filter>
+        </defs>
+        <path d="M-80,340 A 800,250 0 0 1 1520,340 L1520,460 L-80,460 Z" fill="url(#hgg)"/>
+        <path d="M-80,340 A 800,250 0 0 1 1520,340" fill="none" stroke="#ff1e38" stroke-width="10" stroke-opacity=".16" filter="url(#hgb)"/>
+        <path d="M-80,340 A 800,250 0 0 1 1520,340" fill="none" stroke="#ff1e38" stroke-width="1.3" stroke-opacity=".55"/>
+      </svg>
+    </div>
     <div class="wrap">
       <p class="kick" data-t="hero.eyebrow">Done-for-you websites</p>
-      <h1 class="display" data-th="hero.h1">Professional websites<br><em>that convert.</em></h1>
+      <h1 class="display" data-th="hero.h1">Professional websites<br><em>that convert<span class="rd">.</span></em></h1>
       <div class="hero-foot">
         <p class="lead" data-t="hero.lead">Live in 7 days.</p>
         <div class="hero-cta">
@@ -266,7 +336,16 @@ body.open .menu a.mi:nth-of-type(5){transition-delay:.2s}
   </section>
 
   <section class="stmt">
-    <div class="wrap"><p class="rv" data-t="how.intro"></p></div>
+    <div class="wrap stmt-in">
+      <p class="rv" data-t="how.intro"></p>
+      <a class="wheel" href="#work" aria-label="Projects">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="wcp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <text><textPath href="#wcp" textLength="276.4" lengthAdjust="spacing">Web Creator &#183; Wellyson Seixas &#183; Web Creator &#183; Wellyson Seixas &#183; </textPath></text>
+        </svg>
+        <span class="wheel-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 9.5V17H9.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+      </a>
+    </div>
   </section>
   <section class="sec" id="how">
     <div class="wrap">
@@ -416,7 +495,7 @@ body.open .menu a.mi:nth-of-type(5){transition-delay:.2s}
 
 <script>
 (function(){
-  var T = {"en": {"mark.tag": "Websites that convert", "nav.how": "How it works", "nav.what": "What you get", "nav.work": "Sites", "nav.contact": "Contact", "nav.book": "Book a call", "menu.open": "Menu", "menu.close": "Close menu", "hero.eyebrow": "Done-for-you websites", "hero.h1": "Professional websites<br><em>that convert.</em>", "hero.lead": "Live in 7 days.", "hero.book": "Book a call", "hero.wa": "WhatsApp", "chip.1": "Custom design", "chip.2": "Motion", "chip.3": "SEO", "chip.4": "GEO", "chip.5": "Cloudflare security", "chip.6": "Mobile first", "chip.7": "Ongoing support", "stat.1n": "20+", "stat.1l": "sites built", "stat.2n": "7 days", "stat.2l": "from kickoff to launch", "stat.3n": "Worldwide", "stat.3l": "sites for any language", "stat.4n": "100%", "stat.4l": "custom built, no templates", "how.kick": "Web Creator", "how.title": "How it works", "how.big": "From first call<br><em>to launch.</em>", "how.intro": "If visitors leave without getting in touch, or AI search can’t tell what you do, a new look alone won’t fix it. Here’s what I do instead.", "how.cta1": "Book a call", "how.cta2": "See my work", "s1t": "Tell me what you sell", "s1d": "On a short call, we’ll go over your offer, your customers and what you want them to do: call, book or ask for a quote.", "s2t": "I plan the site", "s2d": "I map the pages, write around the questions buyers ask and give each page a clear next step.", "s3t": "I build and test it", "s3d": "I handle the copy, design and setup, then test the site on phones and check that contact and booking links work.", "s4t": "Live in 7 days", "s4d": "I publish the site and show you how to check its performance. No setup or updates for you to figure out on your own.", "what.kick": "What you get", "what.big": "Get found.<br><em>Get enquiries.</em>", "what.cta": "Explore projects", "f1tag": "Search visibility", "f1t": "Make your offer easy to find", "f1d": "Clear page titles and a logical structure help Google understand what you sell and who it’s for.", "f2tag": "AI search", "f2t": "Help AI search understand you", "f2d": "I make your services, location and answers easy for tools like ChatGPT, Gemini and Perplexity to interpret. Those tools decide what they recommend.", "f3tag": "HTTPS & Cloudflare", "f3t": "A site customers can trust", "f3d": "Visitors use a secure HTTPS connection. I handle the basic Cloudflare setup so you don’t have to.", "f4tag": "Direct support", "f4t": "Talk to the person who built it", "f4d": "Need a fix or an update after launch? You can talk directly to me.", "f5tag": "Clear calls to action", "f5t": "Give visitors a clear next step", "f5d": "Customers see what you offer and how to enquire or book without hunting for a contact button.", "f6tag": "Mobile-first enquiry", "f6t": "Make it easy to enquire on a phone", "f6d": "Readable text and easy-to-tap buttons let people take the next step on the device they’re already using.", "f7tag": "Performance tracking", "f7t": "See what visitors do", "f7d": "Use your private dashboard to track visits and the actions we agree to measure. No promised lead count.", "work.kick": "Portfolio", "work.title": "My work", "work.sub": "Try the demos and see how each one presents the offer and makes the next step clear.", "work.note": "These are portfolio demos, not official sites for the brands shown.", "p1.sub": "Online English course", "p1.cat": "Language course", "p1.pal": "Lime & off-white", "p2.sub": "Trading course", "p2.cat": "Trading education", "p2.pal": "Black & gold", "p3.sub": "YouTube creator: course + product store", "p3.cat": "Tech creator", "p3.pal": "Purple & pink", "p4.sub": "Nail technician course", "p4.cat": "Beauty education", "p4.pal": "Dark violet", "p5.sub": "Dental clinic", "p5.cat": "Dental clinic", "p5.pal": "Cream & olive", "p6.sub": "Coffee shop", "p6.cat": "Coffee shop", "p6.pal": "Cream & green", "contact.kick": "Contact", "contact.h2": "Ready for a site<br><em>built to bring in leads?</em>", "contact.sub": "Pick what you need in the quick form, then choose a time to talk about your site, your goals and your quote.", "form.legend": "What do you need?", "form.o1": "A new website", "form.o2": "A sales page", "form.o3": "A redesign", "form.o4": "Not sure yet", "form.name": "Your name", "form.phone": "Your WhatsApp with country code", "form.email": "Your email (optional)", "form.submit": "Book a call", "form.note": "These details are not sent or saved. Choose your day on the calendar.", "f.explore": "Explore", "f.contact": "Contact", "f.l1": "Projects", "f.l2": "How I work", "f.l3": "Website features", "f.l4": "Contact", "f.blurb": "Done-for-you websites that make it easier to get found and turn visits into enquiries.", "f.book": "Book a call", "f.wa": "WhatsApp", "f.rights": "© 2026 Wellyson Seixas · Web Creator", "f.top": "Back to top", "wa.label": "Chat on WhatsApp", "sound.on": "Sound on", "sound.off": "Sound off"}, "pt": {"mark.tag": "Sites que convertem", "nav.how": "Como funciona", "nav.what": "O que você recebe", "nav.work": "Sites", "nav.contact": "Contato", "nav.book": "Agendar conversa", "menu.open": "Menu", "menu.close": "Fechar menu", "hero.eyebrow": "Sites completos, feitos pra você", "hero.h1": "Sites profissionais<br><em>que convertem.</em>", "hero.lead": "Seu site no ar em 7 dias.", "hero.book": "Agendar conversa", "hero.wa": "WhatsApp", "chip.1": "Design sob medida", "chip.2": "Movimento", "chip.3": "SEO", "chip.4": "GEO", "chip.5": "Segurança Cloudflare", "chip.6": "Mobile first", "chip.7": "Suporte contínuo", "stat.1n": "20+", "stat.1l": "sites criados", "stat.2n": "7 dias", "stat.2l": "do início ao site no ar", "stat.3n": "Sites para o mundo", "stat.3l": "em qualquer idioma", "stat.4n": "100%", "stat.4l": "sob medida, sem templates", "how.kick": "Web Creator", "how.title": "Como funciona", "how.big": "Da primeira conversa<br><em>ao site no ar.</em>", "how.intro": "Se os visitantes saem sem falar com você ou a busca com IA não entende o que você faz, mudar só o visual não resolve. Veja como eu trabalho.", "how.cta1": "Agendar conversa", "how.cta2": "Ver meus projetos", "s1t": "Me conte o que você vende", "s1d": "Em uma conversa rápida, alinhamos sua oferta, seus clientes e a ação que você quer que eles tomem: ligar, agendar ou pedir orçamento.", "s2t": "Planejo o site", "s2d": "Planejo as páginas, escrevo com base nas dúvidas dos clientes e deixo claro o próximo passo em cada página.", "s3t": "Construo e testo", "s3d": "Cuido do texto, do design e da configuração. Depois testo no celular e confiro os links de contato e agendamento.", "s4t": "No ar em 7 dias", "s4d": "Coloco o site no ar e mostro como acompanhar o desempenho. Você não precisa mexer na configuração nem descobrir sozinho como atualizar o site.", "what.kick": "O que você recebe", "what.big": "Seja encontrado.<br><em>Receba contatos.</em>", "what.cta": "Explorar projetos", "f1tag": "Visibilidade na busca", "f1t": "Facilite encontrar sua oferta", "f1d": "Títulos claros e páginas bem organizadas ajudam o Google a entender o que você vende e para quem.", "f2tag": "Busca com IA", "f2t": "Ajude a busca com IA a entender seu negócio", "f2d": "Organizo serviços, localização e respostas para facilitar a leitura por ferramentas como ChatGPT, Gemini e Perplexity. Elas decidem o que recomendar.", "f3tag": "HTTPS e Cloudflare", "f3t": "Um site que passa confiança", "f3d": "O visitante navega por uma conexão HTTPS. Eu cuido da configuração básica da Cloudflare.", "f4tag": "Suporte direto", "f4t": "Fale com quem fez o site", "f4d": "Precisou de um ajuste depois que o site foi ao ar? Fale direto comigo.", "f5tag": "Próximo passo claro", "f5t": "Dê um próximo passo claro ao visitante", "f5d": "Os clientes entendem o que você oferece e como pedir orçamento ou agendar sem procurar por um botão de contato.", "f6tag": "Contato pelo celular", "f6t": "Facilite o contato pelo celular", "f6d": "Texto fácil de ler e botões fáceis de tocar ajudam o cliente a avançar no aparelho que já está usando.", "f7tag": "Acompanhamento de desempenho", "f7t": "Veja como as pessoas usam o site", "f7d": "Acompanhe visitas e as ações que combinarmos medir no seu painel privado. Sem promessa de um número de contatos.", "work.kick": "Portfólio", "work.title": "Meus trabalhos", "work.sub": "Teste as demos e veja como cada site apresenta a oferta e deixa claro o próximo passo.", "work.note": "São demos de portfólio, não sites oficiais das marcas.", "p1.sub": "Curso online de inglês", "p1.cat": "Curso de idiomas", "p1.pal": "Lima e off-white", "p2.sub": "Curso de trading", "p2.cat": "Educação em trading", "p2.pal": "Preto e dourado", "p3.sub": "Criador de YouTube: curso + loja de produtos", "p3.cat": "Criador de tecnologia", "p3.pal": "Roxo e rosa", "p4.sub": "Curso de nail designer", "p4.cat": "Formação em beleza", "p4.pal": "Violeta escuro", "p5.sub": "Clínica odontológica", "p5.cat": "Clínica odontológica", "p5.pal": "Creme e oliva", "p6.sub": "Cafeteria", "p6.cat": "Cafeteria", "p6.pal": "Creme e verde", "contact.kick": "Contato", "contact.h2": "Quer um site<br><em>feito pra gerar contatos?</em>", "contact.sub": "Escolha o que precisa no formulário rápido e marque uma conversa sobre seu site, seus objetivos e o orçamento.", "form.legend": "O que você precisa?", "form.o1": "Site novo", "form.o2": "Página de vendas", "form.o3": "Refazer meu site", "form.o4": "Ainda não sei", "form.name": "Seu nome", "form.phone": "Seu WhatsApp com código do país", "form.email": "Seu e-mail (opcional)", "form.submit": "Agendar conversa", "form.note": "Estes dados não são enviados nem salvos. Escolha o dia na agenda.", "f.explore": "Explorar", "f.contact": "Contato", "f.l1": "Projetos", "f.l2": "Como funciona", "f.l3": "Recursos do site", "f.l4": "Contato", "f.blurb": "Sites completos para seu negócio ser encontrado e transformar visitas em contatos.", "f.book": "Agendar conversa", "f.wa": "WhatsApp", "f.rights": "© 2026 Wellyson Seixas · Web Creator", "f.top": "Voltar ao topo", "wa.label": "Conversar no WhatsApp", "sound.on": "Som ligado", "sound.off": "Som desligado"}};
+  var T = {"en": {"mark.tag": "Websites that convert", "nav.how": "How it works", "nav.what": "What you get", "nav.work": "Sites", "nav.contact": "Contact", "nav.book": "Book a call", "menu.open": "Menu", "menu.close": "Close menu", "hero.eyebrow": "Done-for-you websites", "hero.h1": "Professional websites<br><em>that convert<span class=\"rd\">.</span></em>", "hero.lead": "Live in 7 days.", "hero.book": "Book a call", "hero.wa": "WhatsApp", "chip.1": "Custom design", "chip.2": "Motion", "chip.3": "SEO", "chip.4": "GEO", "chip.5": "Cloudflare security", "chip.6": "Mobile first", "chip.7": "Ongoing support", "stat.1n": "20+", "stat.1l": "sites built", "stat.2n": "7 days", "stat.2l": "from kickoff to launch", "stat.3n": "Worldwide", "stat.3l": "sites for any language", "stat.4n": "100%", "stat.4l": "custom built, no templates", "how.kick": "Web Creator", "how.title": "How it works", "how.big": "From first call<br><em>to launch.</em>", "how.intro": "If visitors leave without getting in touch, or AI search can’t tell what you do, a new look alone won’t fix it. Here’s what I do instead.", "how.cta1": "Book a call", "how.cta2": "See my work", "s1t": "Tell me what you sell", "s1d": "On a short call, we’ll go over your offer, your customers and what you want them to do: call, book or ask for a quote.", "s2t": "I plan the site", "s2d": "I map the pages, write around the questions buyers ask and give each page a clear next step.", "s3t": "I build and test it", "s3d": "I handle the copy, design and setup, then test the site on phones and check that contact and booking links work.", "s4t": "Live in 7 days", "s4d": "I publish the site and show you how to check its performance. No setup or updates for you to figure out on your own.", "what.kick": "What you get", "what.big": "Get found.<br><em>Get enquiries.</em>", "what.cta": "Explore projects", "f1tag": "Search visibility", "f1t": "Make your offer easy to find", "f1d": "Clear page titles and a logical structure help Google understand what you sell and who it’s for.", "f2tag": "AI search", "f2t": "Help AI search understand you", "f2d": "I make your services, location and answers easy for tools like ChatGPT, Gemini and Perplexity to interpret. Those tools decide what they recommend.", "f3tag": "HTTPS & Cloudflare", "f3t": "A site customers can trust", "f3d": "Visitors use a secure HTTPS connection. I handle the basic Cloudflare setup so you don’t have to.", "f4tag": "Direct support", "f4t": "Talk to the person who built it", "f4d": "Need a fix or an update after launch? You can talk directly to me.", "f5tag": "Clear calls to action", "f5t": "Give visitors a clear next step", "f5d": "Customers see what you offer and how to enquire or book without hunting for a contact button.", "f6tag": "Mobile-first enquiry", "f6t": "Make it easy to enquire on a phone", "f6d": "Readable text and easy-to-tap buttons let people take the next step on the device they’re already using.", "f7tag": "Performance tracking", "f7t": "See what visitors do", "f7d": "Use your private dashboard to track visits and the actions we agree to measure. No promised lead count.", "work.kick": "Portfolio", "work.title": "My work", "work.sub": "Try the demos and see how each one presents the offer and makes the next step clear.", "work.note": "These are portfolio demos, not official sites for the brands shown.", "p1.sub": "Online English course", "p1.cat": "Language course", "p1.pal": "Lime & off-white", "p2.sub": "Trading course", "p2.cat": "Trading education", "p2.pal": "Black & gold", "p3.sub": "YouTube creator: course + product store", "p3.cat": "Tech creator", "p3.pal": "Purple & pink", "p4.sub": "Nail technician course", "p4.cat": "Beauty education", "p4.pal": "Dark violet", "p5.sub": "Dental clinic", "p5.cat": "Dental clinic", "p5.pal": "Cream & olive", "p6.sub": "Coffee shop", "p6.cat": "Coffee shop", "p6.pal": "Cream & green", "contact.kick": "Contact", "contact.h2": "Ready for a site<br><em>built to bring in leads?</em>", "contact.sub": "Pick what you need in the quick form, then choose a time to talk about your site, your goals and your quote.", "form.legend": "What do you need?", "form.o1": "A new website", "form.o2": "A sales page", "form.o3": "A redesign", "form.o4": "Not sure yet", "form.name": "Your name", "form.phone": "Your WhatsApp with country code", "form.email": "Your email (optional)", "form.submit": "Book a call", "form.note": "These details are not sent or saved. Choose your day on the calendar.", "f.explore": "Explore", "f.contact": "Contact", "f.l1": "Projects", "f.l2": "How I work", "f.l3": "Website features", "f.l4": "Contact", "f.blurb": "Done-for-you websites that make it easier to get found and turn visits into enquiries.", "f.book": "Book a call", "f.wa": "WhatsApp", "f.rights": "© 2026 Wellyson Seixas · Web Creator", "f.top": "Back to top", "wa.label": "Chat on WhatsApp", "sound.on": "Sound on", "sound.off": "Sound off"}, "pt": {"mark.tag": "Sites que convertem", "nav.how": "Como funciona", "nav.what": "O que você recebe", "nav.work": "Sites", "nav.contact": "Contato", "nav.book": "Agendar conversa", "menu.open": "Menu", "menu.close": "Fechar menu", "hero.eyebrow": "Sites completos, feitos pra você", "hero.h1": "Sites profissionais<br><em>que convertem<span class=\"rd\">.</span></em>", "hero.lead": "Seu site no ar em 7 dias.", "hero.book": "Agendar conversa", "hero.wa": "WhatsApp", "chip.1": "Design sob medida", "chip.2": "Movimento", "chip.3": "SEO", "chip.4": "GEO", "chip.5": "Segurança Cloudflare", "chip.6": "Mobile first", "chip.7": "Suporte contínuo", "stat.1n": "20+", "stat.1l": "sites criados", "stat.2n": "7 dias", "stat.2l": "do início ao site no ar", "stat.3n": "Sites para o mundo", "stat.3l": "em qualquer idioma", "stat.4n": "100%", "stat.4l": "sob medida, sem templates", "how.kick": "Web Creator", "how.title": "Como funciona", "how.big": "Da primeira conversa<br><em>ao site no ar.</em>", "how.intro": "Se os visitantes saem sem falar com você ou a busca com IA não entende o que você faz, mudar só o visual não resolve. Veja como eu trabalho.", "how.cta1": "Agendar conversa", "how.cta2": "Ver meus projetos", "s1t": "Me conte o que você vende", "s1d": "Em uma conversa rápida, alinhamos sua oferta, seus clientes e a ação que você quer que eles tomem: ligar, agendar ou pedir orçamento.", "s2t": "Planejo o site", "s2d": "Planejo as páginas, escrevo com base nas dúvidas dos clientes e deixo claro o próximo passo em cada página.", "s3t": "Construo e testo", "s3d": "Cuido do texto, do design e da configuração. Depois testo no celular e confiro os links de contato e agendamento.", "s4t": "No ar em 7 dias", "s4d": "Coloco o site no ar e mostro como acompanhar o desempenho. Você não precisa mexer na configuração nem descobrir sozinho como atualizar o site.", "what.kick": "O que você recebe", "what.big": "Seja encontrado.<br><em>Receba contatos.</em>", "what.cta": "Explorar projetos", "f1tag": "Visibilidade na busca", "f1t": "Facilite encontrar sua oferta", "f1d": "Títulos claros e páginas bem organizadas ajudam o Google a entender o que você vende e para quem.", "f2tag": "Busca com IA", "f2t": "Ajude a busca com IA a entender seu negócio", "f2d": "Organizo serviços, localização e respostas para facilitar a leitura por ferramentas como ChatGPT, Gemini e Perplexity. Elas decidem o que recomendar.", "f3tag": "HTTPS e Cloudflare", "f3t": "Um site que passa confiança", "f3d": "O visitante navega por uma conexão HTTPS. Eu cuido da configuração básica da Cloudflare.", "f4tag": "Suporte direto", "f4t": "Fale com quem fez o site", "f4d": "Precisou de um ajuste depois que o site foi ao ar? Fale direto comigo.", "f5tag": "Próximo passo claro", "f5t": "Dê um próximo passo claro ao visitante", "f5d": "Os clientes entendem o que você oferece e como pedir orçamento ou agendar sem procurar por um botão de contato.", "f6tag": "Contato pelo celular", "f6t": "Facilite o contato pelo celular", "f6d": "Texto fácil de ler e botões fáceis de tocar ajudam o cliente a avançar no aparelho que já está usando.", "f7tag": "Acompanhamento de desempenho", "f7t": "Veja como as pessoas usam o site", "f7d": "Acompanhe visitas e as ações que combinarmos medir no seu painel privado. Sem promessa de um número de contatos.", "work.kick": "Portfólio", "work.title": "Meus trabalhos", "work.sub": "Teste as demos e veja como cada site apresenta a oferta e deixa claro o próximo passo.", "work.note": "São demos de portfólio, não sites oficiais das marcas.", "p1.sub": "Curso online de inglês", "p1.cat": "Curso de idiomas", "p1.pal": "Lima e off-white", "p2.sub": "Curso de trading", "p2.cat": "Educação em trading", "p2.pal": "Preto e dourado", "p3.sub": "Criador de YouTube: curso + loja de produtos", "p3.cat": "Criador de tecnologia", "p3.pal": "Roxo e rosa", "p4.sub": "Curso de nail designer", "p4.cat": "Formação em beleza", "p4.pal": "Violeta escuro", "p5.sub": "Clínica odontológica", "p5.cat": "Clínica odontológica", "p5.pal": "Creme e oliva", "p6.sub": "Cafeteria", "p6.cat": "Cafeteria", "p6.pal": "Creme e verde", "contact.kick": "Contato", "contact.h2": "Quer um site<br><em>feito pra gerar contatos?</em>", "contact.sub": "Escolha o que precisa no formulário rápido e marque uma conversa sobre seu site, seus objetivos e o orçamento.", "form.legend": "O que você precisa?", "form.o1": "Site novo", "form.o2": "Página de vendas", "form.o3": "Refazer meu site", "form.o4": "Ainda não sei", "form.name": "Seu nome", "form.phone": "Seu WhatsApp com código do país", "form.email": "Seu e-mail (opcional)", "form.submit": "Agendar conversa", "form.note": "Estes dados não são enviados nem salvos. Escolha o dia na agenda.", "f.explore": "Explorar", "f.contact": "Contato", "f.l1": "Projetos", "f.l2": "Como funciona", "f.l3": "Recursos do site", "f.l4": "Contato", "f.blurb": "Sites completos para seu negócio ser encontrado e transformar visitas em contatos.", "f.book": "Agendar conversa", "f.wa": "WhatsApp", "f.rights": "© 2026 Wellyson Seixas · Web Creator", "f.top": "Voltar ao topo", "wa.label": "Conversar no WhatsApp", "sound.on": "Som ligado", "sound.off": "Som desligado"}};
   var root = document.documentElement;
   var langBtns = [].slice.call(document.querySelectorAll('.lang button[data-lang]'));
   var v = document.getElementById('iv'), snd = document.getElementById('snd');
@@ -519,6 +598,64 @@ body.open .menu a.mi:nth-of-type(5){transition-delay:.2s}
   }
 })();
 
+
+  /* ---- brand pass: word motion + scroll progress ---- */
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var prog = document.querySelector('.prog i');
+    if (prog){
+      var upd = function(){
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+      };
+      upd(); window.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd);
+    }
+    if (reduce) return;
+    var SEL = '.display,.display2,.kick,.lead,.fact b,.fact span,.stmt p,.row h3,.row p,.mi,.big-serif,.sub,.sec-cta,.hero-cta .btn span,.hero-cta .lnk span,.wi figcaption,.f-big,.f-col a,.f-col h5,.f-blurb,.f-mark,.f-bot span,.form label,.form h2,.work-head h2';
+    var io2 = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('on'); io2.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.1}) : null;
+
+    function split(el){
+      if (!el || el.getAttribute('data-split')) return;
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+      while ((n = walker.nextNode())){ if (n.nodeValue && n.nodeValue.trim()) nodes.push(n); }
+      if (!nodes.length) return;
+      var idx = 0;
+      nodes.forEach(function(t){
+        var parts = t.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+        parts.forEach(function(p){
+          if (!p) return;
+          if (/^\s+$/.test(p)){ frag.appendChild(document.createTextNode(p)); return; }
+          var w = document.createElement('span'); w.className = 'w';
+          var i = document.createElement('i'); i.textContent = p;
+          i.style.transitionDelay = (Math.min(idx, 12) * 32) + 'ms'; idx++;
+          w.appendChild(i); frag.appendChild(w);
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+      el.setAttribute('data-split', '1');
+      if (io2) io2.observe(el); else el.classList.add('on');
+    }
+    function run(){
+      var els = document.querySelectorAll(SEL);
+      for (var i = 0; i < els.length; i++) split(els[i]);
+      document.body.classList.add('split');
+    }
+    run();
+    if ('MutationObserver' in window){
+      var mo = new MutationObserver(function(ms){
+        var todo = [];
+        ms.forEach(function(m){
+          var t = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+          var host = t && t.closest ? t.closest('[data-split]') : null;
+          if (host && !host.querySelector('.w') && todo.indexOf(host) < 0) todo.push(host);
+        });
+        todo.forEach(function(el){ el.removeAttribute('data-split'); split(el); });
+      });
+      mo.observe(document.body, {childList:true, subtree:true, characterData:true});
+    }
+  })();
 </script>
 </body>
 </html>
