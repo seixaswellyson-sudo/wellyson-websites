@@ -392,7 +392,6 @@ footer .fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   if(!reduce){
     var tl=gsap.timeline({defaults:{ease:'power3.out'}});
     tl.from('.tilt',{y:40,opacity:0,duration:.45,stagger:.04},0)
-      .from('.hero h1 .hl',{yPercent:110,duration:.45,stagger:.04},.04)
       .from('.kick, .hero .sub, .hero .acts, .hero-stats',{opacity:0,y:12,duration:.4,stagger:.03},.08)
       .from('header',{opacity:0,duration:.4},.05);
   }
@@ -421,12 +420,12 @@ footer .fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   gsap.to('.t3',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.hero-copy',{yPercent:-10,opacity:.35,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
-  // section headline reveals (mask lines, scrubbed)
+  // headline reveals (mask lines, scrubbed)
   if(!reduce){
-    document.querySelectorAll('section:not(.hero) h2').forEach(function(h){
+    document.querySelectorAll('.hero h1, section:not(.hero) h2').forEach(function(h){
       var lines=h.querySelectorAll('.mask > span');
       if(!lines.length) return;
-      gsap.fromTo(lines,{yPercent:100},{yPercent:0,ease:'none',duration:1,stagger:.5,scrollTrigger:{trigger:h,start:'top 88%',end:'top 45%',scrub:true}});
+      gsap.fromTo(lines,{yPercent:100},{yPercent:0,ease:'none',duration:1,stagger:.15,scrollTrigger:{trigger:h,start:'top 85%',end:'top 25%',scrub:true}});
     });
   }
 
