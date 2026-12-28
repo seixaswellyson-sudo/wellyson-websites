@@ -410,8 +410,24 @@ footer .bottom{display:flex;justify-content:space-between;align-items:center;gap
   .mq{animation:none}
 }
 </style>
+<style id="intro-css">
+#intro{position:fixed;inset:0;z-index:99999;background:#030303;color:var(--cream);
+  display:flex;flex-direction:column;justify-content:space-between;padding:26px 34px 30px;
+  transition:transform 1s cubic-bezier(.76,0,.24,1);will-change:transform}
+#intro.gone{transform:translateY(-101%)}
+#intro.done{display:none}
+#intro .iw{font-family:var(--sans);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);opacity:.9}
+#intro .iw i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:8px;vertical-align:middle;box-shadow:0 0 12px var(--red)}
+#intro .in{font-family:var(--serif);font-size:clamp(66px,15vw,190px);line-height:.78;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;display:flex;align-items:flex-end;gap:10px}
+#intro .in b{font-family:var(--sans);font-size:13px;letter-spacing:.14em;color:var(--red);font-weight:600;margin-bottom:.9em}
+#intro .ibar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(244,241,234,.10)}
+#intro .ibar span{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 18px var(--red)}
+@media (max-width:640px){#intro{padding:22px 22px 26px}}
+</style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><span class="iw">Seixas<i></i></span><div class="in"><span id="inum">00</span><b>%</b></div><div class="ibar"><span></span></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lq" x="-20%" y="-20%" width="140%" height="140%">
   <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="9" result="n"/>
   <feGaussianBlur in="n" stdDeviation="2.5" result="nb"/>
@@ -963,7 +979,9 @@ html.mv-smooth{scroll-behavior:auto}
 .steps.pin .pinbg{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(60% 60% at 50% 50%,rgba(255,30,56,.16),rgba(194,14,31,.05) 45%,rgba(3,3,3,0) 72%);
   opacity:0;transition:opacity .2s linear}
-.steps.pin .pinlines{position:absolute;inset:0;pointer-events:none}
+.steps.pin .pinlines{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 0 110px,#000 210px);
+  mask-image:radial-gradient(circle at 50% 50%,transparent 0 110px,#000 210px)}
 .pline{position:absolute;left:50%;top:50%;width:min(38vw,300px);height:1px;background:linear-gradient(90deg,rgba(255,255,255,.02),rgba(255,30,56,.55));
   transform-origin:0 50%;transform:rotate(var(--a)) scaleX(0);transition:transform .55s cubic-bezier(.19,1,.22,1)}
 .pline.on{transform:rotate(var(--a)) scaleX(1)}
@@ -1090,5 +1108,35 @@ html.mv-smooth{scroll-behavior:auto}
 })();
 </script>
 
+
+<script>
+(function(){
+  var intro=document.getElementById('intro'); if(!intro) return;
+  var num=document.getElementById('inum'), bar=intro.querySelector('.ibar span');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function replay(){
+    var els=[].slice.call(document.querySelectorAll('.hero .badge,.hero .rule,.hero .lead,.hero .cta,.hero .cards,.hero h1'));
+    els.forEach(function(e){ e.classList.remove('on'); });
+    void document.body.offsetWidth;
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add('on'); }); }, 60);
+  }
+  function end(){
+    if(intro.classList.contains('gone')) return;
+    intro.classList.add('gone');
+    setTimeout(function(){ intro.classList.add('done'); }, 1150);
+    setTimeout(replay, 230);
+  }
+  if(reduce){ intro.classList.add('gone','done'); return; }
+  var t0=performance.now(), dur=900;
+  function tick(now){
+    var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3), v=Math.round(e*100);
+    num.textContent=(v<10?'0':'')+v;
+    if(bar) bar.style.width=(e*100).toFixed(1)+'%';
+    if(p<1) requestAnimationFrame(tick); else setTimeout(end,140);
+  }
+  requestAnimationFrame(tick);
+  setTimeout(end, 2800);
+})();
+</script>
 </body>
 </html>
