@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Botões de vidro — laboratório</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff1e38;--sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060607;color:#fff;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.art{position:fixed;inset:0;background:url('../hero-art.jpg') center top/cover no-repeat;filter:saturate(105%)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,7,.55),rgba(6,6,7,.86) 60%,#060607)}
+.wrap{position:relative;width:min(1120px,92vw);margin:0 auto;padding:56px 0 90px}
+h1{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.01em}
+.sub{margin-top:8px;color:rgba(255,255,255,.55);font-size:14.5px;max-width:60ch;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:38px}
+.cell{border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px 20px 26px;background:rgba(255,255,255,.022)}
+.cell h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+.cell p{font-size:12.5px;color:rgba(255,255,255,.4);margin-top:6px;line-height:1.45;min-height:34px}
+.stage{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.big{margin-top:40px;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:30px;background:rgba(255,255,255,.022)}
+.big .stage{gap:16px;margin-top:20px}
+.zoom{margin-top:26px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.09);height:230px;display:flex;align-items:center;justify-content:center;
+  background:url('../hero-art.jpg') center 38%/cover}
+.zoom .stage{transform:scale(1.9)}
+
+/* ---------- base ---------- */
+.g{position:relative;display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 26px;border-radius:999px;
+  font-size:15.5px;font-weight:500;color:#fff;text-decoration:none;isolation:isolate;overflow:hidden;cursor:pointer;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.g:hover{transform:translateY(-1.5px)}
+.g .txt{position:relative;z-index:3}
+
+/* 1. fosco: blur alto, branco baixo, aro fino */
+.g1{background:rgba(24,24,26,.55);border:1px solid rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(20px) saturate(115%);backdrop-filter:blur(20px) saturate(115%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.45)}
+
+/* 2. líquido: refração nas bordas + arco especular (estilo Apple) */
+.g2{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(9px) saturate(190%) url(#lq);backdrop-filter:blur(9px) saturate(190%) url(#lq);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -2px 6px rgba(255,255,255,.12),inset 0 0 22px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.5)}
+.g2::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% -22%,rgba(255,255,255,.75),rgba(255,255,255,.18) 32%,transparent 62%);
+  mix-blend-mode:screen;opacity:.75}
+.g2::after{content:"";position:absolute;left:8%;right:8%;bottom:3px;height:42%;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(255,255,255,.30),transparent 72%);filter:blur(3px);mix-blend-mode:screen;opacity:.6}
+
+/* 3. vermelho quente com halo largo */
+.g3{background:radial-gradient(115% 150% at 50% 8%,#ff7d4a,#f5451f 34%,#e02a1c 64%,#cf171c);border:1px solid rgba(255,150,120,.34);
+  box-shadow:inset 0 1px 0 rgba(255,200,170,.4),inset 0 -5px 14px rgba(120,8,0,.38),
+    0 7px 16px rgba(255,75,30,.34),0 18px 40px rgba(255,60,25,.4),0 0 100px 22px rgba(255,52,20,.32);
+  text-shadow:0 1px 2px rgba(95,0,10,.5)}
+
+/* 4. aro aceso: vidro escuro com borda em gradiente */
+.g4{background:rgba(10,10,12,.55);border:0;
+  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.g4::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:2;pointer-events:none;
+  background:conic-gradient(from 210deg,rgba(255,255,255,.85),rgba(255,255,255,.12) 22%,rgba(255,255,255,.06) 55%,rgba(255,255,255,.7) 78%,rgba(255,255,255,.85));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.g4::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 46%);mix-blend-mode:screen;opacity:.55}
+
+/* 5. vermelho em vidro (aro aceso + halo) */
+.g5{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.03) 42%),radial-gradient(120% 160% at 50% 0%,#ff6a4a,#e8271d 55%,#c0121c);border:0;
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,220,205,.55),0 12px 34px rgba(255,45,20,.34),0 0 90px 16px rgba(255,45,20,.24)}
+.g5::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:2;pointer-events:none;
+  background:conic-gradient(from 200deg,rgba(255,235,225,.9),rgba(255,140,120,.2) 30%,rgba(255,255,255,.06) 60%,rgba(255,190,170,.8) 85%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media (max-width:640px){.zoom{height:180px}.zoom .stage{transform:scale(1.4)}.big{padding:20px}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lq" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="9" result="n"/>
+  <feGaussianBlur in="n" stdDeviation="2.5" result="nb"/>
+  <feDisplacementMap in="SourceGraphic" in2="nb" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg>
+<div class="art"></div>
+<div class="wrap">
+  <h1>Botões de vidro — 5 versões em código</h1>
+  <p class="sub">Todos são CSS real sobre a arte do site. Nada de imagem de botão. O que muda é como cada um trata a luz, a refração e o aro.</p>
+
+  <div class="grid">
+    <div class="cell"><h2>1 · Fosco</h2><p>Vidro jateado: desfoca forte, quase sem branco, aro fino de 1px.</p>
+      <div class="stage"><a class="g g1" href="#"><span class="txt">Ver projetos</span></a></div></div>
+
+    <div class="cell"><h2>2 · Líquido</h2><p>Refração nas bordas (filtro SVG), arco de luz em cima e brilho embaixo, tipo o vidro do iOS.</p>
+      <div class="stage"><a class="g g2" href="#"><span class="txt">Ver projetos</span></a></div></div>
+
+    <div class="cell"><h2>3 · Vermelho quente</h2><p>Vermelho alaranjado, face lisa, halo largo embaixo.</p>
+      <div class="stage"><a class="g g3" href="#"><span class="txt">Agendar conversa</span></a></div></div>
+
+    <div class="cell"><h2>4 · Aro aceso</h2><p>Vidro escuro com a borda acesa em gradiente, luz só no contorno.</p>
+      <div class="stage"><a class="g g4" href="#"><span class="txt">Ver projetos</span></a></div></div>
+
+    <div class="cell"><h2>5 · Vermelho em vidro</h2><p>O vermelho virando vidro: aro aceso em cima, halo em volta.</p>
+      <div class="stage"><a class="g g5" href="#"><span class="txt">Agendar conversa</span></a></div></div>
+  </div>
+
+  <div class="big"><h2 style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)">Juntos, como ficariam no site</h2>
+    <div class="stage">
+      <a class="g g2" href="#"><span class="txt">Ver projetos</span></a>
+      <a class="g g3" href="#"><span class="txt">Agendar conversa</span></a>
+    </div>
+    <div class="stage" style="margin-top:14px">
+      <a class="g g4" href="#"><span class="txt">Ver projetos</span></a>
+      <a class="g g5" href="#"><span class="txt">Agendar conversa</span></a>
+    </div>
+    <div class="stage" style="margin-top:14px">
+      <a class="g g1" href="#"><span class="txt">Ver projetos</span></a>
+      <a class="g g3" href="#"><span class="txt">Agendar conversa</span></a>
+    </div>
+  </div>
+
+  <div class="zoom"><div class="stage">
+    <a class="g g2" href="#"><span class="txt">Ver projetos</span></a>
+    <a class="g g3" href="#"><span class="txt">Agendar conversa</span></a>
+  </div></div>
+</div>
+</body></html>
