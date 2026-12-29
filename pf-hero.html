@@ -489,7 +489,9 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   /* every section except the hero and the footer: 60px top and bottom on phones */
   .sec,.offer,.contact,.film{padding-top:60px;padding-bottom:60px}
   .hero__inner{min-height:100vh;min-height:100svh;align-content:start}
-  .hero__name{font-size:26vw;top:68vh;top:68svh;bottom:auto}
+  /* phones: the one-column hero is taller than the viewport, so pin the wordmark inside the first screen
+     (bottom edge just above the fold, behind the cut-out / copy) instead of at 10% of the full hero */
+  .hero__name{font-size:26vw;top:calc(100vh - 20.8vw - 14px);top:calc(100svh - 20.8vw - 14px);bottom:auto}
 }
 @media (max-width:1100px) and (min-width:901px){
   .hero__title{font-size:clamp(48px,5.5vw,70px)}
@@ -511,6 +513,8 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
     padding:clamp(108px,15vh,132px) var(--pad) clamp(28px,4.5vh,44px)}
   .hero__copy{grid-column:1;grid-row:auto;align-self:auto;margin-bottom:clamp(22px,4vh,36px)}
   .hero__portrait{grid-column:1;grid-row:auto;justify-self:stretch;width:100%;max-width:none;height:clamp(260px,48vh,500px);max-height:55vh;margin-bottom:calc(20px + .9525vw)}
+  .hero__copy{margin-bottom:0}
+  .hero__portrait{margin-bottom:20px}
   .hero__title{font-size:clamp(38px,11.6vw,78px);margin-bottom:16px}
   .hero__eyebrow{font-size:clamp(24px,5vw,34px);margin-bottom:8px}
   .hero__sub{max-width:32rem}
@@ -585,6 +589,29 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   .shot{border-radius:7px}
   .shot figcaption{padding:5px 6px 5px;gap:1px}
   .shot b{font-size:10px}
+}
+/* ---------- desktop hero: the cut-out stands bottom-right, running off the hero's bottom edge; the giant
+   WELLYSON sits behind his head and shoulders; the demo cards sit lower-left, clear of him ---------- */
+@media (min-width:901px){
+  .hero__inner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:1fr auto;align-items:end;
+    gap:clamp(20px,3vh,30px) clamp(20px,2.6vw,48px);
+    padding:clamp(112px,11.5vh,150px) var(--pad) clamp(34px,5vh,58px)}
+  .hero__copy{grid-column:1;grid-row:1;align-self:end;margin-bottom:0}
+  .hero__cards{grid-column:1;grid-row:2;align-self:end;justify-self:start;justify-content:flex-start;align-items:flex-end;padding-right:0}
+  .hero__cards .shot{width:150px}
+  /* cut-out: 80vh tall, right edge on the content edge, bottom pushed 13vh past the hero bottom so the frame
+     never ends in a flat cut; the top lands around the top third of the hero */
+  .hero__portrait{position:absolute;right:var(--pad);bottom:-13vh;z-index:2;width:auto;height:80vh;margin:0;
+    align-self:auto;justify-self:auto}
+  .hero__portrait img{width:auto;height:100%;max-width:none;object-fit:contain;object-position:50% 100%;
+    filter:none}
+  /* name: scaled so WELLYSON spans the hero behind his head and shoulders */
+  .hero__name{font-size:clamp(180px,28vw,600px);bottom:auto;top:calc(33vh - .8em)}
+  /* captions: room to breathe, stacked, nowrap — no clipped words on the 150px cards */
+  .hero__cards .shot figcaption{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 10px 9px}
+  .hero__cards .shot b{font-size:clamp(11px,.92vw,13.5px);letter-spacing:.04em;white-space:nowrap}
+  .hero__cards .shot small{font-size:clamp(9px,.68vw,10.5px);letter-spacing:.03em;white-space:nowrap}
+  .hero__cards .shot .cap-hide{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -1751,5 +1778,29 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   window.addEventListener('scroll', function () { window.clearTimeout(timer); timer = window.setTimeout(seen, 500); }, { passive: true });
 })();
 </script>
+/* hero caption fitter: on desktop cards, hide the small caption when the caption content cannot fit the card
+   instead of clipping it (the title itself always stays nowrap) */
+(function(){
+  function fitHeroCaptions(){
+    if (window.innerWidth < 901) return;
+    var shots = document.querySelectorAll('.hero__cards .shot');
+    for (var i = 0; i < shots.length; i++) {
+      var fig = shots[i].querySelector('figcaption'), small = fig && fig.querySelector('small'), b = fig && fig.querySelector('b');
+      if (!fig || !small || !b) continue;
+      small.classList.remove('cap-hide');
+      var cs = window.getComputedStyle(fig);
+      var inner = fig.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (small.scrollWidth > inner + 0.5 || b.scrollWidth > inner + 0.5) small.classList.add('cap-hide');
+    }
+  }
+  window.fitHeroCaptions = fitHeroCaptions;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitHeroCaptions);
+  else fitHeroCaptions();
+  window.addEventListener('load', fitHeroCaptions);
+  window.addEventListener('resize', fitHeroCaptions);
+  if (window.MutationObserver) {
+    new MutationObserver(fitHeroCaptions).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+})();
 </body>
 </html>
