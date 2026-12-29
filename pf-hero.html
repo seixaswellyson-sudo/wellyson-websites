@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js-reveal');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wellyson Seixas — Web Creator</title>
@@ -154,9 +155,10 @@ html[lang="pt-BR"] .lang-en{display:none !important}
 .hero__title .row > span{display:inline-block;white-space:nowrap}
 /* every word sits in its own overflow-hidden mask and rises from below, one short beat after the next */
 .hero__title .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .015em .09em;margin:0 -.015em -.09em}
-.hero__title .wi{display:inline-block;transform:translateY(118%);will-change:transform;
+.hero__title .wi{display:inline-block;transform:none;will-change:transform;
   transition:transform 1.05s var(--ease) var(--wd,0s)}
 .hero__title.is-in .wi{transform:none}
+html.js-reveal .hero__title:not(.is-in) .wi{transform:translateY(118%)}
 .hero__title .hl{color:var(--red);text-shadow:0 0 46px rgba(227,6,19,.55),0 0 110px rgba(227,6,19,.3)}
 /* the red words are painted from a gradient so one slow highlight can sweep across them once */
 .hero__title .hl .wm{padding-right:.07em;margin-right:-.07em}
@@ -197,7 +199,7 @@ html[lang="pt-BR"] .lang-en{display:none !important}
 .hero__cards{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-width:0;padding-bottom:4px}
 .shot{--rot:-3.2deg;position:relative;display:block;border-radius:12px;background:var(--ink-2);border:1px solid rgba(244,234,225,.14);overflow:hidden;
   box-shadow:0 24px 80px rgba(227,6,19,.38),0 2px 0 rgba(244,234,225,.06) inset;
-  opacity:0;transform:rotate(var(--rot)) translateY(30px);
+  opacity:1;transform:rotate(var(--rot));
   transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s),box-shadow .7s var(--ease),border-color .7s var(--ease);will-change:transform}
 .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%}
 .shot figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px 10px;background:linear-gradient(180deg,rgba(18,12,13,.92),rgba(11,7,8,.98))}
@@ -207,6 +209,7 @@ html[lang="pt-BR"] .lang-en{display:none !important}
 .shot:nth-child(2){--rot:2.4deg;width:61%;align-self:flex-end;margin-top:-8.5%;z-index:2}
 .shot:nth-child(3){--rot:-1.5deg;width:54%;margin-top:-11%;z-index:1}
 .shot.is-in{opacity:1;transform:rotate(var(--rot))}
+html.js-reveal .shot:not(.is-in){opacity:0;transform:rotate(var(--rot)) translateY(30px)}
 .shot.is-in:hover,.shot.is-in:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.02);border-color:rgba(227,6,19,.65);
   box-shadow:0 30px 96px rgba(227,6,19,.58),0 0 0 1px rgba(227,6,19,.5);z-index:5}
 
@@ -228,9 +231,12 @@ html[lang="pt-BR"] .lang-en{display:none !important}
 section[id]{scroll-margin-top:56px}
 .lead{font-size:clamp(16px,1.35vw,20px);line-height:1.6;color:var(--cream-70);max-width:38rem}
 .red{color:var(--red);text-shadow:0 0 48px rgba(227,6,19,.42)}
-.fade{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s)}
+.fade{transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s)}
+/* the hidden start state only exists once the first line of <head> has put .js-reveal on <html>; without JS every block is simply visible */
+html.js-reveal .fade:not(.is-in){opacity:0;transform:translateY(26px)}
 .fade.is-in{opacity:1;transform:none}
-.fade-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease) var(--d,0s)}
+.fade-img{transition:clip-path 1.4s var(--ease) var(--d,0s)}
+html.js-reveal .fade-img:not(.is-in){clip-path:inset(0 0 100% 0)}
 .fade-img.is-in{clip-path:inset(0 0 0 0)}
 
 /* 01 — profile */
@@ -481,14 +487,15 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
 @media (min-width:701px) and (max-width:900px){
   .hero__portrait{display:none}
 }
-/* phones (below 700px): the portrait is back, right side, 46vh, bottom-aligned to the hero, 0.9 opacity, same mask.
-   It sits above the headline (so the type passes behind him), under the cards and under the eyebrow/sub/buttons/cue;
-   the 20% rightward shift keeps the last words free and leaves only his head and shoulder overlapping. */
+/* phones (below 700px): the portrait is on the right side of the hero, 46vh tall, bottom-aligned, 0.9 opacity, same mask.
+   z-index 1 lifts it above the headline words (so the type passes behind him) while staying under the cards
+   (also 1, but later in the DOM) and under the eyebrow/sub/buttons/cue (3).
+   right:-6.48vh is the old 20% rightward shift (20% of a 46vh-tall 290/412 box = 6.48vh), kept as a plain offset. */
 @media (max-width:700px){
   /* every section except the hero and the footer: 60px top and bottom on phones */
   .sec,.offer,.contact,.film{padding-top:60px;padding-bottom:60px}
   .hero__inner{min-height:100vh;min-height:100svh;align-content:start}
-  .hero__portrait{display:block;top:auto;bottom:0;right:0;left:auto;height:46vh;z-index:0;translate:20% 0}
+  .hero__portrait{display:block;top:auto;bottom:0;left:auto;right:-6.48vh;height:46vh;z-index:1}
   .hero__portrait.fade.is-in{opacity:.9}
 }
 @media (max-width:1100px) and (min-width:901px){
@@ -602,7 +609,6 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
 }
 </style>
 <script src="https://seixaswellyson-sudo.github.io/wellyson-websites/analytics-consent-pf.js" defer></script>
-<script src="https://seixaswellyson-sudo.github.io/wellyson-websites/analytics-pf.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#about" data-i18n="skip">Pular para o conteúdo</a>
@@ -1369,13 +1375,20 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   /* ---------- calm reveals: fade and rise once, never re-run ---------- */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealables = [].slice.call(document.querySelectorAll('.fade, .fade-img, .shot, .hero__title'));
+  function revealAll() { revealables.forEach(function (el) { el.classList.add('is-in'); }); }
   if (reduce || !('IntersectionObserver' in window)) {
-    revealables.forEach(function (el) { el.classList.add('is-in'); });
+    revealAll();
   } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
-    revealables.forEach(function (el) { io.observe(el); });
+    var io = null;
+    try {
+      io = new IntersectionObserver(function (entries) {
+        try { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }); }
+        catch (err) { revealAll(); }
+      }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+      revealables.forEach(function (el) { io.observe(el); });
+    } catch (err) {
+      revealAll(); /* the observer refused to start: nothing may stay hidden */
+    }
     /* the hero is on screen at load: let it play at once, and make sure it never stays hidden */
     requestAnimationFrame(function () { requestAnimationFrame(function () { document.querySelectorAll('.hero .fade, .hero .shot, .hero__title').forEach(function (el) { el.classList.add('is-in'); }); }); });
     window.setTimeout(function () { document.querySelectorAll('.hero .fade, .hero .shot, .hero__title').forEach(function (el) { el.classList.add('is-in'); }); }, 1200);
@@ -1568,6 +1581,172 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
     sync();
   })();
 
+})();
+</script>
+
+<!-- analytics: the same endpoint and payload as the old remote analytics-pf.js, now inline so it actually runs here.
+     The remote file returned at its host/path guard on every other URL and, even on its own path, its tick() required
+     `header.hero` (this page uses section#index), so no page view was ever started and send() always returned early.
+     Init and every send log a line prefixed with [analytics] in the console. -->
+<script>
+(function () {
+  'use strict';
+  var EP = 'https://script.google.com/macros/s/AKfycbzcBMnN1Jps4zhwIpAhpyIRjlHTwki0V3Uao2sDwZQHz6r6VvxeVMps8HR9VHZVH38Ikw/exec';
+  var CONSENT = 'portfolio.pf.analytics.v1';
+  var PAGE = location.pathname || '/';
+  var MILESTONES = [25, 50, 75, 100];
+  function log() {
+    if (!window.console || !console.log) return;
+    console.log.apply(console, ['[analytics]'].concat(Array.prototype.slice.call(arguments)));
+  }
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(EP)) { log('init skipped: endpoint is not a Google Apps Script /exec URL'); return; }
+  if (!window.crypto || !crypto.getRandomValues) { log('init skipped: crypto.getRandomValues unavailable'); return; }
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') { log('init skipped: Do Not Track / Global Privacy Control is on'); return; }
+
+  var view = null, seq = 0, reached = {}, scrollQueued = false;
+
+  function choice() { try { return localStorage.getItem(CONSENT); } catch (e) { return null; } }
+  function permitted() { return choice() === 'accepted'; }
+  function token() {
+    return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (v) { return ('0' + v.toString(16)).slice(-2); }).join('');
+  }
+
+  /* the only function that talks to the endpoint: logs the payload, then tries sendBeacon, then a keepalive fetch.
+     Same envelope as before: {schema, page, view, seq, kind, ...}. */
+  function send(kind, fields) {
+    if (!view) { log('send skipped (' + kind + '): no page view yet'); return false; }
+    if (!permitted()) { log('send skipped (' + kind + '): consent is not accepted'); return false; }
+    var msg = JSON.stringify(Object.assign({ schema: 'et-engagement-v2', page: PAGE, view: view, seq: ++seq, kind: kind }, fields || {}));
+    log('send', kind, '#' + seq, msg);
+    var beacon = false;
+    try { beacon = !!(navigator.sendBeacon && navigator.sendBeacon(EP, new Blob([msg], { type: 'text/plain' }))); } catch (e) { beacon = false; }
+    if (beacon) { log('sent', kind, 'via navigator.sendBeacon'); return true; }
+    try {
+      fetch(EP, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: msg })
+        .then(function () { log('sent', kind, 'via fetch (keepalive)'); }, function (err) { log('send FAILED', kind, 'via fetch:', (err && err.message) || err); });
+      return true;
+    } catch (e) { log('send FAILED', kind, (e && e.message) || e); return false; }
+  }
+
+  /* page view: once per page load, the moment consent is accepted (already stored at load, or Allow pressed later) */
+  function startView(why) {
+    if (view) return true;
+    if (!permitted()) return false;
+    view = token(); seq = 0; reached = {};
+    log('init page view (' + why + ')');
+    send('view', {});
+    checkScroll('view');
+    return true;
+  }
+
+  /* scroll milestones: 25 / 50 / 75 / 100% of the scrollable distance, each sent once per page view */
+  function depth() {
+    var docEl = document.documentElement, body = document.body;
+    var h = window.innerHeight || docEl.clientHeight || 0;
+    var doc = Math.max(docEl.scrollHeight || 0, docEl.offsetHeight || 0, body ? body.scrollHeight || 0 : 0);
+    var max = doc - h;
+    if (max < 120) return 0;
+    var y = window.pageYOffset || docEl.scrollTop || (body ? body.scrollTop : 0) || 0;
+    return Math.max(0, Math.min(100, Math.round(y * 100 / max)));
+  }
+  function checkScroll(why) {
+    if (!view) return;
+    var p = depth();
+    if (p <= 0) return;
+    for (var i = 0; i < MILESTONES.length; i++) {
+      var m = MILESTONES[i];
+      if (p >= m && !reached[m]) {
+        reached[m] = true;
+        log('scroll milestone ' + m + '% reached (' + why + ', at ' + p + '%)');
+        send('scroll', { milestone: m, percent: p });
+      }
+    }
+  }
+  function queueScroll() {
+    if (scrollQueued || !view) return;
+    scrollQueued = true;
+    requestAnimationFrame(function () { scrollQueued = false; checkScroll('scroll'); });
+  }
+
+  /* clicks: WhatsApp (floating button, contact buttons, footer, sample dialog opener and its Send button)
+     and book-a-call links pointing at /agenda-wellyson/ */
+  function sectionOf(el) {
+    var host = el.closest('section[id], footer, header, main, dialog');
+    if (!host) return 'page';
+    if (host.id) return host.id;
+    return host.tagName.toLowerCase();
+  }
+  function clickKey(el) {
+    if (el.closest('.pf-cookie-box, .pf-cookie-pref')) return '';
+    if (el.id === 'wa-float') return 'whatsapp:float';
+    if (el.closest('#sample-form') && (el.matches('.sample__send') || el.type === 'submit')) return 'whatsapp:sample-send';
+    if (!el.closest('main, header, footer')) return '';
+    var a = el.closest('a[href]'), u = null;
+    if (a) { try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { u = null; } }
+    if (u) {
+      var host = u.hostname.toLowerCase();
+      if (host === 'wa.me' || host === 'api.whatsapp.com' || host === 'wa.link') {
+        if (a.hasAttribute('data-sample-open')) return 'whatsapp:sample-open:' + sectionOf(a);
+        return 'whatsapp:' + sectionOf(a);
+      }
+      if (/\/agenda-wellyson(\/|$)/.test(u.pathname)) return 'agenda:' + sectionOf(a);
+    }
+    return '';
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var el = t && t.closest ? t.closest('a[href], button') : null;
+    if (!el || !permitted()) return;
+    var key = clickKey(el);
+    if (!key) return;
+    if (!startView('click ' + key)) return;
+    log('click', key);
+    send('click', { control: key });
+  }, true);
+
+  /* consent arrives from the consent script's Allow button (pf-analytics-choice) or from another tab (storage) */
+  window.addEventListener('pf-analytics-choice', function () { log('consent choice:', choice() || 'none'); startView('consent accepted on this page'); });
+  window.addEventListener('storage', function (e) {
+    if (e.key && e.key !== CONSENT) return;
+    log('consent changed in another tab:', choice() || 'none');
+    startView('consent accepted in another tab');
+  });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { startView('page visible'); checkScroll('visible'); } });
+  window.addEventListener('pageshow', function () { startView('pageshow'); });
+  window.addEventListener('scroll', queueScroll, { passive: true });
+  window.addEventListener('resize', queueScroll, { passive: true });
+
+  log('init', JSON.stringify({ endpoint: EP, page: PAGE, consent: choice() || 'none', milestones: MILESTONES }));
+  startView('load: consent already accepted');
+  if (!view) log('init: no page view sent yet — waiting for consent');
+  if (document.readyState === 'complete') setTimeout(report, 0); else window.addEventListener('load', report);
+  function report() {
+    checkScroll('load');
+    log('status: consent UI ' + (document.querySelector('.pf-cookie-box') ? 'present' : 'absent') + '; page view ' + (view ? 'sent (' + view + ')' : 'not sent yet') + '; ' + seq + ' event(s) sent');
+  }
+})();
+</script>
+<!-- reveal failsafe: its own script, so an error in the main script cannot leave content hidden.
+     On window load and again 2 seconds later (and once more 2 seconds after this runs), everything inside or above
+     the viewport gets .is-in, whether or not IntersectionObserver reported it; after each scroll it re-checks once
+     the scroll settles, which only ever catches elements the observer missed. -->
+<script>
+(function () {
+  var SEL = '.fade:not(.is-in), .fade-img:not(.is-in), .shot:not(.is-in), .hero__title:not(.is-in)';
+  function seen() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var list = document.querySelectorAll(SEL);
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (r.top < vh) list[i].classList.add('is-in'); /* inside the viewport or already above it */
+    }
+  }
+  window.addEventListener('load', function () { seen(); window.setTimeout(seen, 2000); });
+  window.addEventListener('pageshow', seen);
+  window.setTimeout(seen, 2000);
+  if (document.readyState === 'complete') seen();
+  var timer = 0;
+  window.addEventListener('scroll', function () { window.clearTimeout(timer); timer = window.setTimeout(seen, 500); }, { passive: true });
 })();
 </script>
 </body>
