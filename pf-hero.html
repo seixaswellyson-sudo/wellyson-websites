@@ -1,2401 +1,1068 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wellyson Seixas — Done-for-you websites</title>
-<meta name="description" content="Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wellyson Seixas — Web Creator</title>
+<meta name="description" content="Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates. Web creator in Blumenau, SC.">
+<meta name="theme-color" content="#0B0708">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wellyson Seixas — Web Creator">
+<meta property="og:description" content="I build websites that turn visitors into leads. Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0B0708;
-    --cream: #F4EAE1;
-    --crimson: #E30613;
-    --cream-80: rgba(244, 234, 225, 0.82);
-    --cream-70: rgba(244, 234, 225, 0.70);
-    --cream-65: rgba(244, 234, 225, 0.65);
-    --cream-40: rgba(244, 234, 225, 0.4);
-    --cream-18: rgba(244, 234, 225, 0.18);
-    --cream-12: rgba(244, 234, 225, 0.12);
-    --cream-08: rgba(244, 234, 225, 0.08);
-    --dark: #0B0708;
-    --panel: #150A0B;
-    --panel-deep: #2A0A0C;
-    --accent: #E30613;
-    --ease: cubic-bezier(.16, 1, .3, 1);
-    --display: "Anton", "Arial Narrow", "Inter", sans-serif;
-    --script: "Yellowtail", cursive;
-    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
+/* ============================================================
+   Wellyson Seixas — Web Creator
+   Palette: #0B0708 ink · #E30613 red · #F4EAE1 cream
+   Type: Anton (display) · Yellowtail (script eyebrow) · Inter (text)
+   Layout language studied from kononenkogroup.com at 1440 / 768 / 390:
+   full-bleed 100vh hero, wordmark left + tiny lowercase nav right,
+   huge headline anchored on the image, long airy sections, calm fades.
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#0B0708;
+  --ink-2:#120C0D;
+  --ink-3:#171011;
+  --red:#E30613;
+  --red-soft:rgba(227,6,19,.55);
+  --red-line:rgba(227,6,19,.85);
+  --cream:#F4EAE1;
+  --cream-70:rgba(244,234,225,.7);
+  --cream-50:rgba(244,234,225,.5);
+  --cream-30:rgba(244,234,225,.3);
+  --hair:rgba(244,234,225,.1);
+  --display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --script:"Yellowtail","Brush Script MT",cursive;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --pad:clamp(18px,6vw,84px);
+  --max:1440px;
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--ink)}
+body{
+  margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);
+  font-size:1rem;line-height:1.65;font-weight:400;letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,figure{margin:0}
+::selection{background:var(--red);color:var(--cream)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-70px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;
+  background:var(--cream);color:var(--ink);border-radius:999px;font:500 .9rem/1 var(--sans);transition:top .25s var(--ease)}
+.skip:focus{top:12px}
 
-  h1, h2 {
-    font-family: var(--display);
-    text-transform: uppercase;
-    line-height: .92;
-    letter-spacing: -.01em;
-  }
+/* ---------- fixed header: transparent over the hero, frosted once scrolled ---------- */
+.site-head{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
+  padding:clamp(18px,1.7vw,26px) var(--pad);
+  transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease);
+}
+.site-head::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,7,8,.74) 0%,rgba(11,7,8,.28) 55%,rgba(11,7,8,0) 100%);
+  transition:opacity .5s var(--ease)}
+.site-head.is-stuck{background:rgba(11,7,8,.8);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 rgba(244,234,225,.07),0 24px 60px -30px rgba(0,0,0,.9)}
+.site-head.is-stuck::before{opacity:0}
+.brand{display:inline-flex;flex-direction:column;font-family:var(--display);font-size:clamp(13px,1.02vw,15px);font-weight:400;
+  line-height:1.02;letter-spacing:.085em;text-transform:uppercase;color:var(--cream);padding-top:2px}
+.brand span{display:block;white-space:nowrap}
+.brand i{font-style:normal;color:var(--red);text-shadow:0 0 14px rgba(227,6,19,.85)}
+.head__right{display:flex;align-items:center;gap:clamp(16px,2.4vw,38px)}
+.nav{display:flex;align-items:center;gap:clamp(12px,1.65vw,26px)}
+.nav a{position:relative;font-size:12px;line-height:1;letter-spacing:.055em;text-transform:lowercase;color:var(--cream-70);
+  padding:8px 0;transition:color .35s var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--red);
+  box-shadow:0 0 10px rgba(227,6,19,.9);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.nav a:hover{color:var(--cream)}
+.nav a:hover::after,.nav a.is-active::after{transform:scaleX(1)}
+.nav a.is-active{color:var(--cream)}
+.lang{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.12em;font-weight:500;color:var(--cream-30)}
+.lang button{padding:9px 2px;min-width:26px;font-size:11px;letter-spacing:.12em;font-weight:600;color:var(--cream-50);transition:color .3s var(--ease),text-shadow .3s var(--ease)}
+.lang button:hover{color:var(--cream)}
+.lang button[aria-pressed="true"]{color:var(--cream);text-shadow:0 0 16px rgba(227,6,19,.55)}
 
-  *, *::before, *::after { box-sizing: border-box; }
+/* ---------- hero: full-bleed image, headline on the image, neon grid floor ---------- */
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--ink)}
+.hero__bg{position:absolute;inset:0;z-index:-4}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(.62) brightness(.5) contrast(1.06);transform:scale(1.06);animation:heroDrift 14s var(--ease) both}
+@keyframes heroDrift{from{transform:scale(1.12)}to{transform:scale(1.06)}}
+.hero__shade{position:absolute;inset:0;z-index:-3;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(11,7,8,.97) 0%,rgba(11,7,8,.9) 34%,rgba(11,7,8,.58) 62%,rgba(11,7,8,.5) 100%),
+    linear-gradient(180deg,rgba(11,7,8,.82) 0%,rgba(11,7,8,.18) 28%,rgba(11,7,8,.5) 66%,rgba(11,7,8,.96) 100%);
+}
+/* the neon floor: rotated grid plane, lines fade toward the horizon, background-position drifts slowly */
+.floor-wrap{position:absolute;left:0;right:0;bottom:0;height:56%;z-index:-2;overflow:hidden;pointer-events:none;
+  perspective:460px;perspective-origin:50% 0%;-webkit-mask-image:none}
+.floor-wrap::before{content:"";position:absolute;left:8%;right:8%;top:0;height:2px;filter:blur(1px);
+  background:linear-gradient(90deg,transparent,rgba(227,6,19,.85) 22%,rgba(227,6,19,.85) 78%,transparent);
+  box-shadow:0 0 34px 8px rgba(227,6,19,.5);opacity:.75}
+.floor{position:absolute;left:-28%;right:-28%;bottom:-44%;height:128%;transform-origin:50% 100%;transform:rotateX(67deg);
+  background-image:
+    repeating-linear-gradient(90deg,rgba(227,6,19,.85) 0 1.6px,transparent 1.6px 92px),
+    repeating-linear-gradient(0deg,rgba(227,6,19,.85) 0 1.6px,transparent 1.6px 92px);
+  background-position:0 0,0 0;
+  filter:drop-shadow(0 0 12px rgba(227,6,19,.8));
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.82) 26%,rgba(0,0,0,.34) 60%,transparent 88%);
+  mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.82) 26%,rgba(0,0,0,.34) 60%,transparent 88%);
+  animation:floor-run 3.8s linear infinite;
+}
+@keyframes floor-run{from{background-position:0 0,0 0}to{background-position:0 92px,0 92px}}
+.floor-wrap::after{content:"";position:absolute;inset:auto 0 0 0;height:78%;pointer-events:none;
+  background:radial-gradient(60% 70% at 50% 100%,rgba(227,6,19,.34) 0%,rgba(227,6,19,.12) 45%,rgba(227,6,19,0) 78%)}
+/* red halo behind the headline */
+.halo{position:absolute;z-index:-2;left:-8%;top:31%;width:min(68vw,900px);aspect-ratio:1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(227,6,19,.4) 0%,rgba(227,6,19,.36) 36%,rgba(227,6,19,.2) 62%,rgba(227,6,19,0) 86%);
+  filter:blur(90px);
+}
+.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:clamp(24px,3vw,56px);
+  width:100%;max-width:var(--max);margin:0 auto;min-height:100vh;min-height:100svh;
+  padding:clamp(112px,11.5vh,150px) var(--pad) clamp(34px,5vh,58px)}
+.hero__copy{min-width:0}
+.hero__eyebrow{font-family:var(--script);font-size:clamp(24px,2.3vw,36px);line-height:1.1;color:var(--red);font-weight:400;
+  text-shadow:0 0 22px rgba(227,6,19,.6),0 0 60px rgba(227,6,19,.3);margin-bottom:clamp(8px,1vw,18px);padding-left:.12em}
+.hero__title{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--cream);
+  font-size:clamp(52px,6.15vw,90px);line-height:.92;letter-spacing:.004em;margin:0 0 clamp(18px,2.2vh,28px) 0}
+.hero__title .lang-pt,.hero__title .lang-en,.display .lang-pt,.display .lang-en{display:block}
+.display .lang-pt > span,.display .lang-en > span{display:block}
+html[lang="en"] .lang-pt{display:none !important}
+html[lang="pt-BR"] .lang-en{display:none !important}
+.hero__title .row{display:block;overflow:hidden;padding:0 .07em .035em 0;margin-bottom:-.035em}
+.hero__title .row--m{display:none}
+.hero__title .row > span{display:inline-block;white-space:nowrap;will-change:transform;transform:translateY(112%);
+  transition:transform 1.05s var(--ease) var(--d,0s)}
+.hero__title.is-in .row > span{transform:none}
+.hero__title .hl{color:var(--red);text-shadow:0 0 46px rgba(227,6,19,.55),0 0 110px rgba(227,6,19,.3)}
+.hero__sub{max-width:34rem;font-size:clamp(15px,1.16vw,18px);line-height:1.62;color:var(--cream-70)}
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:clamp(24px,3.4vh,38px)}
 
-  html {
-    scroll-behavior: smooth;
-    background: var(--bg);
-  }
+/* buttons: soft red glow on the primary, restrained ghost */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;
+  border-radius:999px;font-family:var(--sans);font-size:.95rem;font-weight:500;letter-spacing:.01em;line-height:1;white-space:nowrap;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease),color .45s var(--ease)}
+.btn i,.work-card__go i{position:relative;display:inline-block;flex:none;font-style:normal}
+.btn i{width:12px;height:12px;transform:translateY(1px);transition:transform .45s var(--ease)}
+.btn i::before,.work-card__go i::before{content:"";position:absolute;left:-1px;top:50%;width:15px;height:1.7px;border-radius:2px;background:currentColor;transform:translateY(-50%) rotate(-45deg)}
+.btn i::after,.work-card__go i::after{content:"";position:absolute;right:0;top:1px;width:7px;height:7px;border-top:1.7px solid currentColor;border-right:1.7px solid currentColor;border-radius:1.5px}
+.btn--primary{background:var(--red);color:var(--cream);
+  box-shadow:0 10px 34px rgba(227,6,19,.42),0 0 0 1px rgba(227,6,19,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.btn--primary:hover{transform:translateY(-2px);background:#f00a18;box-shadow:0 16px 52px rgba(227,6,19,.6),0 0 0 1px rgba(227,6,19,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn--primary:hover i{transform:translate(3px,-2px)}
+.btn--primary:active{transform:translateY(0)}
+.btn--ghost{color:var(--cream);border:1px solid rgba(244,234,225,.24);background:rgba(244,234,225,.04)}
+.btn--ghost:hover{border-color:rgba(227,6,19,.75);box-shadow:0 8px 30px rgba(227,6,19,.25);transform:translateY(-2px)}
+.hero__cue{display:flex;align-items:center;gap:12px;margin-top:clamp(22px,3.2vh,34px);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-50)}
+.hero__cue i{position:relative;display:block;width:46px;height:1px;background:rgba(244,234,225,.22);overflow:hidden}
+.hero__cue i::after{content:"";position:absolute;inset:0;background:var(--red);box-shadow:0 0 10px rgba(227,6,19,.9);animation:cueRun 2.6s var(--ease) infinite}
+@keyframes cueRun{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--cream);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-  }
-  body.menu-open { overflow: hidden; }
+/* hero screenshot cards: tilted, layered, each lit by a red underglow */
+.hero__cards{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-width:0;padding-bottom:4px}
+.shot{--rot:-3.2deg;position:relative;display:block;border-radius:12px;background:var(--ink-2);border:1px solid rgba(244,234,225,.14);overflow:hidden;
+  box-shadow:0 24px 80px rgba(227,6,19,.38),0 2px 0 rgba(244,234,225,.06) inset;
+  opacity:0;transform:rotate(var(--rot)) translateY(30px);
+  transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s),box-shadow .7s var(--ease),border-color .7s var(--ease);will-change:transform}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%}
+.shot figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px 10px;background:linear-gradient(180deg,rgba(18,12,13,.92),rgba(11,7,8,.98))}
+.shot b{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(11px,1vw,14px);line-height:1.1;white-space:nowrap}
+.shot small{font-size:clamp(9px,.78vw,11px);letter-spacing:.06em;color:var(--cream-50);white-space:nowrap}
+.shot:nth-child(1){--rot:-3.2deg;width:70%;z-index:3}
+.shot:nth-child(2){--rot:2.4deg;width:61%;align-self:flex-end;margin-top:-8.5%;z-index:2}
+.shot:nth-child(3){--rot:-1.5deg;width:54%;margin-top:-11%;z-index:1}
+.shot.is-in{opacity:1;transform:rotate(var(--rot))}
+.shot.is-in:hover,.shot.is-in:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.02);border-color:rgba(227,6,19,.65);
+  box-shadow:0 30px 96px rgba(227,6,19,.58),0 0 0 1px rgba(227,6,19,.5);z-index:5}
 
-  ::selection { background: var(--crimson); color: #0B0708; }
+/* ---------- shared section language: generous air, tiny labels, calm fades ---------- */
+.sec{position:relative;padding:clamp(92px,12.5vw,196px) var(--pad)}
+.wrap{width:100%;max-width:var(--max);margin:0 auto}
+.rule{position:relative;height:1px;border:0;margin:0;background:linear-gradient(90deg,transparent 0%,rgba(227,6,19,.7) 16%,rgba(227,6,19,.7) 84%,transparent 100%);
+  box-shadow:0 0 16px rgba(227,6,19,.55),0 0 44px rgba(227,6,19,.24);opacity:.8}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-50)}
+.kicker b{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.12em;color:var(--red);text-shadow:0 0 18px rgba(227,6,19,.65)}
+.kicker::after{content:"";width:44px;height:1px;background:rgba(227,6,19,.65);box-shadow:0 0 10px rgba(227,6,19,.7)}
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--cream);letter-spacing:.004em;line-height:.94}
+.display span{white-space:nowrap}
+.display span.fade{white-space:nowrap}
+section[id]{scroll-margin-top:56px}
+.lead{font-size:clamp(16px,1.35vw,20px);line-height:1.6;color:var(--cream-70);max-width:38rem}
+.red{color:var(--red);text-shadow:0 0 48px rgba(227,6,19,.42)}
+.fade{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s)}
+.fade.is-in{opacity:1;transform:none}
+.fade-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease) var(--d,0s)}
+.fade-img.is-in{clip-path:inset(0 0 0 0)}
 
-  a { color: inherit; }
-  a:focus-visible,
-  button:focus-visible,
-  [tabindex]:focus-visible {
-    outline: 2px solid var(--cream);
-    outline-offset: 3px;
-  }
+/* 01 — profile */
+.intro{background:var(--ink)}
+.intro__head{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.intro__title{font-size:clamp(33px,7.15vw,112px)}
+.intro__title span{display:block}
+.intro__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);margin-top:clamp(52px,7vw,104px);padding-top:clamp(22px,2.6vw,34px);border-top:1px solid var(--hair)}
+.intro__cols h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(14px,1.15vw,17px);letter-spacing:.1em;color:var(--cream);margin-bottom:12px}
+.intro__cols p{font-size:clamp(14px,.98vw,15.5px);line-height:1.65;color:var(--cream-70);max-width:24rem}
 
-  /* ================= Header ================= */
-  .site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 32px;
-    background: transparent;
-  }
+/* 02 — facts band */
+.facts{background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 22%,var(--ink-2) 78%,var(--ink) 100%)}
+.facts__statement{font-size:clamp(32px,6.6vw,102px);margin-top:clamp(30px,4vw,52px)}
+.facts__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,44px);margin-top:clamp(54px,7vw,100px)}
+.fact{padding-top:20px;border-top:1px solid var(--hair);transition:border-color .5s var(--ease)}
+.fact:hover{border-color:rgba(227,6,19,.6)}
+.fact b{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.5vw,38px);line-height:1;color:var(--red);text-shadow:0 0 26px rgba(227,6,19,.4);margin-bottom:10px}
+.fact b i{font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--cream-50);text-shadow:none}
+.fact h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(14px,1.15vw,17px);letter-spacing:.1em;margin-bottom:8px}
+.fact p{font-size:clamp(13.5px,.95vw,15px);line-height:1.62;color:var(--cream-70)}
 
-  .header-scrim {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 99;
-    height: 140px;
-    background: linear-gradient(to bottom, rgba(11,7,8,.92) 0%, rgba(11,7,8,.72) 45%, rgba(11,7,8,0) 100%);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms ease;
-  }
-  .header-scrim.is-scrolled { opacity: 1; }
+/* 03 — process */
+.process__head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end;gap:clamp(24px,4vw,72px)}
+.process__title{font-size:clamp(34px,6.3vw,98px);margin-top:clamp(22px,2.8vw,40px)}
+.process__title span{display:block}
+.process__lead{padding-bottom:.4em}
+.steps{margin-top:clamp(46px,6vw,88px);border-top:1px solid var(--hair)}
+.step{display:grid;grid-template-columns:clamp(64px,8vw,120px) minmax(0,.9fr) minmax(0,1.1fr);align-items:baseline;gap:clamp(14px,3vw,48px);
+  padding:clamp(24px,2.8vw,38px) 0;border-bottom:1px solid var(--hair);transition:border-color .5s var(--ease),background .5s var(--ease)}
+.step:hover{border-color:rgba(227,6,19,.55)}
+.step__n{font-family:var(--display);font-size:clamp(26px,3.1vw,48px);line-height:.9;color:var(--red);text-shadow:0 0 30px rgba(227,6,19,.35)}
+.step h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(19px,2.25vw,34px);line-height:1;letter-spacing:.02em}
+.step p{font-size:clamp(14px,1vw,16px);line-height:1.65;color:var(--cream-70);max-width:36rem}
 
-  @media (max-width: 899px) {
-    .header-scrim { height: 110px; }
-  }
+/* 04 — work: six real screenshots, staggered like an editorial index */
+.work{background:var(--ink)}
+.work__head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:clamp(24px,4vw,72px)}
+.work__title{font-size:clamp(34px,7.3vw,114px);margin-top:clamp(22px,2.8vw,40px)}
+.work__title span{display:block}
+.work__note{font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:var(--cream-70);max-width:30rem;padding-bottom:.5em}
+.work__note b{color:var(--cream);font-weight:500}
+.work__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6.4vw,104px) clamp(24px,4vw,72px);margin-top:clamp(56px,7.5vw,112px)}
+.work-card{position:relative;display:block;min-width:0}
+.work-card:nth-child(even){transform:translateY(clamp(28px,5vw,84px))}
+.work-card__frame{position:relative;border-radius:12px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(244,234,225,.1);
+  box-shadow:0 22px 60px -18px rgba(0,0,0,.85);transition:box-shadow .7s var(--ease),border-color .7s var(--ease),transform .7s var(--ease)}
+.work-card__frame img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.1s var(--ease),filter .7s var(--ease)}
+.work-card:hover .work-card__frame,.work-card:focus-visible .work-card__frame{border-color:rgba(227,6,19,.6);
+  box-shadow:0 30px 90px rgba(227,6,19,.36),0 0 0 1px rgba(227,6,19,.35);transform:translateY(-5px)}
+.work-card:hover .work-card__frame img,.work-card:focus-visible .work-card__frame img{transform:scale(1.035)}
+.badge{position:absolute;left:14px;top:14px;padding:6px 11px;border-radius:999px;background:rgba(11,7,8,.82);border:1px solid rgba(244,234,225,.18);
+  font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(227,6,19,.95);margin-right:7px;vertical-align:1px}
+.work-card__meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding:clamp(16px,1.6vw,22px) 2px 0}
+.work-card__meta h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(19px,2vw,30px);line-height:1.05;letter-spacing:.025em}
+.work-card__tag{font-size:12.5px;letter-spacing:.06em;color:var(--cream-50)}
+.work-card__go{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-70);transition:color .4s var(--ease)}
+.work-card__go i{width:11px;height:11px;margin-left:2px;color:var(--red);transform:translateY(1px);transition:transform .45s var(--ease)}
+.work-card:hover .work-card__go{color:var(--cream)}
+.work-card:hover .work-card__go i{transform:translate(3px,-2px)}
 
-  .logo-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    flex: none;
-    text-decoration: none;
-  }
-  .logo-link img {
-    display: block;
-    height: 30px;
-    width: auto;
-  }
+/* 05 — method */
+.method{background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 26%,var(--ink-2) 82%,var(--ink) 100%)}
+.method__head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:clamp(24px,4vw,72px)}
+.method__title{font-size:clamp(34px,6.3vw,98px);margin-top:clamp(22px,2.8vw,40px)}
+.method__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,88px);margin-top:clamp(46px,6vw,88px)}
+.method__item{display:grid;grid-template-columns:clamp(38px,3.6vw,56px) minmax(0,1fr);gap:clamp(10px,1.4vw,22px);align-items:baseline;
+  padding:clamp(20px,2.1vw,28px) 0;border-top:1px solid var(--hair);transition:border-color .5s var(--ease)}
+.method__item:hover{border-color:rgba(227,6,19,.55)}
+.method__item b{font-family:var(--display);font-weight:400;font-size:clamp(15px,1.35vw,20px);color:var(--red);text-shadow:0 0 22px rgba(227,6,19,.45)}
+.method__item p{font-size:clamp(14.5px,1.05vw,17px);line-height:1.58;color:var(--cream)}
 
-  .nav-wrap {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 50%;
-    margin-top: -26px;
-  }
+/* 06 — people & process */
+.people__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,96px)}
+.people__title{font-size:clamp(34px,6.3vw,98px);margin-top:clamp(22px,2.8vw,40px)}
+.people__title span{display:block}
+.people__body p{font-size:clamp(15.5px,1.22vw,19px);line-height:1.68;color:var(--cream-70);max-width:34rem}
+.people__body p + p{margin-top:1.1em}
+.people__body p:first-child{color:var(--cream)}
+.people__notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.8vw,40px);margin-top:clamp(50px,6.5vw,92px)}
+.note{padding-top:20px;border-top:1px solid var(--hair);transition:border-color .5s var(--ease)}
+.note:hover{border-color:rgba(227,6,19,.55)}
+.note b{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:400;font-size:clamp(15px,1.2vw,18px);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px}
+.note b i{font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--red);text-shadow:0 0 14px rgba(227,6,19,.7)}
+.note p{font-size:clamp(13.5px,.95vw,15px);line-height:1.62;color:var(--cream-70);max-width:26rem}
 
-  .main-nav {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 4px;
-    border-radius: 999px;
-    border: 1px solid var(--cream-18);
-    background: rgba(11, 7, 8, 0.42);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-  }
-  .nav-highlight {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    height: 44px;
-    width: 82px;
-    border-radius: 999px;
-    background: var(--cream);
-    opacity: 1;
-    transition: transform 0.55s var(--ease), width 0.55s var(--ease), opacity 0.3s ease;
-    will-change: transform, width;
-  }
-  .nav-link {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 20px;
-    border-radius: 999px;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1;
-    color: var(--cream-80);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color 0.35s ease;
-  }
-  .nav-link:hover { color: var(--cream); }
-  .nav-link.is-active { color: var(--dark); }
+/* 07 — contact: the strongest calm moment, light pooled behind the headline */
+.contact{position:relative;overflow:hidden;padding-top:clamp(110px,14vw,210px);padding-bottom:clamp(100px,12vw,176px)}
+.contact::before{content:"";position:absolute;left:0;right:0;bottom:0;height:84%;pointer-events:none;
+  background:radial-gradient(46% 58% at 28% 88%,rgba(227,6,19,.34) 0%,rgba(227,6,19,.16) 42%,rgba(227,6,19,0) 76%);filter:blur(28px)}
+.contact .wrap{position:relative}
+.contact__title{font-size:clamp(32px,7.4vw,116px);margin-top:clamp(24px,3vw,44px)}
+.contact__title span{display:block}
+.contact__row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:clamp(26px,4vw,64px);margin-top:clamp(44px,5.6vw,84px)}
+.contact__lead{max-width:30rem}
+.contact__cta{display:flex;flex-wrap:wrap;gap:12px 14px}
 
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-left: auto;
-    flex: none;
-  }
+/* footer */
+.site-foot{position:relative;background:var(--ink);padding:clamp(44px,5.4vw,80px) var(--pad) clamp(26px,2.6vw,38px)}
+.foot__top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,44px);padding-bottom:clamp(36px,4.6vw,64px)}
+.foot__col h4{font-family:var(--display);font-weight:400;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-50);margin:0 0 14px}
+.foot__col a,.foot__col span{display:block;width:fit-content;font-size:14px;line-height:1.9;color:var(--cream-70);transition:color .35s var(--ease)}
+.foot__col a:hover{color:var(--cream);text-shadow:0 0 18px rgba(227,6,19,.6)}
+.foot__mail{font-size:clamp(13px,.95vw,15px);line-height:1.6;color:var(--cream-70);margin-bottom:clamp(22px,2.6vw,34px);max-width:44rem}
+.foot__mail a{color:var(--cream);border-bottom:1px solid rgba(227,6,19,.65);padding-bottom:2px;transition:color .35s var(--ease),text-shadow .35s var(--ease)}
+.foot__mail a:hover{color:#fff;text-shadow:0 0 16px rgba(227,6,19,.7)}
+.foot__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:clamp(20px,2.2vw,28px);border-top:1px solid var(--hair);font-size:12px;letter-spacing:.03em;color:var(--cream-50)}
+.foot__bottom b{font-weight:500;color:var(--cream-70)}
+.foot__mark{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--cream)}
+.foot__mark i{font-style:normal;color:var(--red);text-shadow:0 0 14px rgba(227,6,19,.8)}
 
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .lang-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 8px;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--cream-65);
-    font-family: var(--sans);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    transition: color 0.3s ease, background-color 0.3s ease;
-  }
-  .lang-btn:hover { color: var(--cream); }
-  .lang-btn.is-active {
-    color: var(--cream);
-    background: var(--cream-12);
-    box-shadow: inset 0 -2px 0 var(--crimson);
-  }
-  .lang-sep { color: var(--cream-40); font-size: 16px; line-height: 1; }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 22px;
-    border-radius: 999px;
-    font-family: var(--sans);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease);
-  }
-  .btn-cream {
-    background: var(--cream);
-    color: var(--dark);
-    border: 1px solid var(--cream);
-  }
-  .btn-cream:hover { background: #E30613; border-color: #E30613; color: #0B0708; }
-  .btn-ghost {
-    background: transparent;
-    color: var(--cream);
-    border: 1px solid var(--cream);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-  .btn-ghost:hover { border-color: var(--crimson); color: var(--cream); background: rgba(227, 6, 19, 0.14); }
-  .btn:active { transform: translateY(1px); }
-
-  .header-book { min-height: 44px; padding: 0 20px; }
-
-  .menu-button {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0;
-    border: 1px solid var(--cream-18);
-    border-radius: 999px;
-    background: rgba(11, 7, 8, 0.42);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    cursor: pointer;
-    flex: none;
-  }
-  .menu-button-lines {
-    position: relative;
-    display: block;
-    width: 20px;
-    height: 14px;
-  }
-  .menu-button-lines::before,
-  .menu-button-lines::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 20px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--cream);
-    transition: transform 0.45s var(--ease), top 0.45s var(--ease);
-  }
-  .menu-button-lines::before { top: 1px; }
-  .menu-button-lines::after { top: 11px; }
-  .menu-button.is-open .menu-button-lines::before { top: 6px; transform: rotate(45deg); }
-  .menu-button.is-open .menu-button-lines::after { top: 6px; transform: rotate(-45deg); }
-
-  /* ================= Mobile menu ================= */
-  .mobile-menu {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 10px;
-    padding: 96px 32px 48px;
-    background:
-      radial-gradient(ellipse 80% 55% at 85% 15%, rgba(227, 6, 19, 0.16), transparent 60%),
-      radial-gradient(ellipse 90% 60% at 15% 85%, rgba(227, 6, 19, 0.1), transparent 60%),
-      var(--bg);
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.45s ease, visibility 0s linear 0.45s;
-  }
-  .mobile-menu.is-open {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    transition: opacity 0.45s ease;
-  }
-  .mobile-menu-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 16px;
-    min-height: 44px;
-    padding: 6px 0;
-    font-family: var(--display);
-    font-size: clamp(44px, 12vw, 68px);
-    line-height: .92;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    text-decoration: none;
-    opacity: 0;
-    transform: translateY(34px);
-    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), color 0.3s ease;
-    transition-delay: 0s, 0s, 0s;
-  }
-  .mobile-menu-link .menu-index {
-    font-family: var(--sans);
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--crimson);
-    letter-spacing: 0.08em;
-  }
-  .mobile-menu.is-open .mobile-menu-link {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s;
-  }
-  .mobile-menu-link:hover { color: var(--cream-80); }
-  .mobile-menu-book { margin-top: 34px; min-height: 52px; padding: 0 28px; }
-
-  /* ================= Hero ================= */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    overflow: hidden;
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    isolation: isolate;
-  }
-  .hero-grid {
-    position: absolute;
-    inset: -24% -22%;
-    z-index: 0;
-    pointer-events: none;
-    perspective: 1600px;
-    -webkit-mask-image: radial-gradient(120% 100% at 50% 50%, #000 30%, rgba(0,0,0,.55) 62%, transparent 100%);
-    mask-image: radial-gradient(120% 100% at 50% 50%, #000 30%, rgba(0,0,0,.55) 62%, transparent 100%);
-  }
-  .hero-grid-plane {
-    width: 210%;
-    margin-left: -55%;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: clamp(10px, 1.1vw, 18px);
-    transform-style: preserve-3d;
-    transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translateZ(0);
-    will-change: transform;
-    animation: heroGridDrift 60s linear infinite alternate;
-  }
-  .hero-grid-shift {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: clamp(10px, 1.1vw, 18px);
-    transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
-  .hero-grid-card {
-    display: block;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid rgba(244, 234, 225, .14);
-    background: #150A0B;
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
-  }
-  .hero-grid-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-    opacity: .82;
-    filter: saturate(.9) contrast(.95);
-  }
-  .hero-grid-card:nth-child(3n+2) { transform: translateY(28px); }
-  .hero-grid-card:nth-child(3n) { transform: translateY(-18px); }
-  @keyframes heroGridDrift {
-    from { transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translate3d(0, 0, 0); }
-    to { transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translate3d(-3%, -4%, 0); }
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: radial-gradient(115% 85% at 50% 45%, rgba(11,7,8,.62) 0%, rgba(11,7,8,.88) 55%, var(--bg) 100%);
-    pointer-events: none;
-  }
-  @media (max-width: 899px) {
-    .hero-grid { inset: -12% -60%; }
-    .hero-grid-plane, .hero-grid-shift {
-      width: 150%;
-      margin-left: -25%;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .hero-grid-plane {
-      transform: rotateX(12deg) rotateY(-10deg);
-      animation-duration: 75s;
-      animation-name: heroGridDriftMobile;
-    }
-    .hero::after {
-      background: radial-gradient(120% 90% at 50% 42%, rgba(11,7,8,.80) 0%, rgba(11,7,8,.94) 55%, var(--bg) 100%);
-    }
-    .hero-grid-card img { opacity: .8; }
-    @keyframes heroGridDriftMobile {
-      from { transform: rotateX(12deg) rotateY(-10deg) translate3d(0, 0, 0); }
-      to { transform: rotateX(12deg) rotateY(-10deg) translate3d(-3%, -4%, 0); }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-grid-plane { animation: none; }
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: clamp(104px, 15vh, 156px) 32px 28px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    flex: 1;
-    pointer-events: none;
-  }
-  .hero-inner a { pointer-events: auto; }
-
-  /* Masked line reveals: eyebrow / h1 / sub, staggered 80ms */
-  .reveal-mask {
-    display: block;
-    overflow: hidden;
-    margin: 0;
-  }
-  .reveal-inner {
-    display: block;
-    transform: translateY(115%);
-    animation: masked-rise 800ms cubic-bezier(.16, 1, .3, 1) forwards;
-    will-change: transform;
-  }
-  .eyebrow .reveal-inner { animation-delay: 0ms; }
-  .hero-title .reveal-inner { animation-delay: 80ms; }
-  .hero-sub .reveal-inner { animation-delay: 160ms; }
-
-  @keyframes masked-rise {
-    from { transform: translateY(115%); }
-    to { transform: translateY(0); }
-  }
-
-  .eyebrow {
-    font-family: var(--script);
-    font-size: clamp(27px, 2.6vw, 34px);
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: lowercase;
-    line-height: 1.35;
-    color: var(--cream);
-    margin-bottom: 18px;
-  }
-  .eyebrow .reveal-inner::before {
-    content: "";
-    display: inline-block;
-    width: 30px;
-    height: 1px;
-    background: var(--crimson);
-    vertical-align: middle;
-    margin-right: 14px;
-  }
-  .eyebrow .reveal-inner::after {
-    content: "";
-    display: inline-block;
-    width: 30px;
-    height: 1px;
-    background: var(--crimson);
-    vertical-align: middle;
-    margin-left: 14px;
-  }
-
-  .hero-title {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(44px, 6.4vw, 96px);
-    line-height: .92;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    max-width: 920px;
-    margin: 0 auto 28px;
-    text-wrap: balance;
-    -webkit-hyphens: none;
-    hyphens: none;
-  }
-
-  .hero-sub {
-    font-size: 19px;
-    line-height: 1.62;
-    color: var(--cream-80);
-    max-width: 620px;
-    margin: 0 auto 36px;
-    text-wrap: balance;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    opacity: 0;
-    transform: translateY(18px);
-    animation: fade-up 800ms cubic-bezier(.16, 1, .3, 1) 340ms forwards;
-  }
-  .hero-actions .btn { min-height: 52px; padding: 0 28px; }
-  @keyframes fade-up {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .scroll-cue-wrap {
-    margin-top: auto;
-    padding-top: 40px;
-    opacity: 0;
-    animation: cue-in 800ms cubic-bezier(.16, 1, .3, 1) 560ms forwards;
-  }
-  @keyframes cue-in { to { opacity: 1; } }
-  .scroll-cue {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--cream-65);
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
-  .scroll-cue:hover { color: var(--cream); }
-  .scroll-cue .cue-arrow {
-    display: inline-block;
-    animation: cue-drift 2.4s ease-in-out 560ms infinite;
-  }
-  @keyframes cue-drift {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(4px); }
-  }
-
-  /* ================= Stats strip ================= */
-  .stats {
-    background: linear-gradient(180deg, #0B0708 0%, #150A0B 55%, #0B0708 100%);
-    padding: clamp(56px, 8vw, 96px) 32px;
-  }
-  .stats-row {
-    max-width: 1240px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    background: #150A0B;
-    border: 1px solid rgba(244,234,225,.10);
-    border-radius: 20px;
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9);
-    padding: 34px 12px;
-    transition: border-color 0.35s ease, box-shadow 0.35s ease;
-  }
-  .stats-row:hover {
-    border-color: rgba(227,6,19,.45);
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), 0 0 44px rgba(227,6,19,.22);
-  }
-  .stat-item {
-    padding: 6px 36px;
-    text-align: left;
-  }
-  .stat-item:first-child { padding-left: 0; }
-  .stat-item:last-child { padding-right: 0; }
-  .stat-item + .stat-item {
-    border-left: 1px solid rgba(244, 234, 225, 0.12);
-  }
-  .stat-value {
-    display: block;
-    font-family: var(--display);
-    font-size: clamp(40px, 5vw, 60px);
-    font-weight: 400;
-    line-height: .92;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    white-space: nowrap;
-  }
-  .stat-label {
-    display: block;
-    margin-top: 14px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    line-height: 1.5;
-    color: var(--cream-65);
-  }
-
-  /* ================= Work grid ================= */
-  .work {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(180deg, #0B0708 0%, #150A0B 45%, #0B0708 100%);
-    padding: clamp(72px, 10vw, 128px) 32px clamp(80px, 10vw, 120px);
-  }
-  .work::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("https://seixaswellyson-sudo.github.io/wellyson-websites/pf-work.webp");
-    background-size: cover;
-    background-position: center top;
-    opacity: 0.13;
-    pointer-events: none;
-  }
-  .work::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 55% 32% at 88% 8%, rgba(227, 6, 19, 0.07), transparent 70%),
-      linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%);
-    pointer-events: none;
-  }
-  .work-inner {
-    position: relative;
-    z-index: 1;
-    max-width: 1240px;
-    margin: 0 auto;
-  }
-  .work-eyebrow {
-    margin: 0 0 20px;
-    text-align: left;
-  }
-  .work-eyebrow::before {
-    content: "";
-    display: inline-block;
-    width: 30px;
-    height: 1px;
-    background: var(--crimson);
-    vertical-align: middle;
-    margin-right: 14px;
-  }
-  .work-title {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(38px, 5.2vw, 68px);
-    line-height: .92;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    max-width: 640px;
-    margin: 0 0 22px;
-    text-wrap: balance;
-  }
-  .work-title .reveal-inner {
-    animation: none;
-    transform: translateY(115%);
-    transition: transform 800ms var(--ease);
-  }
-  .work-title.is-inview .reveal-inner { transform: translateY(0); }
-  .work-intro {
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--cream-80);
-    max-width: 62ch;
-    margin: 0 0 48px;
-    text-wrap: balance;
-  }
-  .work-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-  .work-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 44px;
-    border-radius: 20px;
-    border: 1px solid rgba(244,234,225,.10);
-    background: #150A0B;
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9);
-    overflow: hidden;
-    color: var(--cream);
-    text-decoration: none;
-    opacity: 0;
-    transform: translateY(26px);
-    transition:
-      opacity 0.7s var(--ease) calc(var(--i) * 60ms),
-      transform 0.7s var(--ease) calc(var(--i) * 60ms),
-      border-color 0.35s ease,
-      box-shadow 0.35s ease;
-  }
-  .work-grid.is-inview .work-card {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .work-card:hover,
-  .work-card:focus-visible {
-    border-color: rgba(227,6,19,.45);
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), 0 0 44px rgba(227,6,19,.28);
-  }
-  .work-card-media {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    flex: none;
-    background: rgba(244, 234, 225, 0.05);
-  }
-  .work-card-media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1);
-    transition: transform 700ms var(--ease);
-  }
-  .work-card:hover .work-card-media img,
-  .work-card:focus-visible .work-card-media img {
-    transform: scale(1.045);
-  }
-  .work-card-body {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  .work-card-name {
-    font-family: var(--display);
-    font-size: 23px;
-    font-weight: 400;
-    line-height: .98;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    margin: 0 0 8px;
-  }
-  .work-card-desc {
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--cream-65);
-    margin: 0 0 18px;
-  }
-  .work-card-link {
-    display: inline-flex;
-    align-items: center;
-    margin-top: auto;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1.4;
-    color: var(--cream-80);
-    transition: transform 0.35s var(--ease), color 0.3s ease;
-  }
-  .work-card:hover .work-card-link,
-  .work-card:focus-visible .work-card-link {
-    transform: translateX(4px);
-    color: var(--cream);
-  }
-  .work-note {
-    margin: 36px 0 0;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--cream);
-    opacity: 0.55;
-    max-width: 62ch;
-  }
-
-  /* ================= Scroll gallery ================= */
-  .gallery {
-    background: linear-gradient(180deg, #0B0708 0%, #150A0B 50%, #0B0708 100%);
-    padding: clamp(56px, 8vw, 96px) 32px clamp(72px, 9vw, 112px);
-  }
-  .gallery-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-  }
-  .gallery-eyebrow {
-    margin: 0 0 28px;
-    text-align: left;
-  }
-  .gallery-eyebrow::before {
-    content: "";
-    display: inline-block;
-    width: 30px;
-    height: 1px;
-    background: var(--crimson);
-    vertical-align: middle;
-    margin-right: 14px;
-  }
-  .gallery-bands {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-  }
-  .gallery-band {
-    margin: 0;
-    overflow: hidden;
-    border-radius: 16px;
-  }
-  .gallery-images {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-  .gallery-media {
-    overflow: hidden;
-    border-radius: 16px;
-    aspect-ratio: 16 / 10;
-    background: rgba(244, 234, 225, 0.05);
-  }
-  .gallery-images--wide .gallery-media { aspect-ratio: 21 / 9; }
-  .gallery-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.14);
-    will-change: transform;
-  }
-  .gallery-video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: inherit;
-    background: #000;
-  }
-  .gallery-caption {
-    margin: 18px 0 0;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--cream);
-    opacity: 0;
-    transform: translateY(18px);
-    max-width: 64ch;
-    text-align: left;
-    will-change: opacity, transform;
-  }
-
-  @media (min-width: 640px) {
-    .gallery-images--two { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 899px) {
-    .gallery { padding-inline: 20px; }
-  }
-  @media (max-width: 699px) {
-    .gallery-images { gap: 16px; }
-    .gallery-caption { margin-top: 14px; }
-  }
-
-  /* ================= Process ================= */
-  .process {
-    background: linear-gradient(180deg, #0B0708 0%, #150A0B 50%, #0B0708 100%);
-    padding: clamp(72px, 10vw, 128px) 32px clamp(80px, 10vw, 120px);
-  }
-  .process-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-  }
-  .process-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    align-items: stretch;
-  }
-  .process-eyebrow {
-    margin: 0 0 20px;
-    text-align: left;
-  }
-  .process-eyebrow::before {
-    content: "";
-    display: inline-block;
-    width: 30px;
-    height: 1px;
-    background: var(--crimson);
-    vertical-align: middle;
-    margin-right: 14px;
-  }
-  .process-title {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(38px, 5vw, 64px);
-    line-height: .92;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    max-width: 640px;
-    margin: 0 0 22px;
-    text-wrap: balance;
-  }
-  .process-title .reveal-inner {
-    animation: none;
-    transform: translateY(115%);
-    transition: transform 800ms var(--ease);
-  }
-  .process-title.is-inview .reveal-inner { transform: translateY(0); }
-  .process-intro {
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--cream-80);
-    max-width: 58ch;
-    margin: 0 0 44px;
-    text-wrap: balance;
-  }
-  .process-steps {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  @media (min-width: 900px) {
-    .process-steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-    }
-  }
-  .process-step {
-    display: grid;
-    grid-template-columns: 88px 1fr;
-    gap: 28px;
-    padding: 26px 22px;
-    background: #150A0B;
-    border: 1px solid rgba(244,234,225,.10);
-    border-radius: 20px;
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9);
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-      opacity 0.7s var(--ease) calc(var(--i) * 70ms),
-      transform 0.7s var(--ease) calc(var(--i) * 70ms),
-      border-color 0.35s ease,
-      box-shadow 0.35s ease;
-  }
-  .process-step:hover {
-    border-color: rgba(227,6,19,.45);
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), 0 0 44px rgba(227,6,19,.28);
-  }
-  .process-steps.is-inview .process-step {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .process-step-num {
-    display: block;
-    font-family: var(--display);
-    font-size: clamp(44px, 4vw, 56px);
-    font-weight: 400;
-    line-height: .92;
-    letter-spacing: -.01em;
-    color: var(--cream);
-    opacity: 0.35;
-    transform: translateX(-12px);
-    transition: transform 0.8s var(--ease) calc(var(--i) * 70ms);
-  }
-  .process-steps.is-inview .process-step-num { transform: translateX(0); }
-  .process-step-days {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    line-height: 1.5;
-    color: var(--crimson);
-  }
-  .process-step-title {
-    font-family: var(--display);
-    font-size: clamp(22px, 2.4vw, 27px);
-    font-weight: 400;
-    line-height: .98;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    margin: 6px 0 10px;
-  }
-  .process-step-body {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--cream-65);
-    max-width: 52ch;
-    margin: 0;
-  }
-
-  @media (max-width: 899px) {
-    .process { padding-inline: 20px; }
-  }
-  @media (max-width: 699px) {
-    .process-grid { gap: 32px; }
-    .process-step {
-      grid-template-columns: 72px 1fr;
-      gap: 18px;
-      padding: 22px 16px;
-    }
-    .process-intro { margin-bottom: 36px; }
-  }
-
-  /* ================= Contact ================= */
-  .contact {
-    background: linear-gradient(180deg, #0B0708 0%, #150A0B 50%, #0B0708 100%);
-    padding: clamp(72px, 10vw, 128px) 32px clamp(80px, 10vw, 120px);
-  }
-  .contact-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-  }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    align-items: start;
-    background: #150A0B;
-    border: 1px solid rgba(244,234,225,.10);
-    border-radius: 20px;
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9);
-    padding: clamp(22px, 3vw, 36px);
-    transition: border-color 0.35s ease, box-shadow 0.35s ease;
-  }
-  .contact-grid:hover {
-    border-color: rgba(227,6,19,.45);
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), 0 0 44px rgba(227,6,19,.28);
-  }
-  .contact-media { min-width: 0; }
-  .contact-img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: 20px;
-    filter: grayscale(1);
-    transition: filter 600ms ease;
-    background: rgba(244, 234, 225, 0.05);
-  }
-  .contact-media:hover .contact-img { filter: grayscale(0); }
-  .contact-eyebrow {
-    margin: 0 0 20px;
-    text-align: left;
-  }
-  .contact-eyebrow::before {
-    content: "";
-    display: inline-block;
-    width: 30px;
-    height: 1px;
-    background: var(--crimson);
-    vertical-align: middle;
-    margin-right: 14px;
-  }
-  .contact-title {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(38px, 5vw, 64px);
-    line-height: .92;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    max-width: 640px;
-    margin: 0 0 22px;
-    text-wrap: balance;
-  }
-  .contact-title .reveal-inner {
-    animation: none;
-    transform: translateY(115%);
-    transition: transform 800ms var(--ease);
-  }
-  .contact-title.is-inview .reveal-inner { transform: translateY(0); }
-  .contact-intro {
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--cream-80);
-    max-width: 56ch;
-    margin: 0 0 34px;
-    text-wrap: balance;
-  }
-  .contact-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-  }
-  .contact-actions.is-inview {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .contact-actions .btn {
-    min-height: 52px;
-    padding: 0 28px;
-  }
-  .contact-based {
-    margin: 22px 0 0;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--cream);
-    opacity: 0.55;
-  }
-
-  /* ================= Footer ================= */
-  .site-footer {
-    background: linear-gradient(180deg, #0B0708 0%, #150A0B 45%, #0B0708 100%);
-    padding: clamp(56px, 8vw, 88px) 32px clamp(28px, 4vw, 48px);
-  }
-  .footer-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-    background: #150A0B;
-    border: 1px solid rgba(244,234,225,.10);
-    border-radius: 20px;
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9);
-    padding: clamp(28px, 4vw, 44px);
-    transition: border-color 0.35s ease, box-shadow 0.35s ease;
-  }
-  .footer-inner:hover {
-    border-color: rgba(227,6,19,.45);
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), 0 0 44px rgba(227,6,19,.28);
-  }
-  .footer-cols {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .footer-col {
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-      opacity 0.7s var(--ease) calc(var(--i) * 60ms),
-      transform 0.7s var(--ease) calc(var(--i) * 60ms);
-  }
-  .site-footer.is-inview .footer-col {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .footer-logo {
-    display: block;
-    width: 96px;
-    height: auto;
-    margin-bottom: 18px;
-  }
-  .footer-tagline {
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--cream-65);
-    max-width: 32ch;
-    margin: 0;
-  }
-  .footer-heading {
-    font-family: var(--display);
-    font-size: 15px;
-    font-weight: 400;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    line-height: .92;
-    color: var(--cream);
-    margin: 0 0 16px;
-  }
-  .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .footer-links a {
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
-    min-height: 44px;
-    font-size: 16px;
-    line-height: 1.4;
-    color: var(--cream);
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
-  .footer-links a:hover { color: var(--crimson); }
-  .footer-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .footer-list li {
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--cream-65);
-  }
-  .footer-cta {
-    margin-top: 52px;
-    padding: 44px 16px 0;
-    border-top: 1px solid rgba(244,234,225,.14);
-    text-align: center;
-  }
-  .footer-cta-kicker {
-    font-family: var(--sans);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    line-height: 1.5;
-    color: var(--cream-70);
-    margin: 0;
-  }
-  .footer-cta-title {
-    font-family: var(--display);
-    font-size: clamp(32px,5vw,56px);
-    line-height: .92;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    color: var(--cream);
-    margin: 14px 0 26px;
-    text-wrap: balance;
-  }
-  .footer-cta-actions {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: center;
-  }
-  .footer-cta-actions .btn {
-    min-height: 52px;
-    padding: 0 28px;
-  }
-  .footer-bottom {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px 24px;
-    border-top: 1px solid rgba(244, 234, 225, 0.12);
-    margin-top: 56px;
-    padding: 8px 0 26px;
-  }
-  .footer-copy {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--cream-65);
-  }
-  .footer-legal {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px 20px;
-  }
-  .footer-legal a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: 13px;
-    line-height: 1.4;
-    color: var(--cream-65);
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
-  .footer-legal a:hover { color: var(--crimson); }
-
-  @media (min-width: 1024px) {
-    .contact-grid {
-      grid-template-columns: 42% 1fr;
-      gap: clamp(48px, 6vw, 88px);
-    }
-  }
-  @media (min-width: 900px) {
-    .footer-cols {
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 48px;
-    }
-  }
-  @media (max-width: 899px) {
-    .contact { padding-inline: 20px; }
-    .site-footer { padding-inline: 20px; }
-  }
-  @media (max-width: 699px) {
-    .contact-grid { gap: 32px; }
-    .contact-intro { margin-bottom: 28px; }
-    .footer-bottom { margin-top: 44px; }
-  }
-
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .work-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (min-width: 1024px) {
-    .work-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  @media (max-width: 899px) {
-    .stats { padding-inline: 20px; }
-    .work { padding-inline: 20px; }
-    .work-intro { margin-bottom: 36px; }
-  }
-  @media (max-width: 699px) {
-    .stats-row { grid-template-columns: 1fr; }
-    .stat-item {
-      padding: 26px 0;
-      text-align: center;
-    }
-    .stat-item:first-child { padding-top: 0; }
-    .stat-item:last-child { padding-bottom: 0; }
-    .stat-item + .stat-item {
-      border-left: 0;
-      border-top: 1px solid rgba(244, 234, 225, 0.12);
-    }
-  }
-
-  /* ================= Responsive ================= */
-  @media (max-width: 899px) {
-    .site-header { padding: 12px 18px; }
-    .nav-wrap { display: none; }
-    .menu-button { display: inline-flex; }
-    .header-actions { gap: 8px; }
-    .header-book { padding: 0 16px; }
-
-    .hero-inner { padding: 100px 20px 20px; }
-    .eyebrow { margin-bottom: 20px; }
-    .hero-title {
-      max-width: 350px;
-      margin-bottom: 22px;
-    }
-    .hero-sub {
-      font-size: 18px;
-      max-width: 340px;
-      margin-bottom: 26px;
-    }
-    .hero-actions .btn { padding: 0 22px; }
-    .scroll-cue-wrap { padding-top: 26px; }
-  }
-
-  @media (max-width: 430px) {
-    .site-header { padding-inline: 14px; gap: 8px; }
-    .header-actions { gap: 6px; }
-    .header-book { padding: 0 14px; }
-    .lang-btn { min-width: 44px; padding: 0 4px; }
-  }
-
-  /* ================= Reduced motion ================= */
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-    .reveal-inner,
-    .hero-actions,
-    .scroll-cue-wrap {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-    .hero-actions { transform: none !important; }
-    .scroll-cue .cue-arrow { animation: none !important; }
-    .mobile-menu-link { opacity: 1; transform: none; }
-    .work-card,
-    .work-title .reveal-inner {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-    .work-card:hover .work-card-media img,
-    .work-card:focus-visible .work-card-media img,
-    .work-card:hover .work-card-link,
-    .work-card:focus-visible .work-card-link { transform: none !important; }
-    .gallery-img { transform: scale(1) !important; }
-    .gallery-caption {
-      opacity: 0.72 !important;
-      transform: none !important;
-    }
-    .process-step,
-    .process-title .reveal-inner {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-    .process-step-num { transform: none !important; }
-    .contact-actions,
-    .contact-title .reveal-inner,
-    .footer-col {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-    .header-scrim { transition: none !important; }
-  }
+/* ---------- tablet & phone: the same page, tighter, hero stays one clear stack ---------- */
+@media (max-width:1100px) and (min-width:901px){
+  .hero__title{font-size:clamp(48px,5.5vw,70px)}
+  .shot:nth-child(1){width:74%}
+  .shot:nth-child(2){width:64%;margin-top:-7%}
+  .shot:nth-child(3){width:56%;margin-top:-9%}
+}
+@media (min-width:901px) and (max-height:700px){
+  .shot:nth-child(3){display:none}
+  .hero__inner{padding-top:100px;padding-bottom:30px}
+}
+@media (max-width:900px){
+  .site-head{padding-top:16px;padding-bottom:14px}
+  .head__right{flex-direction:column;align-items:flex-end;gap:3px}
+  .nav{gap:clamp(13px,3.6vw,24px)}
+  .nav a{font-size:12px;padding:6px 0}
+  .lang button{padding:5px 2px}
+  .hero__inner{grid-template-columns:minmax(0,1fr);align-items:end;gap:clamp(22px,4vh,36px);
+    padding:clamp(108px,15vh,132px) var(--pad) clamp(28px,4.5vh,44px)}
+  .hero__title{font-size:clamp(38px,11.6vw,78px);margin-bottom:16px}
+  .hero__eyebrow{font-size:clamp(24px,5vw,34px);margin-bottom:8px}
+  .hero__sub{max-width:32rem}
+  .hero__cards{flex-direction:row;align-items:flex-start;justify-content:center;gap:0;width:100%;padding:0 2px}
+  .shot{border-radius:9px;flex:none}
+  .shot figcaption{flex-direction:column;align-items:flex-start;gap:2px;padding:7px 8px 8px}
+  .shot b{font-size:clamp(10px,2.8vw,13px);letter-spacing:.05em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .shot small{display:none}
+  .shot:nth-child(1){--rot:-3.4deg;width:36.5%;margin:0 -1.6% 0 0;z-index:3}
+  .shot:nth-child(2){--rot:2.2deg;width:33%;margin:9% -1.6% 0 0;z-index:2}
+  .shot:nth-child(3){--rot:-1.4deg;width:30%;margin:4% 0 0 0;z-index:1}
+  .hero__cue{margin-top:20px}
+  .process__head,.work__head,.method__head{grid-template-columns:minmax(0,1fr);align-items:start;gap:20px}
+  .intro__cols{grid-template-columns:minmax(0,1fr);gap:26px}
+  .facts__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+  .step{grid-template-columns:clamp(48px,9vw,80px) minmax(0,1fr);row-gap:8px}
+  .step p{grid-column:2}
+  .people__grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .people__notes{grid-template-columns:minmax(0,1fr);gap:26px}
+  .foot__top{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
+  .hero__title .row--d{display:none}
+  .hero__title .row--m{display:block}
+}
+@media (max-width:640px){
+  .work__grid{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:44px}
+  .work-card:nth-child(even){transform:none}
+  .method__list{grid-template-columns:minmax(0,1fr);margin-top:38px}
+  .intro__title{max-width:100%}
+  .btn{min-height:50px;padding:0 22px;font-size:.92rem}
+  .contact__row{align-items:flex-start;flex-direction:column}
+}
+@media (max-width:380px){
+  .hero__title{font-size:clamp(35px,10vw,46px)}
+  .nav{gap:11px}
+  .nav a{font-size:11.5px}
+}
+@media (min-width:901px) and (max-height:740px){
+  .hero__inner{padding-top:98px;padding-bottom:30px}
+  .hero__title{font-size:clamp(44px,4.9vw,72px)}
+  .hero__eyebrow{margin-bottom:8px}
+  .hero__cta{margin-top:18px}
+}
+@media (max-height:720px) and (max-width:900px){
+  .hero__inner{padding-top:88px;padding-bottom:14px;gap:12px}
+  .hero__title{font-size:clamp(33px,9.4vw,56px);margin-bottom:8px}
+  .hero__eyebrow{font-size:clamp(22px,4.8vw,30px);margin-bottom:1px}
+  .hero__sub{font-size:.9rem;line-height:1.5}
+  .hero__cta{margin-top:10px;gap:8px 10px}
+  .hero__cta .btn{min-height:44px;padding:0 20px;font-size:.88rem}
+  .hero__cue{margin-top:7px}
+  .hero__cards{margin-top:0}
+  .shot figcaption{padding:5px 7px 6px}
+}
+@media (max-height:620px) and (max-width:400px){
+  .hero__inner{padding-top:92px;padding-bottom:12px;gap:12px}
+  .hero__title{font-size:clamp(29px,9.2vw,44px);margin-bottom:8px}
+  .hero__eyebrow{font-size:clamp(20px,5.2vw,28px);margin-bottom:1px}
+  .hero__sub{font-size:.84rem;line-height:1.42}
+  .hero__cta{margin-top:10px;gap:8px 10px}
+  .hero__cta .btn{min-height:44px;padding:0 20px;font-size:.86rem}
+  .hero__cue{margin-top:7px;font-size:10px}
+  .shot{border-radius:7px}
+  .shot figcaption{padding:5px 6px 5px;gap:1px}
+  .shot b{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero__bg img,.floor,.hero__cue i::after{animation:none !important}
+  .fade,.fade-img{opacity:1 !important;transform:none !important;clip-path:none !important;transition:none !important}
+  .shot,.shot:hover,.work-card__frame,.work-card__frame img,.btn{transition:none !important}
+  .shot{opacity:1 !important;transform:rotate(var(--rot)) !important}
+  .shot:hover,.shot:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.02) !important}
+  .work-card,.work-card:nth-child(even){transform:none !important}
+  .hero__bg img{transform:scale(1.06)}
+}
 </style>
 </head>
-<body id="top">
+<body>
+<a class="skip" href="#about" data-i18n="skip">Pular para o conteúdo</a>
 
-<header class="site-header">
-  <a class="logo-link" href="#top" aria-label="Wellyson Seixas">
-    <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-logo.webp" alt="Wellyson Seixas" data-i18n-alt="logoAlt" width="176" height="101">
+<header class="site-head" id="site-head">
+  <a class="brand" href="#index" aria-label="Wellyson Seixas — Web Creator">
+    <span>Wellyson</span><span>Seixas<i>.</i></span>
   </a>
-
-  <div class="nav-wrap">
-    <nav class="main-nav" id="mainNav" aria-label="Primary" data-i18n-aria="primaryNav">
-      <span class="nav-highlight" id="navHighlight" aria-hidden="true"></span>
-      <a class="nav-link is-active" href="#work" aria-current="true" data-i18n="navWork">Work</a>
-      <a class="nav-link" href="#process" data-i18n="navProcess">Process</a>
-      <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+  <div class="head__right">
+    <nav class="nav" aria-label="Navegação principal" data-i18n-aria="aria.nav">
+      <a href="#index" data-i18n="nav.index">início</a>
+      <a href="#work" data-i18n="nav.work">trabalhos</a>
+      <a href="#about" data-i18n="nav.about">sobre</a>
+      <a href="#contact" data-i18n="nav.contact">contato</a>
     </nav>
-  </div>
-
-  <div class="header-actions">
-    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="languageLabel">
-      <button type="button" class="lang-btn is-active" id="langEn" aria-pressed="true">EN</button>
-      <span class="lang-sep" aria-hidden="true">|</span>
-      <button type="button" class="lang-btn" id="langPt" aria-pressed="false">PT</button>
+    <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="aria.lang">
+      <button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="pt" aria-pressed="false" aria-label="Português">PT</button>
     </div>
-    <a class="btn btn-cream header-book" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
-    <button type="button" class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="menuOpen">
-      <span class="menu-button-lines" aria-hidden="true"></span>
-    </button>
   </div>
 </header>
 
-<div class="header-scrim" aria-hidden="true"></div>
-
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <nav aria-label="Primary" data-i18n-aria="primaryNav">
-    <a class="mobile-menu-link" href="#work" style="--i:0"><span class="menu-index" aria-hidden="true">01</span><span data-i18n="navWork">Work</span></a>
-    <a class="mobile-menu-link" href="#process" style="--i:1"><span class="menu-index" aria-hidden="true">02</span><span data-i18n="navProcess">Process</span></a>
-    <a class="mobile-menu-link" href="#contact" style="--i:2"><span class="menu-index" aria-hidden="true">03</span><span data-i18n="navContact">Contact</span></a>
-  </nav>
-  <a class="btn btn-cream mobile-menu-book" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
-</div>
-
 <main>
-  <section class="hero" id="hero" aria-label="Wellyson Seixas">
-    <div class="hero-grid" aria-hidden="true">
-      <div class="hero-grid-plane" id="heroGridPlane">
-        <div class="hero-grid-shift">
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
-          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="index" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+      <img src="w2.jpg" width="960" height="540" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="floor-wrap" aria-hidden="true"><div class="floor"></div></div>
+    <div class="halo" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="hero__eyebrow fade" style="--d:.05s" data-i18n="hero.eyebrow">Done-for-you websites.</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="lang-pt">
+            <span class="row"><span style="--d:.12s">Eu crio sites</span></span>
+            <span class="row"><span style="--d:.2s">que transformam</span></span>
+            <span class="row"><span style="--d:.28s">visitantes em</span></span>
+            <span class="row"><span class="hl" style="--d:.36s">clientes.</span></span>
+          </span>
+          <span class="lang-en">
+            <span class="row row--d"><span style="--d:.12s">I build websites</span></span>
+            <span class="row row--d"><span style="--d:.2s">that turn visitors</span></span>
+            <span class="row row--d"><span class="hl" style="--d:.28s">into leads.</span></span>
+            <span class="row row--m"><span style="--d:.12s">I build</span></span>
+            <span class="row row--m"><span style="--d:.18s">websites that</span></span>
+            <span class="row row--m"><span style="--d:.24s">turn visitors</span></span>
+            <span class="row row--m"><span class="hl" style="--d:.3s">into leads.</span></span>
+          </span>
+        </h1>
+        <p class="hero__sub fade" style="--d:.4s" data-i18n="hero.sub">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</p>
+        <div class="hero__cta fade" style="--d:.5s">
+          <a class="btn btn--primary" href="https://wa.me/5547992130613?text=Oi+Wellyson%2C+quero+um+site" target="_blank" rel="noopener"><span data-i18n="cta.whatsapp">Chamar no WhatsApp</span><i aria-hidden="true"></i></a>
+          <a class="btn btn--ghost" href="#work" data-i18n="cta.work">Ver trabalhos</a>
         </div>
-      </div>
-    </div>
-
-    <div class="hero-inner">
-      <p class="eyebrow reveal-mask"><span class="reveal-inner" data-i18n="eyebrow">Done-for-you websites</span></p>
-
-      <h1 class="hero-title reveal-mask" id="heroTitle"><span class="reveal-inner" id="heroTitleText" data-i18n="heroTitle">I build websites that turn visitors into leads.</span></h1>
-
-      <p class="hero-sub reveal-mask"><span class="reveal-inner" data-i18n="heroSub">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</span></p>
-
-      <div class="hero-actions">
-        <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
-        <a class="btn btn-ghost" href="https://wa.me/5547992130613" target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp</a>
+        <p class="hero__cue fade" style="--d:.62s" aria-hidden="true"><i></i><span data-i18n="hero.cue">Role para explorar</span></p>
       </div>
 
-      <div class="scroll-cue-wrap">
-        <a class="scroll-cue" href="#work"><span data-i18n="scrollCue">See my work ↓</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="stats" id="stats">
-    <div class="stats-row">
-      <div class="stat-item">
-        <span class="stat-value"><span class="stat-count" data-count="7">7</span> <span data-i18n="statDays">days</span></span>
-        <span class="stat-label" data-i18n="statBrief">from brief to launch</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-value"><span class="stat-count" data-count="6">6</span></span>
-        <span class="stat-label" data-i18n="statSites">sites built from scratch</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-value"><span class="stat-count" data-count="2">2</span></span>
-        <span class="stat-label" data-i18n="statLanguages">languages, EN and PT</span>
+      <div class="hero__cards" role="list" aria-label="Projetos em destaque" data-i18n-aria="aria.shots">
+        <a class="shot" role="listitem" style="--d:.56s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/english-together-site/" target="_blank" rel="noopener">
+          <img src="w1.jpg" width="960" height="540" alt="Site conceito English Together" data-i18n-alt="s1.alt" decoding="async">
+          <figcaption><b data-i18n="s1.name">English Together</b><small data-i18n="s1.tag">Escola de inglês</small></figcaption>
+        </a>
+        <a class="shot" role="listitem" style="--d:.66s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/thais-teles-nail-course-demo/" target="_blank" rel="noopener">
+          <img src="w4.jpg" width="960" height="540" alt="Site conceito Thais Teles" data-i18n-alt="s2.alt" decoding="async">
+          <figcaption><b data-i18n="s2.name">Thais Teles</b><small data-i18n="s2.tag">Curso de unhas</small></figcaption>
+        </a>
+        <a class="shot" role="listitem" style="--d:.76s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/mannequin-cafe-sample/" target="_blank" rel="noopener">
+          <img src="w6.jpg" width="960" height="540" alt="Site conceito Mannequin Café" data-i18n-alt="s3.alt" decoding="async">
+          <figcaption><b data-i18n="s3.name">Mannequin Café</b><small data-i18n="s3.tag">Cafeteria</small></figcaption>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="work" id="work" aria-labelledby="workTitle">
-    <div class="work-inner">
-      <p class="eyebrow work-eyebrow"><span data-i18n="workEyebrow">SELECTED WORK</span></p>
-
-      <h2 class="work-title reveal-mask" id="workTitle"><span class="reveal-inner" data-i18n="workTitle">Six sites, built from scratch.</span></h2>
-
-      <p class="work-intro" data-i18n="workIntro">Different industries, same process: strategy, design, copy and code, all in one place.</p>
-
-      <div class="work-grid" id="workGrid">
-        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/aria-odontologia-demo/" target="_blank" rel="noopener" style="--i:0">
-          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="Screenshot of the Aria Odontologia dental clinic website demo" data-i18n-alt="workAriaAlt" loading="lazy" decoding="async"></span>
-          <span class="work-card-body">
-            <span class="work-card-name">Aria Odontologia</span>
-            <span class="work-card-desc" data-i18n="workAriaDesc">Dental clinic site in Portuguese, built around booking.</span>
-            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
+  <!-- ============ 01 PERFIL ============ -->
+  <section class="sec intro" id="about">
+    <div class="wrap">
+      <div class="intro__head">
+        <p class="kicker fade"><b>01</b><span data-i18n="intro.k">Perfil</span></p>
+        <h2 class="display intro__title">
+          <span class="lang-pt">
+            <span class="fade" style="--d:.05s">Um site bom não é</span>
+            <span class="fade" style="--d:.12s">só bonito.</span>
+            <span class="fade" style="--d:.2s">É o que faz o</span>
+            <span class="fade" style="--d:.28s">negócio</span>
+            <span class="fade red" style="--d:.36s">parecer maior.</span>
           </span>
-        </a>
-
-        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/english-together-site/" target="_blank" rel="noopener" style="--i:1">
-          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="Screenshot of the English Together online English course website demo" data-i18n-alt="workEnglishAlt" loading="lazy" decoding="async"></span>
-          <span class="work-card-body">
-            <span class="work-card-name">English Together</span>
-            <span class="work-card-desc" data-i18n="workEnglishDesc">Landing page for an online English course.</span>
-            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
+          <span class="lang-en">
+            <span class="fade" style="--d:.05s">A good website</span>
+            <span class="fade" style="--d:.12s">isn't just pretty.</span>
+            <span class="fade" style="--d:.2s">It's what makes</span>
+            <span class="fade" style="--d:.28s">a business</span>
+            <span class="fade red" style="--d:.36s">look bigger.</span>
           </span>
-        </a>
-
-        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/skilledfx-academy-demo/" target="_blank" rel="noopener" style="--i:2">
-          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="Screenshot of the SkilledFX Academy trading course website demo" data-i18n-alt="workSkilledAlt" loading="lazy" decoding="async"></span>
-          <span class="work-card-body">
-            <span class="work-card-name">SkilledFX Academy</span>
-            <span class="work-card-desc" data-i18n="workSkilledDesc">Trading course site with a clear path to enrolment.</span>
-            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
-          </span>
-        </a>
-
-        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/thais-teles-nail-course-demo/" target="_blank" rel="noopener" style="--i:3">
-          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="Screenshot of the Thais Teles nail course website demo" data-i18n-alt="workThaisAlt" loading="lazy" decoding="async"></span>
-          <span class="work-card-body">
-            <span class="work-card-name">Thais Teles</span>
-            <span class="work-card-desc" data-i18n="workThaisDesc">Nail course page built for mobile sign-ups.</span>
-            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
-          </span>
-        </a>
-
-        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/mannequin-cafe-sample/" target="_blank" rel="noopener" style="--i:4">
-          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="Screenshot of the Mannequin Cafe website sample" data-i18n-alt="workCafeAlt" loading="lazy" decoding="async"></span>
-          <span class="work-card-body">
-            <span class="work-card-name">Mannequin Cafe</span>
-            <span class="work-card-desc" data-i18n="workCafeDesc">Cafe site sample: menu, hours and location.</span>
-            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
-          </span>
-        </a>
-
-        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/trocha-hardtec-sample/" target="_blank" rel="noopener" style="--i:5">
-          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="Screenshot of the Trocha Hardtec industrial supplier website sample" data-i18n-alt="workTrochaAlt" loading="lazy" decoding="async"></span>
-          <span class="work-card-body">
-            <span class="work-card-name">Trocha Hardtec</span>
-            <span class="work-card-desc" data-i18n="workTrochaDesc">Industrial supplier sample, built to look established.</span>
-            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
-          </span>
-        </a>
+        </h2>
       </div>
-
-      <p class="work-note" data-i18n="workNote">These are demos I designed and built. They are not the brands' official sites.</p>
-    </div>
-  </section>
-
-  <section class="gallery" id="gallery" aria-label="Gallery" data-i18n-aria="galleryLabel">
-    <div class="gallery-inner">
-      <p class="eyebrow gallery-eyebrow"><span data-i18n="galleryEyebrow">IN THE MAKING</span></p>
-
-      <div class="gallery-bands">
-        <figure class="gallery-band" data-gallery-band>
-          <div class="gallery-images gallery-images--two">
-            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="Screenshot of the English Together online English course website demo" data-i18n-alt="galleryEnglishAlt" loading="lazy" decoding="async"></div>
-            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="Screenshot of the SkilledFX Academy trading course website demo" data-i18n-alt="gallerySkilledAlt" loading="lazy" decoding="async"></div>
-          </div>
-          <figcaption class="gallery-caption" data-i18n="galleryCaptionOne">Two course sites: one sells English lessons, one sells trading education. Same job, different voice.</figcaption>
-        </figure>
-
-        <figure class="gallery-band" data-gallery-band>
-          <div class="gallery-images gallery-images--wide">
-            <div class="gallery-media"><video class="gallery-img gallery-video" src="https://seixaswellyson-sudo.github.io/wellyson-websites/v13/intro-reviewed.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Intro reel of Wellyson Seixas websites"></video></div>
-          </div>
-          <figcaption class="gallery-caption" data-i18n="galleryCaptionTwo">Design, copy and code come from one person, so the site and the offer say the same thing.</figcaption>
-        </figure>
-
-        <figure class="gallery-band" data-gallery-band>
-          <div class="gallery-images gallery-images--two">
-            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="Screenshot of the Aria Odontologia dental clinic website demo" data-i18n-alt="galleryAriaAlt" loading="lazy" decoding="async"></div>
-            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="Screenshot of the Thais Teles nail course website demo" data-i18n-alt="galleryThaisAlt" loading="lazy" decoding="async"></div>
-          </div>
-          <figcaption class="gallery-caption" data-i18n="galleryCaptionThree">A dental clinic and a nail course. Both built so someone can book from a phone in under a minute.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="process" id="process" aria-labelledby="processTitle">
-    <div class="process-inner">
-      <div class="process-grid">
-        <div class="process-content">
-          <p class="eyebrow process-eyebrow"><span data-i18n="processEyebrow">PROCESS</span></p>
-
-          <h2 class="process-title reveal-mask" id="processTitle"><span class="reveal-inner" data-i18n="processTitle">Seven days, from first call to live site.</span></h2>
-
-          <p class="process-intro" data-i18n="processIntro">No handoff to a developer, no template, no month of silence. One person does the design, the words and the code.</p>
-
-          <div class="process-steps" id="processSteps">
-            <article class="process-step" style="--i:0">
-              <span class="process-step-num" aria-hidden="true">01</span>
-              <div class="process-step-text">
-                <span class="process-step-days" data-i18n="processDaysOne">Day 1-2</span>
-                <h3 class="process-step-title" data-i18n="processStepOneTitle">Brief and offer</h3>
-                <p class="process-step-body" data-i18n="processStepOneBody">We agree on who the site is for and what it has to sell. One call, then a short written plan.</p>
-              </div>
-            </article>
-
-            <article class="process-step" style="--i:1">
-              <span class="process-step-num" aria-hidden="true">02</span>
-              <div class="process-step-text">
-                <span class="process-step-days" data-i18n="processDaysTwo">Day 3-4</span>
-                <h3 class="process-step-title" data-i18n="processStepTwoTitle">Design</h3>
-                <p class="process-step-body" data-i18n="processStepTwoBody">A look built for that business. You see the first screen before anything is built.</p>
-              </div>
-            </article>
-
-            <article class="process-step" style="--i:2">
-              <span class="process-step-num" aria-hidden="true">03</span>
-              <div class="process-step-text">
-                <span class="process-step-days" data-i18n="processDaysThree">Day 4-5</span>
-                <h3 class="process-step-title" data-i18n="processStepThreeTitle">Copy</h3>
-                <p class="process-step-body" data-i18n="processStepThreeBody">The words on the page, written in English or Portuguese, in the same voice as the design.</p>
-              </div>
-            </article>
-
-            <article class="process-step" style="--i:3">
-              <span class="process-step-num" aria-hidden="true">04</span>
-              <div class="process-step-text">
-                <span class="process-step-days" data-i18n="processDaysFour">Day 6-7</span>
-                <h3 class="process-step-title" data-i18n="processStepFourTitle">Build and launch</h3>
-                <p class="process-step-body" data-i18n="processStepFourBody">Coded from scratch, tested on a phone, live on your domain.</p>
-              </div>
-            </article>
-          </div>
+      <div class="intro__cols">
+        <div class="fade" style="--d:.06s">
+          <h3 data-i18n="intro.a.h">O que faço</h3>
+          <p data-i18n="intro.a.p">Sites institucionais, landing pages, cardápios, lojas simples e páginas de agendamento.</p>
+        </div>
+        <div class="fade" style="--d:.14s">
+          <h3 data-i18n="intro.b.h">Como entrego</h3>
+          <p data-i18n="intro.b.p">Projeto fechado em 7 dias, com o domínio e a publicação no ar por minha conta.</p>
+        </div>
+        <div class="fade" style="--d:.22s">
+          <h3 data-i18n="intro.c.h">Pra quem</h3>
+          <p data-i18n="intro.c.p">Negócios locais que precisam de uma presença digital que vende, não de um cartão de visitas.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contactTitle">
-    <div class="contact-inner">
-      <div class="contact-grid">
-        <div class="contact-media">
-          <img class="contact-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo.webp" alt="Photo of Wellyson Seixas" data-i18n-alt="contactAlt" loading="lazy" decoding="async">
+  <hr class="rule" aria-hidden="true">
+
+  <!-- ============ 02 FATOS ============ -->
+  <section class="sec facts" id="facts">
+    <div class="wrap">
+      <p class="kicker fade"><b>02</b><span data-i18n="facts.k">Fatos</span></p>
+      <h2 class="display facts__statement">
+        <span class="lang-pt">
+          <span class="fade" style="--d:.05s">Seu negócio não</span>
+          <span class="fade" style="--d:.12s">precisa de mais</span>
+          <span class="fade" style="--d:.2s">um site. Precisa</span>
+          <span class="fade red" style="--d:.28s">do site certo.</span>
+        </span>
+        <span class="lang-en">
+          <span class="fade" style="--d:.05s">Your business</span>
+          <span class="fade" style="--d:.12s">doesn't need</span>
+          <span class="fade" style="--d:.19s">another website.</span>
+          <span class="fade" style="--d:.26s">It needs the</span>
+          <span class="fade red" style="--d:.33s">right one.</span>
+        </span>
+      </h2>
+      <div class="facts__grid">
+        <div class="fact fade" style="--d:.04s">
+          <b><i>01</i></b>
+          <h3 data-i18n="facts.1.h">Projetos</h3>
+          <p data-i18n="facts.1.p">Sites completos, feitos à mão, do texto à publicação.</p>
         </div>
+        <div class="fact fade" style="--d:.12s">
+          <b><i>02</i></b>
+          <h3 data-i18n="facts.2.h">Sites conceito</h3>
+          <p data-i18n="facts.2.p">Seis projetos neste portfólio. Todos levam a etiqueta conceito.</p>
+        </div>
+        <div class="fact fade" style="--d:.2s">
+          <b><i>03</i></b>
+          <h3 data-i18n="facts.3.h">Prazo</h3>
+          <p data-i18n="facts.3.p">7 dias para o site no ar, com texto, design e publicação.</p>
+        </div>
+        <div class="fact fade" style="--d:.28s">
+          <b><i>04</i></b>
+          <h3 data-i18n="facts.4.h">Atendimento</h3>
+          <p data-i18n="facts.4.p">Blumenau, SC. Brasil inteiro, à distância, direto comigo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="contact-content">
-          <p class="eyebrow contact-eyebrow"><span data-i18n="contactEyebrow">CONTACT</span></p>
+  <hr class="rule" aria-hidden="true">
 
-          <h2 class="contact-title reveal-mask" id="contactTitle"><span class="reveal-inner" data-i18n="contactTitle">Tell me about the business.</span></h2>
+  <!-- ============ 03 PROCESSO ============ -->
+  <section class="sec process" id="process">
+    <div class="wrap">
+      <div class="process__head">
+        <div>
+          <p class="kicker fade"><b>03</b><span data-i18n="process.k">Processo</span></p>
+          <h2 class="display process__title">
+            <span class="lang-pt">
+              <span class="fade" style="--d:.05s">Do briefing</span>
+              <span class="fade" style="--d:.12s">ao site</span>
+              <span class="fade red" style="--d:.19s">no ar.</span>
+            </span>
+            <span class="lang-en">
+              <span class="fade" style="--d:.05s">From briefing</span>
+              <span class="fade red" style="--d:.12s">to a live site.</span>
+            </span>
+          </h2>
+        </div>
+        <p class="lead process__lead fade" style="--d:.18s" data-i18n="process.lead">Quatro etapas, um contato direto. Você acompanha cada passo até a publicação.</p>
+      </div>
+      <div class="steps">
+        <div class="step fade" style="--d:.04s">
+          <span class="step__n">01</span>
+          <h3 data-i18n="step.1.h">Briefing</h3>
+          <p data-i18n="step.1.p">Entendo o negócio, a cidade, o cliente e a única ação que o site precisa provocar.</p>
+        </div>
+        <div class="step fade" style="--d:.1s">
+          <span class="step__n">02</span>
+          <h3 data-i18n="step.2.h">Estrutura</h3>
+          <p data-i18n="step.2.p">Escrevo o texto e monto as seções antes de desenhar. Sem texto bom, não existe layout bom.</p>
+        </div>
+        <div class="step fade" style="--d:.16s">
+          <span class="step__n">03</span>
+          <h3 data-i18n="step.3.h">Design e código</h3>
+          <p data-i18n="step.3.p">Construo a página com as suas cores, fotos reais e movimento no lugar certo.</p>
+        </div>
+        <div class="step fade" style="--d:.22s">
+          <span class="step__n">04</span>
+          <h3 data-i18n="step.4.h">Publicação</h3>
+          <p data-i18n="step.4.p">Testo no celular, no tablet e no computador. Depois coloco no ar, no seu domínio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <p class="contact-intro" data-i18n="contactIntro">One call, no deck, no pressure. Tell me what the business does and who it needs to reach, and I will tell you honestly whether a new site is the answer.</p>
+  <hr class="rule" aria-hidden="true">
 
-          <div class="contact-actions" id="contactActions">
-            <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
-            <a class="btn btn-ghost" href="https://wa.me/5547992130613" target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp</a>
+  <!-- ============ 04 TRABALHOS ============ -->
+  <section class="sec work" id="work">
+    <div class="wrap">
+      <div class="work__head">
+        <div>
+          <p class="kicker fade"><b>04</b><span data-i18n="work.k">Trabalhos</span></p>
+          <h2 class="display work__title">
+            <span class="lang-pt">
+              <span class="fade" style="--d:.05s">Trabalhos</span>
+              <span class="fade red" style="--d:.12s">selecionados.</span>
+            </span>
+            <span class="lang-en">
+              <span class="fade" style="--d:.05s">Selected</span>
+              <span class="fade red" style="--d:.12s">work.</span>
+            </span>
+          </h2>
+        </div>
+        <p class="work__note fade" style="--d:.18s" data-i18n="work.note">Os seis projetos abaixo são conceitos feitos para demonstrar o processo. Nenhum é cliente real.</p>
+      </div>
+
+      <div class="work__grid">
+        <a class="work-card fade" style="--d:.04s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/english-together-site/" target="_blank" rel="noopener">
+          <div class="work-card__frame">
+            <img src="w1.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Página inicial do site conceito English Together, com o título Você entende inglês, mas trava na hora de falar? e a foto do professor." data-i18n-alt="w1.alt">
+            <span class="badge" data-i18n="badge">conceito</span>
           </div>
+          <div class="work-card__meta">
+            <h3>English Together</h3>
+            <span class="work-card__tag" data-i18n="w1.tag">Escola de inglês</span>
+            <span class="work-card__go"><span data-i18n="work.view">Ver site</span><i aria-hidden="true"></i></span>
+          </div>
+        </a>
+        <a class="work-card fade" style="--d:.1s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/skilledfx-academy-demo/" target="_blank" rel="noopener">
+          <div class="work-card__frame">
+            <img src="w2.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Skilled FX Academy: página escura com o título Trade Like Legends em dourado e botões de inscrição." data-i18n-alt="w2.alt">
+            <span class="badge" data-i18n="badge">conceito</span>
+          </div>
+          <div class="work-card__meta">
+            <h3>Skilled FX Academy</h3>
+            <span class="work-card__tag" data-i18n="w2.tag">Curso de trading</span>
+            <span class="work-card__go"><span data-i18n="work.view">Ver site</span><i aria-hidden="true"></i></span>
+          </div>
+        </a>
+        <a class="work-card fade" style="--d:.04s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/trocha-hardtec-sample/" target="_blank" rel="noopener">
+          <div class="work-card__frame">
+            <img src="w3.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito T-Rocha Hard Tec: página escura com o nome em letras grandes e botões para conhecer o curso e ver produtos." data-i18n-alt="w3.alt">
+            <span class="badge" data-i18n="badge">conceito</span>
+          </div>
+          <div class="work-card__meta">
+            <h3>T-Rocha Hard Tec</h3>
+            <span class="work-card__tag" data-i18n="w3.tag">Assistência técnica</span>
+            <span class="work-card__go"><span data-i18n="work.view">Ver site</span><i aria-hidden="true"></i></span>
+          </div>
+        </a>
+        <a class="work-card fade" style="--d:.1s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/thais-teles-nail-course-demo/" target="_blank" rel="noopener">
+          <div class="work-card__frame">
+            <img src="w4.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Thais Teles: página com o título Beleza que começa na técnica e foto da professora de unhas." data-i18n-alt="w4.alt">
+            <span class="badge" data-i18n="badge">conceito</span>
+          </div>
+          <div class="work-card__meta">
+            <h3>Thais Teles</h3>
+            <span class="work-card__tag" data-i18n="w4.tag">Curso de unhas</span>
+            <span class="work-card__go"><span data-i18n="work.view">Ver site</span><i aria-hidden="true"></i></span>
+          </div>
+        </a>
+        <a class="work-card fade" style="--d:.04s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/aria-odontologia-demo/" target="_blank" rel="noopener">
+          <div class="work-card__frame">
+            <img src="w5.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Aria Odontologia: página clara com o título Seu sorriso, em outro nível. e botão para agendar avaliação." data-i18n-alt="w5.alt">
+            <span class="badge" data-i18n="badge">conceito</span>
+          </div>
+          <div class="work-card__meta">
+            <h3>Aria Odontologia</h3>
+            <span class="work-card__tag" data-i18n="w5.tag">Clínica odontológica</span>
+            <span class="work-card__go"><span data-i18n="work.view">Ver site</span><i aria-hidden="true"></i></span>
+          </div>
+        </a>
+        <a class="work-card fade" style="--d:.1s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/mannequin-cafe-sample/" target="_blank" rel="noopener">
+          <div class="work-card__frame">
+            <img src="w6.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Mannequin Café: página clara com o nome em serif, uma xícara ilustrada e o lema Homemade food. Good company." data-i18n-alt="w6.alt">
+            <span class="badge" data-i18n="badge">conceito</span>
+          </div>
+          <div class="work-card__meta">
+            <h3>Mannequin Café</h3>
+            <span class="work-card__tag" data-i18n="w6.tag">Cafeteria</span>
+            <span class="work-card__go"><span data-i18n="work.view">Ver site</span><i aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-          <p class="contact-based" data-i18n="contactBased">Based in Brazil, working in English and Portuguese.</p>
+  <hr class="rule" aria-hidden="true">
+
+  <!-- ============ 05 MÉTODO ============ -->
+  <section class="sec method" id="method">
+    <div class="wrap">
+      <div class="method__head">
+        <div>
+          <p class="kicker fade"><b>05</b><span data-i18n="method.k">Método</span></p>
+          <h2 class="display method__title">
+            <span class="lang-pt">
+              <span class="fade" style="--d:.05s">Refinado &amp;</span>
+              <span class="fade red" style="--d:.12s">Essencial.</span>
+            </span>
+            <span class="lang-en">
+              <span class="fade" style="--d:.05s">Refined &amp;</span>
+              <span class="fade red" style="--d:.12s">Essential.</span>
+            </span>
+          </h2>
+        </div>
+        <p class="lead fade" style="--d:.18s" data-i18n="method.lead">O que fica em todo site, depois que o briefing termina.</p>
+      </div>
+      <div class="method__list">
+        <div class="method__item fade" style="--d:.03s"><b>01</b><p data-i18n="m.1">Uma ação por página: o visitante sempre sabe o próximo passo.</p></div>
+        <div class="method__item fade" style="--d:.07s"><b>02</b><p data-i18n="m.2">Texto escrito antes do layout, na língua de quem compra.</p></div>
+        <div class="method__item fade" style="--d:.11s"><b>03</b><p data-i18n="m.3">Foto e print reais do negócio. Nada de imagem de banco.</p></div>
+        <div class="method__item fade" style="--d:.15s"><b>04</b><p data-i18n="m.4">Celular primeiro, porque é ali que o cliente chega.</p></div>
+        <div class="method__item fade" style="--d:.03s"><b>05</b><p data-i18n="m.5">Movimento com função: guia o olho, não distrai.</p></div>
+        <div class="method__item fade" style="--d:.07s"><b>06</b><p data-i18n="m.6">Zero template. Cada site nasce do zero pro negócio.</p></div>
+        <div class="method__item fade" style="--d:.11s"><b>07</b><p data-i18n="m.7">Página leve: carrega rápido até no 4G ruim.</p></div>
+        <div class="method__item fade" style="--d:.15s"><b>08</b><p data-i18n="m.8">Publicado e testado, não prometido.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" aria-hidden="true">
+
+  <!-- ============ 06 PESSOAS & PROCESSO ============ -->
+  <section class="sec people" id="people">
+    <div class="wrap">
+      <div class="people__grid">
+        <div>
+          <p class="kicker fade"><b>06</b><span data-i18n="people.k">Pessoas &amp; Processo</span></p>
+          <h2 class="display people__title">
+            <span class="lang-pt">
+              <span class="fade" style="--d:.05s">Pessoas &amp;</span>
+              <span class="fade red" style="--d:.12s">Processo.</span>
+            </span>
+            <span class="lang-en">
+              <span class="fade" style="--d:.05s">People &amp;</span>
+              <span class="fade red" style="--d:.12s">process.</span>
+            </span>
+          </h2>
+        </div>
+        <div class="people__body">
+          <p class="fade" style="--d:.12s" data-i18n="people.p1">Sou o Wellyson. Faço sites em Blumenau, do primeiro rascunho até a publicação.</p>
+          <p class="fade" style="--d:.2s" data-i18n="people.p2">Cada projeto começa com uma conversa e um objetivo: mais gente chamando no WhatsApp, mais gente agendando, mais gente comprando. O design existe pra isso.</p>
+          <p class="fade" style="--d:.28s" data-i18n="people.p3">Trabalho sozinho e falo direto com você em todas as etapas. Sem intermediário, sem agência no meio.</p>
+        </div>
+      </div>
+      <div class="people__notes">
+        <div class="note fade" style="--d:.04s">
+          <b><i>01</i><span data-i18n="note.1.h">Você fala comigo</span></b>
+          <p data-i18n="note.1.p">Sem gerente de conta e sem equipe no meio. Quem escreve é quem publica.</p>
+        </div>
+        <div class="note fade" style="--d:.1s">
+          <b><i>02</i><span data-i18n="note.2.h">O texto vem primeiro</span></b>
+          <p data-i18n="note.2.p">As seções nascem antes do desenho. Se a frase não convence, o layout não salva.</p>
+        </div>
+        <div class="note fade" style="--d:.16s">
+          <b><i>03</i><span data-i18n="note.3.h">Sem template</span></b>
+          <p data-i18n="note.3.p">Cada site começa em branco, com as cores, as fotos e os serviços do seu negócio.</p>
+        </div>
+        <div class="note fade" style="--d:.22s">
+          <b><i>04</i><span data-i18n="note.4.h">Publicado é o que vale</span></b>
+          <p data-i18n="note.4.p">Testo no celular e no computador. Só considero pronto quando está no ar, no seu domínio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" aria-hidden="true">
+
+  <!-- ============ 07 CONTATO ============ -->
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <p class="kicker fade"><b>07</b><span data-i18n="contact.k">Contato</span></p>
+      <h2 class="display contact__title">
+        <span class="lang-pt">
+          <span class="fade" style="--d:.05s">Seu negócio merece</span>
+          <span class="fade" style="--d:.12s">um site nesse</span>
+          <span class="fade red" style="--d:.19s">nível.</span>
+        </span>
+        <span class="lang-en">
+          <span class="fade" style="--d:.05s">Your business deserves</span>
+          <span class="fade" style="--d:.12s">a website at</span>
+          <span class="fade red" style="--d:.19s">this level.</span>
+        </span>
+      </h2>
+      <div class="contact__row">
+        <p class="lead contact__lead fade" style="--d:.2s" data-i18n="contact.lead">Me chama no WhatsApp e conta o que você precisa. Resposta no mesmo dia.</p>
+        <div class="contact__cta fade" style="--d:.28s">
+          <a class="btn btn--primary" href="https://wa.me/5547992130613?text=Oi+Wellyson%2C+quero+um+site" target="_blank" rel="noopener"><span data-i18n="cta.whatsapp">Chamar no WhatsApp</span><i aria-hidden="true"></i></a>
+          <a class="btn btn--ghost" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="cta.book">Agendar uma conversa</a>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer" id="siteFooter">
-  <div class="footer-inner">
-    <div class="footer-cols">
-      <div class="footer-col" style="--i:0">
-        <img class="footer-logo" src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-logo.webp" alt="Wellyson Seixas" data-i18n-alt="logoAlt" width="176" height="101">
-        <p class="footer-tagline" data-i18n="footerTagline">Done-for-you websites, built from scratch.</p>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__col">
+        <h4 data-i18n="foot.nav">Navegação</h4>
+        <a href="#index" data-i18n="nav.index">início</a>
+        <a href="#work" data-i18n="nav.work">trabalhos</a>
+        <a href="#about" data-i18n="nav.about">sobre</a>
+        <a href="#contact" data-i18n="nav.contact">contato</a>
       </div>
-
-      <nav class="footer-col" style="--i:1" aria-label="Explore" data-i18n-aria="footerExplore">
-        <h2 class="footer-heading" data-i18n="footerExplore">Explore</h2>
-        <ul class="footer-links">
-          <li><a href="#work" data-i18n="navWork">Work</a></li>
-          <li><a href="#process" data-i18n="navProcess">Process</a></li>
-          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="footer-col" style="--i:2">
-        <h2 class="footer-heading" data-i18n="footerServices">Services</h2>
-        <ul class="footer-list">
-          <li data-i18n="footerLanding">Landing pages</li>
-          <li data-i18n="footerFullSite">Full site design and build</li>
-          <li data-i18n="footerCopyLine">Copy in English and Portuguese</li>
-        </ul>
+      <div class="foot__col">
+        <h4 data-i18n="foot.social">Redes</h4>
+        <a href="https://wa.me/5547992130613" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://github.com/seixaswellyson-sudo" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://seixaswellyson-sudo.github.io/wellyson-websites/" target="_blank" rel="noopener" data-i18n="foot.portfolio">Portfólio</a>
       </div>
-    </div>
-
-    <div class="footer-cta">
-      <p class="footer-cta-kicker">Ready to start?</p>
-      <h2 class="footer-cta-title">Let's build your site.</h2>
-      <div class="footer-cta-actions">
-        <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" data-i18n="bookCall">Book a call</a>
-        <a class="btn btn-ghost" href="https://wa.me/5547992130613" target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp</a>
+      <div class="foot__col">
+        <h4 data-i18n="foot.contact">Contato</h4>
+        <a href="https://wa.me/5547992130613" target="_blank" rel="noopener">+55 47 99213-0613</a>
+        <a href="mailto:seixaswellyson@gmail.com">seixaswellyson@gmail.com</a>
+        <span data-i18n="foot.reply">Resposta no mesmo dia</span>
+      </div>
+      <div class="foot__col">
+        <h4 data-i18n="foot.base">Base</h4>
+        <span>Blumenau, SC</span>
+        <span data-i18n="foot.br">Brasil</span>
+        <span data-i18n="foot.remote">Atendimento remoto</span>
       </div>
     </div>
-
-    <div class="footer-bottom">
-      <p class="footer-copy" data-i18n="footerCopyright">© 2026 Wellyson Seixas</p>
-      <div class="footer-legal">
-        <a href="/wellyson-websites/privacy.html" data-i18n="footerPrivacy">Privacy</a>
-        <a href="/wellyson-websites/terms.html" data-i18n="footerTerms">Terms</a>
-        <a href="/wellyson-websites/accessibility.html" data-i18n="footerAccessibility">Accessibility</a>
-        <a href="#top" data-i18n="footerBackTop">Back to top</a>
-      </div>
+    <p class="foot__mail fade"><span data-i18n="foot.mail">Prefere escrever? Manda um e-mail. Eu mesmo respondo.</span> <a href="mailto:seixaswellyson@gmail.com">seixaswellyson@gmail.com</a></p>
+    <div class="foot__bottom">
+      <span class="foot__mark">Wellyson Seixas<i>.</i></span>
+      <span data-i18n="foot.copy">© 2026 Wellyson Seixas · Web Creator</span>
+      <span data-i18n="foot.privacy">Sem cookies de rastreio e sem analytics de terceiros.</span>
     </div>
   </div>
 </footer>
+
 <script>
 (function () {
-  "use strict";
+  var doc = document.documentElement;
+  var STORE = 'ws-lang-v2';
 
-  var I18N = {
+  var dict = {
     en: {
-      title: "Wellyson Seixas — Done-for-you websites",
-      metaDescription: "Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.",
-      navWork: "Work",
-      navProcess: "Process",
-      navContact: "Contact",
-      bookCall: "Book a call",
-      whatsapp: "WhatsApp",
-      eyebrow: "Done-for-you websites",
-      heroTitle: "I build websites that turn visitors into leads.",
-      heroSub: "Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.",
-      scrollCue: "See my work ↓",
-      tagOnline: "online course",
-      tagTrading: "trading course",
-      tagNail: "nail course",
-      menuOpen: "Open menu",
-      menuClose: "Close menu",
-      primaryNav: "Primary",
-      languageLabel: "Language",
-      logoAlt: "Wellyson Seixas",
-      statDays: "days",
-      statBrief: "from brief to launch",
-      statSites: "sites built from scratch",
-      statLanguages: "languages, EN and PT",
-      workEyebrow: "SELECTED WORK",
-      workTitle: "Six sites, built from scratch.",
-      workIntro: "Different industries, same process: strategy, design, copy and code, all in one place.",
-      workAriaDesc: "Dental clinic site in Portuguese, built around booking.",
-      workEnglishDesc: "Landing page for an online English course.",
-      workSkilledDesc: "Trading course site with a clear path to enrolment.",
-      workThaisDesc: "Nail course page built for mobile sign-ups.",
-      workCafeDesc: "Cafe site sample: menu, hours and location.",
-      workTrochaDesc: "Industrial supplier sample, built to look established.",
-      viewSite: "View site ↗",
-      workNote: "These are demos I designed and built. They are not the brands' official sites.",
-      workAriaAlt: "Screenshot of the Aria Odontologia dental clinic website demo",
-      workEnglishAlt: "Screenshot of the English Together online English course website demo",
-      workSkilledAlt: "Screenshot of the SkilledFX Academy trading course website demo",
-      workThaisAlt: "Screenshot of the Thais Teles nail course website demo",
-      workCafeAlt: "Screenshot of the Mannequin Cafe website sample",
-      workTrochaAlt: "Screenshot of the Trocha Hardtec industrial supplier website sample",
-      galleryLabel: "Gallery",
-      galleryEyebrow: "IN THE MAKING",
-      galleryCaptionOne: "Two course sites: one sells English lessons, one sells trading education. Same job, different voice.",
-      galleryCaptionTwo: "Design, copy and code come from one person, so the site and the offer say the same thing.",
-      galleryCaptionThree: "A dental clinic and a nail course. Both built so someone can book from a phone in under a minute.",
-      galleryEnglishAlt: "Screenshot of the English Together online English course website demo",
-      gallerySkilledAlt: "Screenshot of the SkilledFX Academy trading course website demo",
-      galleryWorkAlt: "Screenshot of selected website work by Wellyson Seixas",
-      galleryAriaAlt: "Screenshot of the Aria Odontologia dental clinic website demo",
-      galleryThaisAlt: "Screenshot of the Thais Teles nail course website demo",
-      processEyebrow: "PROCESS",
-      processTitle: "Seven days, from first call to live site.",
-      processIntro: "No handoff to a developer, no template, no month of silence. One person does the design, the words and the code.",
-      processDaysOne: "Day 1-2",
-      processStepOneTitle: "Brief and offer",
-      processStepOneBody: "We agree on who the site is for and what it has to sell. One call, then a short written plan.",
-      processDaysTwo: "Day 3-4",
-      processStepTwoTitle: "Design",
-      processStepTwoBody: "A look built for that business. You see the first screen before anything is built.",
-      processDaysThree: "Day 4-5",
-      processStepThreeTitle: "Copy",
-      processStepThreeBody: "The words on the page, written in English or Portuguese, in the same voice as the design.",
-      processDaysFour: "Day 6-7",
-      processStepFourTitle: "Build and launch",
-      processStepFourBody: "Coded from scratch, tested on a phone, live on your domain.",
-      processAlt: "Image illustrating the website building process",
-      contactEyebrow: "CONTACT",
-      contactTitle: "Tell me about the business.",
-      contactIntro: "One call, no deck, no pressure. Tell me what the business does and who it needs to reach, and I will tell you honestly whether a new site is the answer.",
-      contactBased: "Based in Brazil, working in English and Portuguese.",
-      contactAlt: "Photo of Wellyson Seixas",
-      footerTagline: "Done-for-you websites, built from scratch.",
-      footerExplore: "Explore",
-      footerServices: "Services",
-      footerLanding: "Landing pages",
-      footerFullSite: "Full site design and build",
-      footerCopyLine: "Copy in English and Portuguese",
-      footerPrivacy: "Privacy",
-      footerTerms: "Terms",
-      footerAccessibility: "Accessibility",
-      footerBackTop: "Back to top",
-      footerCopyright: "© 2026 Wellyson Seixas"
+      'meta.desc': 'Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates. Web creator in Blumenau, SC.',
+      'skip': 'Skip to content',
+      'aria.nav': 'Main navigation', 'aria.lang': 'Language', 'aria.shots': 'Featured projects',
+      'nav.index': 'index', 'nav.work': 'work', 'nav.about': 'about', 'nav.contact': 'contact',
+      'hero.eyebrow': 'Done-for-you websites.',
+      'hero.sub': 'Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.',
+      'cta.whatsapp': 'Message on WhatsApp', 'cta.work': 'See the work', 'hero.cue': 'Scroll to explore',
+      's1.alt': 'English Together concept website', 's1.name': 'English Together', 's1.tag': 'English school',
+      's2.alt': 'Thais Teles concept website', 's2.name': 'Thais Teles', 's2.tag': 'Nail course',
+      's3.alt': 'Mannequin Café concept website', 's3.name': 'Mannequin Café', 's3.tag': 'Coffee shop',
+      'intro.k': 'Profile',
+      'intro.a.h': 'What I do', 'intro.a.p': 'Business websites, landing pages, menus, simple shops and booking pages.',
+      'intro.b.h': 'How I deliver', 'intro.b.p': 'A project finished in 7 days, with the domain and publishing handled by me.',
+      'intro.c.h': 'Who it\'s for', 'intro.c.p': 'Local businesses that need a digital presence that sells, not a digital business card.',
+      'facts.k': 'Facts',
+      'facts.1.h': 'Projects', 'facts.1.p': 'Complete websites, made by hand, from copy to publishing.',
+      'facts.2.h': 'Concept sites', 'facts.2.p': 'Six projects in this portfolio. All carry the concept label.',
+      'facts.3.h': 'Timeline', 'facts.3.p': '7 days to get the site live, with copy, design and publishing.',
+      'facts.4.h': 'Service', 'facts.4.p': 'Blumenau, SC. All of Brazil, remote, directly with me.',
+      'process.k': 'Process',
+      'process.lead': 'Four steps, one direct contact. You follow every step through to publishing.',
+      'step.1.h': 'Briefing', 'step.1.p': 'I understand the business, the city, the customer and the single action the site has to trigger.',
+      'step.2.h': 'Structure', 'step.2.p': 'I write the copy and lay out the sections before designing. No good copy, no good layout.',
+      'step.3.h': 'Design and code', 'step.3.p': 'I build the page with your colours, real photos and motion in the right place.',
+      'step.4.h': 'Publishing', 'step.4.p': 'I test on phone, tablet and desktop. Then I put it live, on your domain.',
+      'work.k': 'Work',
+      'work.note': 'The six projects below are concepts made to demonstrate the process. None is a real client.',
+      'badge': 'concept', 'work.view': 'View site',
+      'w1.tag': 'English school', 'w2.tag': 'Trading course', 'w3.tag': 'Tech repair', 'w4.tag': 'Nail course', 'w5.tag': 'Dental clinic', 'w6.tag': 'Coffee shop',
+      'w1.alt': 'English Together concept homepage with the headline Você entende inglês, mas trava na hora de falar? and a photo of the teacher.',
+      'w2.alt': 'Skilled FX Academy concept site: dark page with the headline Trade Like Legends in gold and sign-up buttons.',
+      'w3.alt': 'T-Rocha Hard Tec concept site: dark page with the name in large letters and buttons to see the course and products.',
+      'w4.alt': 'Thais Teles concept site: page with the headline Beleza que começa na técnica and a photo of the nail teacher.',
+      'w5.alt': 'Aria Odontologia concept site: light page with the headline Seu sorriso, em outro nível. and a button to book an evaluation.',
+      'w6.alt': 'Mannequin Café concept site: light page with the name in serif, an illustrated cup and the motto Homemade food. Good company.',
+      'method.k': 'Method',
+      'method.lead': 'What every site gets, once the briefing is done.',
+      'm.1': 'One action per page: the visitor always knows the next step.',
+      'm.2': 'Copy written before layout, in the buyer\'s language.',
+      'm.3': 'Real photos and screenshots of the business. No stock images.',
+      'm.4': 'Mobile first, because that\'s where the customer arrives.',
+      'm.5': 'Motion with a job: it guides the eye, never distracts.',
+      'm.6': 'Zero templates. Every site starts from scratch for the business.',
+      'm.7': 'Light pages: fast even on bad 4G.',
+      'm.8': 'Published and tested, not promised.',
+      'people.k': 'People & Process',
+      'people.p1': 'I\'m Wellyson. I build websites in Blumenau, from the first draft to publishing.',
+      'people.p2': 'Every project starts with a conversation and a goal: more people messaging on WhatsApp, more people booking, more people buying. Design exists for that.',
+      'people.p3': 'I work alone and talk to you directly at every step. No middleman, no agency in between.',
+      'note.1.h': 'You talk to me', 'note.1.p': 'No account manager and no team in between. The one who writes is the one who publishes.',
+      'note.2.h': 'Copy comes first', 'note.2.p': 'Sections are born before the drawing. If the sentence doesn\'t convince, layout won\'t save it.',
+      'note.3.h': 'No templates', 'note.3.p': 'Every site starts blank, with your business\'s colours, photos and services.',
+      'note.4.h': 'Live is what counts', 'note.4.p': 'I test on phone and desktop. I only call it done when it is live, on your domain.',
+      'contact.k': 'Contact',
+      'contact.lead': 'Message me on WhatsApp and tell me what you need. Same-day reply.',
+      'cta.book': 'Book a conversation',
+      'foot.nav': 'Navigation', 'foot.social': 'Social', 'foot.portfolio': 'Portfolio', 'foot.contact': 'Contact',
+      'foot.reply': 'Same-day reply', 'foot.base': 'Base', 'foot.br': 'Brazil', 'foot.remote': 'Remote service',
+      'foot.mail': 'Prefer to write? Send an email. I answer it myself.',
+      'foot.copy': '© 2026 Wellyson Seixas · Web Creator',
+      'foot.privacy': 'No tracking cookies and no third-party analytics.'
     },
     pt: {
-      title: "Wellyson Seixas — Sites feitos para você",
-      metaDescription: "Design, texto e publicação, tudo por minha conta. Seu site no ar em 7 dias, feito do zero, sem template.",
-      navWork: "Trabalhos",
-      navProcess: "Processo",
-      navContact: "Contato",
-      bookCall: "Agendar conversa",
-      whatsapp: "WhatsApp",
-      eyebrow: "Sites feitos para você",
-      heroTitle: "Eu crio sites que transformam visitantes em clientes.",
-      heroSub: "Design, texto e publicação, tudo feito por mim. Seu site no ar em 7 dias, do zero, sem template.",
-      scrollCue: "Ver meus trabalhos ↓",
-      tagOnline: "curso online",
-      tagTrading: "curso de trading",
-      tagNail: "curso de unhas",
-      menuOpen: "Abrir menu",
-      menuClose: "Fechar menu",
-      primaryNav: "Principal",
-      languageLabel: "Idioma",
-      logoAlt: "Wellyson Seixas",
-      statDays: "dias",
-      statBrief: "do briefing ao lançamento",
-      statSites: "sites feitos do zero",
-      statLanguages: "idiomas, EN e PT",
-      workEyebrow: "TRABALHOS SELECIONADOS",
-      workTitle: "Seis sites, feitos do zero.",
-      workIntro: "Indústrias diferentes, o mesmo processo: estratégia, design, texto e código, tudo em um só lugar.",
-      workAriaDesc: "Site de clínica odontológica em português, feito para agendar consultas.",
-      workEnglishDesc: "Landing page para um curso de inglês online.",
-      workSkilledDesc: "Site de curso de trading com um caminho claro até a inscrição.",
-      workThaisDesc: "Página de curso de unhas feita para inscrições pelo celular.",
-      workCafeDesc: "Amostra de site de cafeteria: cardápio, horários e localização.",
-      workTrochaDesc: "Amostra de site para fornecedor industrial, com cara de empresa grande.",
-      viewSite: "Ver site ↗",
-      workNote: "Estes são projetos que eu criei e desenvolvi. Não são os sites oficiais das marcas.",
-      workAriaAlt: "Captura de tela do demo do site da clínica odontológica Aria Odontologia",
-      workEnglishAlt: "Captura de tela do demo do site do curso de inglês online English Together",
-      workSkilledAlt: "Captura de tela do demo do site do curso de trading SkilledFX Academy",
-      workThaisAlt: "Captura de tela do demo da página do curso de unhas Thais Teles",
-      workCafeAlt: "Captura de tela da amostra do site do Mannequin Cafe",
-      workTrochaAlt: "Captura de tela da amostra do site do fornecedor industrial Trocha Hardtec",
-      galleryLabel: "Galeria",
-      galleryEyebrow: "BASTIDORES",
-      galleryCaptionOne: "Dois sites de curso: um vende aulas de inglês, o outro vende curso de trading. Mesmo objetivo, vozes diferentes.",
-      galleryCaptionTwo: "Design, texto e código vêm de uma só pessoa, então o site e a oferta dizem a mesma coisa.",
-      galleryCaptionThree: "Uma clínica odontológica e um curso de unhas. Ambos feitos para alguém agendar pelo celular em menos de um minuto.",
-      galleryEnglishAlt: "Captura de tela do demo do site do curso de inglês online English Together",
-      gallerySkilledAlt: "Captura de tela do demo do site do curso de trading SkilledFX Academy",
-      galleryWorkAlt: "Captura de tela de trabalhos selecionados de Wellyson Seixas",
-      galleryAriaAlt: "Captura de tela do demo do site da clínica odontológica Aria Odontologia",
-      galleryThaisAlt: "Captura de tela do demo da página do curso de unhas Thais Teles",
-      processEyebrow: "PROCESSO",
-      processTitle: "Sete dias, da primeira conversa ao site no ar.",
-      processIntro: "Sem passar o trabalho para um desenvolvedor, sem template, sem um mês de silêncio. Uma só pessoa faz o design, os textos e o código.",
-      processDaysOne: "Dia 1-2",
-      processStepOneTitle: "Briefing e proposta",
-      processStepOneBody: "Definimos para quem é o site e o que ele precisa vender. Uma conversa, depois um plano curto por escrito.",
-      processDaysTwo: "Dia 3-4",
-      processStepTwoTitle: "Design",
-      processStepTwoBody: "Um visual criado para aquele negócio. Você vê a primeira tela antes de qualquer coisa ser construída.",
-      processDaysThree: "Dia 4-5",
-      processStepThreeTitle: "Texto",
-      processStepThreeBody: "As palavras da página, escritas em inglês ou português, na mesma voz do design.",
-      processDaysFour: "Dia 6-7",
-      processStepFourTitle: "Construção e lançamento",
-      processStepFourBody: "Código feito do zero, testado no celular, publicado no seu domínio.",
-      processAlt: "Imagem que ilustra o processo de criação de sites",
-      contactEyebrow: "CONTATO",
-      contactTitle: "Me conta sobre o seu negócio.",
-      contactIntro: "Uma conversa, sem apresentação, sem pressão. Me conta o que o negócio faz e para quem ele precisa falar, e eu digo com sinceridade se um site novo é a resposta.",
-      contactBased: "Do Brasil, atendendo em inglês e português.",
-      contactAlt: "Foto de Wellyson Seixas",
-      footerTagline: "Sites feitos para você, criados do zero.",
-      footerExplore: "Explorar",
-      footerServices: "Serviços",
-      footerLanding: "Landing pages",
-      footerFullSite: "Design e construção de sites completos",
-      footerCopyLine: "Texto em inglês e português",
-      footerPrivacy: "Privacidade",
-      footerTerms: "Termos",
-      footerAccessibility: "Acessibilidade",
-      footerBackTop: "Voltar ao topo",
-      footerCopyright: "© 2026 Wellyson Seixas"
+      'meta.desc': 'Texto, design, imagens e publicação. Seu site no ar em 7 dias, no seu domínio. Web creator em Blumenau, SC.',
+      'skip': 'Pular para o conteúdo',
+      'aria.nav': 'Navegação principal', 'aria.lang': 'Idioma', 'aria.shots': 'Projetos em destaque',
+      'nav.index': 'início', 'nav.work': 'trabalhos', 'nav.about': 'sobre', 'nav.contact': 'contato',
+      'hero.eyebrow': 'Sites feitos pra você.',
+      'hero.sub': 'Texto, design, imagens e publicação. Seu site no ar em 7 dias, no seu domínio.',
+      'cta.whatsapp': 'Chamar no WhatsApp', 'cta.work': 'Ver trabalhos', 'hero.cue': 'Role para explorar',
+      's1.alt': 'Site conceito English Together', 's1.name': 'English Together', 's1.tag': 'Escola de inglês',
+      's2.alt': 'Site conceito Thais Teles', 's2.name': 'Thais Teles', 's2.tag': 'Curso de unhas',
+      's3.alt': 'Site conceito Mannequin Café', 's3.name': 'Mannequin Café', 's3.tag': 'Cafeteria',
+      'intro.k': 'Perfil',
+      'intro.a.h': 'O que faço', 'intro.a.p': 'Sites institucionais, landing pages, cardápios, lojas simples e páginas de agendamento.',
+      'intro.b.h': 'Como entrego', 'intro.b.p': 'Projeto fechado em 7 dias, com o domínio e a publicação no ar por minha conta.',
+      'intro.c.h': 'Pra quem', 'intro.c.p': 'Negócios locais que precisam de uma presença digital que vende, não de um cartão de visitas.',
+      'facts.k': 'Fatos',
+      'facts.1.h': 'Projetos', 'facts.1.p': 'Sites completos, feitos à mão, do texto à publicação.',
+      'facts.2.h': 'Sites conceito', 'facts.2.p': 'Seis projetos neste portfólio. Todos levam a etiqueta conceito.',
+      'facts.3.h': 'Prazo', 'facts.3.p': '7 dias para o site no ar, com texto, design e publicação.',
+      'facts.4.h': 'Atendimento', 'facts.4.p': 'Blumenau, SC. Brasil inteiro, à distância, direto comigo.',
+      'process.k': 'Processo',
+      'process.lead': 'Quatro etapas, um contato direto. Você acompanha cada passo até a publicação.',
+      'step.1.h': 'Briefing', 'step.1.p': 'Entendo o negócio, a cidade, o cliente e a única ação que o site precisa provocar.',
+      'step.2.h': 'Estrutura', 'step.2.p': 'Escrevo o texto e monto as seções antes de desenhar. Sem texto bom, não existe layout bom.',
+      'step.3.h': 'Design e código', 'step.3.p': 'Construo a página com as suas cores, fotos reais e movimento no lugar certo.',
+      'step.4.h': 'Publicação', 'step.4.p': 'Testo no celular, no tablet e no computador. Depois coloco no ar, no seu domínio.',
+      'work.k': 'Trabalhos',
+      'work.note': 'Os seis projetos abaixo são conceitos feitos para demonstrar o processo. Nenhum é cliente real.',
+      'badge': 'conceito', 'work.view': 'Ver site',
+      'w1.tag': 'Escola de inglês', 'w2.tag': 'Curso de trading', 'w3.tag': 'Assistência técnica', 'w4.tag': 'Curso de unhas', 'w5.tag': 'Clínica odontológica', 'w6.tag': 'Cafeteria',
+      'w1.alt': 'Página inicial do site conceito English Together, com o título Você entende inglês, mas trava na hora de falar? e a foto do professor.',
+      'w2.alt': 'Site conceito Skilled FX Academy: página escura com o título Trade Like Legends em dourado e botões de inscrição.',
+      'w3.alt': 'Site conceito T-Rocha Hard Tec: página escura com o nome em letras grandes e botões para conhecer o curso e ver produtos.',
+      'w4.alt': 'Site conceito Thais Teles: página com o título Beleza que começa na técnica e foto da professora de unhas.',
+      'w5.alt': 'Site conceito Aria Odontologia: página clara com o título Seu sorriso, em outro nível. e botão para agendar avaliação.',
+      'w6.alt': 'Site conceito Mannequin Café: página clara com o nome em serif, uma xícara ilustrada e o lema Homemade food. Good company.',
+      'method.k': 'Método',
+      'method.lead': 'O que fica em todo site, depois que o briefing termina.',
+      'm.1': 'Uma ação por página: o visitante sempre sabe o próximo passo.',
+      'm.2': 'Texto escrito antes do layout, na língua de quem compra.',
+      'm.3': 'Foto e print reais do negócio. Nada de imagem de banco.',
+      'm.4': 'Celular primeiro, porque é ali que o cliente chega.',
+      'm.5': 'Movimento com função: guia o olho, não distrai.',
+      'm.6': 'Zero template. Cada site nasce do zero pro negócio.',
+      'm.7': 'Página leve: carrega rápido até no 4G ruim.',
+      'm.8': 'Publicado e testado, não prometido.',
+      'people.k': 'Pessoas & Processo',
+      'people.p1': 'Sou o Wellyson. Faço sites em Blumenau, do primeiro rascunho até a publicação.',
+      'people.p2': 'Cada projeto começa com uma conversa e um objetivo: mais gente chamando no WhatsApp, mais gente agendando, mais gente comprando. O design existe pra isso.',
+      'people.p3': 'Trabalho sozinho e falo direto com você em todas as etapas. Sem intermediário, sem agência no meio.',
+      'note.1.h': 'Você fala comigo', 'note.1.p': 'Sem gerente de conta e sem equipe no meio. Quem escreve é quem publica.',
+      'note.2.h': 'O texto vem primeiro', 'note.2.p': 'As seções nascem antes do desenho. Se a frase não convence, o layout não salva.',
+      'note.3.h': 'Sem template', 'note.3.p': 'Cada site começa em branco, com as cores, as fotos e os serviços do seu negócio.',
+      'note.4.h': 'Publicado é o que vale', 'note.4.p': 'Testo no celular e no computador. Só considero pronto quando está no ar, no seu domínio.',
+      'contact.k': 'Contato',
+      'contact.lead': 'Me chama no WhatsApp e conta o que você precisa. Resposta no mesmo dia.',
+      'cta.book': 'Agendar uma conversa',
+      'foot.nav': 'Navegação', 'foot.social': 'Redes', 'foot.portfolio': 'Portfólio', 'foot.contact': 'Contato',
+      'foot.reply': 'Resposta no mesmo dia', 'foot.base': 'Base', 'foot.br': 'Brasil', 'foot.remote': 'Atendimento remoto',
+      'foot.mail': 'Prefere escrever? Manda um e-mail. Eu mesmo respondo.',
+      'foot.copy': '© 2026 Wellyson Seixas · Web Creator',
+      'foot.privacy': 'Sem cookies de rastreio e sem analytics de terceiros.'
     }
   };
 
-  var currentLang = "en";
-  try {
-    if (window.localStorage && window.localStorage.getItem("wellyson-lang") === "pt") {
-      currentLang = "pt";
-    }
-  } catch (e) { /* storage unavailable */ }
-
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function applyLanguage(lang) {
-    currentLang = I18N[lang] ? lang : "en";
-    var dict = I18N[currentLang];
-    document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
-    document.title = dict.title;
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) { meta.setAttribute("content", dict.metaDescription); }
-
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n");
-      if (dict[key] !== undefined) { el.textContent = dict[key]; }
-    });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-aria");
-      if (dict[key] !== undefined) { el.setAttribute("aria-label", dict[key]); }
-    });
-    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-alt");
-      if (dict[key] !== undefined) { el.setAttribute("alt", dict[key]); }
-    });
-
-    var enBtn = document.getElementById("langEn");
-    var ptBtn = document.getElementById("langPt");
-    if (enBtn) {
-      enBtn.classList.toggle("is-active", currentLang === "en");
-      enBtn.setAttribute("aria-pressed", String(currentLang === "en"));
-    }
-    if (ptBtn) {
-      ptBtn.classList.toggle("is-active", currentLang === "pt");
-      ptBtn.setAttribute("aria-pressed", String(currentLang === "pt"));
-    }
-
-    var menuBtn = document.getElementById("menuButton");
-    if (menuBtn) {
-      var open = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-label", open ? dict.menuClose : dict.menuOpen);
-    }
-
-    try {
-      if (window.localStorage) { window.localStorage.setItem("wellyson-lang", currentLang); }
-    } catch (e) { /* storage unavailable */ }
-
-    window.requestAnimationFrame(function () { moveHighlightToActive(); });
+  function getSaved() {
+    try { var v = localStorage.getItem(STORE); return (v === 'en' || v === 'pt') ? v : 'en'; } catch (e) { return 'en'; }
   }
 
-  /* ---------- Language switch ---------- */
-  var langEn = document.getElementById("langEn");
-  var langPt = document.getElementById("langPt");
-  if (langEn) { langEn.addEventListener("click", function () { applyLanguage("en"); }); }
-  if (langPt) { langPt.addEventListener("click", function () { applyLanguage("pt"); }); }
-
-  /* ---------- Nav pill highlight (slides to active section) ---------- */
-  var nav = document.getElementById("mainNav");
-  var highlight = document.getElementById("navHighlight");
-  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll(".nav-link")) : [];
-
-  function moveHighlightTo(link) {
-    if (!highlight || !link) { return; }
-    if (!link.offsetWidth) { return; }
-    highlight.style.width = link.offsetWidth + "px";
-    highlight.style.transform = "translateX(" + (link.offsetLeft - 4) + "px)";
-    highlight.style.opacity = "1";
-  }
-  function moveHighlightToActive() {
-    var active = nav ? nav.querySelector(".nav-link.is-active") : null;
-    moveHighlightTo(active || navLinks[0]);
-  }
-  function setActiveLink(link) {
-    if (!link) { return; }
-    navLinks.forEach(function (l) {
-      var on = l === link;
-      l.classList.toggle("is-active", on);
-      if (on) { l.setAttribute("aria-current", "true"); } else { l.removeAttribute("aria-current"); }
-    });
-    document.querySelectorAll(".mobile-menu-link").forEach(function (l) {
-      l.classList.toggle("is-active", l.getAttribute("href") === link.getAttribute("href"));
-    });
-    moveHighlightTo(link);
+  function applyLang(lang, persist) {
+    var d = dict[lang]; if (!d) return;
+    doc.lang = (lang === 'pt') ? 'pt-BR' : 'en';
+    var i, k, list = document.querySelectorAll('[data-i18n]');
+    for (i = 0; i < list.length; i++) { k = list[i].getAttribute('data-i18n'); if (d[k] != null) list[i].textContent = d[k]; }
+    list = document.querySelectorAll('[data-i18n-aria]');
+    for (i = 0; i < list.length; i++) { k = list[i].getAttribute('data-i18n-aria'); if (d[k] != null) list[i].setAttribute('aria-label', d[k]); }
+    list = document.querySelectorAll('[data-i18n-alt]');
+    for (i = 0; i < list.length; i++) { k = list[i].getAttribute('data-i18n-alt'); if (d[k] != null) list[i].setAttribute('alt', d[k]); }
+    var meta = document.querySelector('meta[name="description"]'); if (meta && d['meta.desc']) meta.setAttribute('content', d['meta.desc']);
+    var btns = document.querySelectorAll('.lang button');
+    for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-lang') === lang ? 'true' : 'false');
+    /* lines that were hidden in the other language may already be on screen: reveal them now */
+    list = document.querySelectorAll('.fade:not(.is-in), .fade-img:not(.is-in), .shot:not(.is-in), .hero__title:not(.is-in)');
+    for (i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (r.width > 0 && r.top < window.innerHeight * 0.94 && r.bottom > 0) list[i].classList.add('is-in');
+    }
+    if (persist) { try { localStorage.setItem(STORE, lang); } catch (e) {} }
   }
 
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function () { setActiveLink(link); });
-  });
+  applyLang(getSaved(), false);
 
-  /* Scrollspy: highlight slides to whichever section is in view. */
-  var spySections = ["work", "process", "contact"]
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
-  if (spySections.length && "IntersectionObserver" in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var id = entry.target.id;
-          var link = navLinks.filter(function (l) { return l.getAttribute("href") === "#" + id; })[0];
-          setActiveLink(link);
-        }
-      });
-    }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
-    spySections.forEach(function (s) { spy.observe(s); });
+  var langBtns = document.querySelectorAll('.lang button');
+  for (var b = 0; b < langBtns.length; b++) {
+    langBtns[b].addEventListener('click', function () { applyLang(this.getAttribute('data-lang'), true); });
   }
 
-  window.addEventListener("resize", moveHighlightToActive);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(moveHighlightToActive);
-  }
-  window.addEventListener("load", moveHighlightToActive);
+  /* ---------- fixed header: frost once the hero starts scrolling away ---------- */
+  var head = document.getElementById('site-head');
+  function onScroll() { head.classList.toggle('is-stuck', (window.pageYOffset || doc.scrollTop) > 40); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  /* ---------- Mobile menu ---------- */
-  var menuButton = document.getElementById("menuButton");
-  var mobileMenu = document.getElementById("mobileMenu");
-
-  function setMenuOpen(open) {
-    if (!menuButton || !mobileMenu) { return; }
-    menuButton.classList.toggle("is-open", open);
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute("aria-label", open ? I18N[currentLang].menuClose : I18N[currentLang].menuOpen);
-    mobileMenu.classList.toggle("is-open", open);
-    mobileMenu.setAttribute("aria-hidden", String(!open));
-    document.body.classList.toggle("menu-open", open);
-    if (open) {
-      var first = mobileMenu.querySelector(".mobile-menu-link");
-      if (first) { window.setTimeout(function () { first.focus(); }, 60); }
-    }
-  }
-  if (menuButton) {
-    menuButton.addEventListener("click", function () {
-      setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
-    });
-  }
-  document.querySelectorAll(".mobile-menu-link").forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      var href = link.getAttribute("href");
-      var target = navLinks.filter(function (l) { return l.getAttribute("href") === href; })[0];
-      setActiveLink(target);
-      setMenuOpen(false);
-      if (target) { moveHighlightToActive(); }
-      e.preventDefault();
-    });
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
-      setMenuOpen(false);
-      menuButton.focus();
-    }
-  });
-  window.addEventListener("resize", function () {
-    if (window.innerWidth >= 900 && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
-      setMenuOpen(false);
-    }
-  });
-
-  /* ---------- Hero grid: pointer parallax (transform only) ---------- */
-  var heroGridPlane = document.getElementById("heroGridPlane");
-  var heroGridReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var heroGridCoarsePointer = window.matchMedia("(pointer: coarse)");
-  var heroGridTargetX = 0;
-  var heroGridTargetY = 0;
-  var heroGridX = 0;
-  var heroGridY = 0;
-  var heroGridRafId = null;
-  var heroGridViewportW = window.innerWidth || 1;
-  var heroGridViewportH = window.innerHeight || 1;
-
-  function heroGridIsDisabled() {
-    return heroGridReducedMotion.matches || heroGridCoarsePointer.matches;
-  }
-  function heroGridFrame() {
-    heroGridX += (heroGridTargetX - heroGridX) * 0.06;
-    heroGridY += (heroGridTargetY - heroGridY) * 0.06;
-    if (Math.abs(heroGridTargetX - heroGridX) < 0.05) { heroGridX = heroGridTargetX; }
-    if (Math.abs(heroGridTargetY - heroGridY) < 0.05) { heroGridY = heroGridTargetY; }
-    if (heroGridPlane) {
-      heroGridPlane.style.setProperty("--gx", heroGridX.toFixed(2) + "px");
-      heroGridPlane.style.setProperty("--gy", heroGridY.toFixed(2) + "px");
-    }
-    if (heroGridX !== heroGridTargetX || heroGridY !== heroGridTargetY) {
-      heroGridRafId = window.requestAnimationFrame(heroGridFrame);
-    } else {
-      heroGridRafId = null;
-    }
-  }
-  function queueHeroGridFrame() {
-    if (heroGridRafId === null && !heroGridIsDisabled()) {
-      heroGridRafId = window.requestAnimationFrame(heroGridFrame);
-    }
-  }
-  function stopHeroGrid() {
-    heroGridTargetX = 0;
-    heroGridTargetY = 0;
-    heroGridX = 0;
-    heroGridY = 0;
-    if (heroGridRafId !== null) {
-      window.cancelAnimationFrame(heroGridRafId);
-      heroGridRafId = null;
-    }
-    if (heroGridPlane) {
-      heroGridPlane.style.setProperty("--gx", "0px");
-      heroGridPlane.style.setProperty("--gy", "0px");
-    }
-  }
-  if (heroGridPlane) {
-    window.addEventListener("pointermove", function (event) {
-      if (heroGridIsDisabled()) { return; }
-      var nx = (event.clientX / heroGridViewportW) - 0.5;
-      var ny = (event.clientY / heroGridViewportH) - 0.5;
-      heroGridTargetX = Math.max(-16, Math.min(16, nx * 2 * 16));
-      heroGridTargetY = Math.max(-10, Math.min(10, ny * 2 * 10));
-      queueHeroGridFrame();
-    }, { passive: true });
-    window.addEventListener("resize", function () {
-      heroGridViewportW = window.innerWidth || 1;
-      heroGridViewportH = window.innerHeight || 1;
-    }, { passive: true });
-    if (typeof heroGridReducedMotion.addEventListener === "function") {
-      heroGridReducedMotion.addEventListener("change", function () {
-        if (heroGridIsDisabled()) { stopHeroGrid(); }
-      });
-    }
-    if (typeof heroGridCoarsePointer.addEventListener === "function") {
-      heroGridCoarsePointer.addEventListener("change", function () {
-        if (heroGridIsDisabled()) { stopHeroGrid(); }
-      });
-    }
-    if (heroGridIsDisabled()) { stopHeroGrid(); }
-  }
-
-
-  /* ---------- Stats count-up + work reveals (once, in view) ---------- */
-  var statsSection = document.getElementById("stats");
-  var workTitleEl = document.getElementById("workTitle");
-  var workGridEl = document.getElementById("workGrid");
-  var statsCounted = false;
-
-  function setStatCountsFinal() {
-    document.querySelectorAll(".stat-count").forEach(function (el) {
-      el.textContent = el.getAttribute("data-count");
-    });
-  }
-  function countUpStats() {
-    if (statsCounted) { return; }
-    statsCounted = true;
-    if (reducedMotion.matches) { setStatCountsFinal(); return; }
-    var duration = 550; /* slow-fast-slow, once */
-    document.querySelectorAll(".stat-count").forEach(function (el) {
-      var target = parseInt(el.getAttribute("data-count"), 10) || 0;
-      var started = null;
-      function step(ts) {
-        if (started === null) { started = ts; }
-        var p = Math.min((ts - started) / duration, 1);
-        var eased = 0.5 - 0.5 * Math.cos(Math.PI * p);
-        el.textContent = String(Math.round(target * eased));
-        if (p < 1) { window.requestAnimationFrame(step); }
-        else { el.textContent = String(target); }
-      }
-      window.requestAnimationFrame(step);
-    });
-  }
-  function revealWorkTitle() {
-    if (workTitleEl) { workTitleEl.classList.add("is-inview"); }
-  }
-  function revealWorkGrid() {
-    if (workGridEl) { workGridEl.classList.add("is-inview"); }
-  }
-
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
-    if (statsSection) {
-      var statsObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            countUpStats();
-            statsObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.35 });
-      statsObserver.observe(statsSection);
-    }
-    if (workTitleEl) {
-      var titleObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            revealWorkTitle();
-            titleObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.35 });
-      titleObserver.observe(workTitleEl);
-    }
-    if (workGridEl) {
-      var gridObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            revealWorkGrid();
-            gridObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      gridObserver.observe(workGridEl);
-    }
+  /* ---------- calm reveals: fade and rise once, never re-run ---------- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealables = [].slice.call(document.querySelectorAll('.fade, .fade-img, .shot, .hero__title'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealables.forEach(function (el) { el.classList.add('is-in'); });
   } else {
-    /* Reduced motion or no IntersectionObserver: show final state at once. */
-    revealWorkTitle();
-    revealWorkGrid();
-    setStatCountsFinal();
-    statsCounted = true;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    revealables.forEach(function (el) { io.observe(el); });
+    /* the hero is on screen at load: let it play at once, and make sure it never stays hidden */
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.querySelectorAll('.hero .fade, .hero .shot, .hero__title').forEach(function (el) { el.classList.add('is-in'); }); }); });
+    window.setTimeout(function () { document.querySelectorAll('.hero .fade, .hero .shot, .hero__title').forEach(function (el) { el.classList.add('is-in'); }); }, 1200);
   }
 
-  /* ---------- Scroll gallery: scale + caption driven by scrollY ---------- */
-  var galleryBands = Array.prototype.slice.call(document.querySelectorAll("[data-gallery-band]")).map(function (band) {
-    return {
-      el: band,
-      imgs: Array.prototype.slice.call(band.querySelectorAll(".gallery-img")),
-      caption: band.querySelector(".gallery-caption"),
-      scale: 1.14,
-      captionP: 0
-    };
-  });
-
-  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
-  function easeInOutCubic(p) {
-    return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-  }
-  function setGalleryFinal() {
-    galleryBands.forEach(function (band) {
-      band.scale = 1;
-      band.captionP = 1;
-      band.imgs.forEach(function (img) { img.style.transform = "scale(1)"; });
-      if (band.caption) {
-        band.caption.style.opacity = "0.72";
-        band.caption.style.transform = "none";
-      }
+  /* ---------- tiny nav: highlight the section in view ---------- */
+  var navLinks = [].slice.call(document.querySelectorAll('.nav a'));
+  var sections = [].slice.call(document.querySelectorAll('main section[id]'));
+  var sectionToNav = { index: 'index', about: 'about', facts: 'about', process: 'about', work: 'work', method: 'about', people: 'about', contact: 'contact' };
+  function spy() {
+    var y = (window.pageYOffset || doc.scrollTop) + window.innerHeight * 0.38;
+    var cur = 'index';
+    for (var i = 0; i < sections.length; i++) { if (sections[i].offsetTop <= y) cur = sectionToNav[sections[i].id] || cur; }
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
   }
-  function updateGallery() {
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var scrollY = window.scrollY || window.pageYOffset || 0;
-    galleryBands.forEach(function (band) {
-      var rect = band.el.getBoundingClientRect();
-      var bandTop = rect.top + scrollY;
-      var bandH = rect.height || 1;
-      /* Image: 1.14 -> 1 across the band's whole trip through the viewport. */
-      var imgP = clamp01((scrollY + vh - bandTop) / (vh + bandH));
-      var targetScale = 1.14 - 0.14 * easeInOutCubic(imgP);
-      /* Caption: fades in as the band's centre reaches the viewport middle. */
-      var centreDoc = bandTop + bandH / 2;
-      var capStart = centreDoc - vh * 0.78;
-      var capP = clamp01((scrollY - capStart) / (vh * 0.28));
-      var targetCap = easeInOutCubic(capP);
-      /* Small lerp so motion glides instead of snapping to scroll steps. */
-      band.scale += (targetScale - band.scale) * 0.08;
-      band.captionP += (targetCap - band.captionP) * 0.08;
-      var s = Math.max(1, Math.min(1.14, band.scale)).toFixed(4);
-      band.imgs.forEach(function (img) { img.style.transform = "scale(" + s + ")"; });
-      if (band.caption) {
-        band.caption.style.opacity = String((band.captionP * 0.72).toFixed(3));
-        band.caption.style.transform = "translateY(" + ((1 - band.captionP) * 18).toFixed(2) + "px)";
-      }
-    });
-  }
-  function galleryFrame() {
-    if (reducedMotion.matches) { setGalleryFinal(); return; }
-    updateGallery();
-    window.requestAnimationFrame(galleryFrame);
-  }
-  if (galleryBands.length) {
-    if (reducedMotion.matches) {
-      setGalleryFinal();
-    } else {
-      updateGallery();
-      window.requestAnimationFrame(galleryFrame);
-    }
-  }
-
-  /* ---------- Process heading + steps reveal (once, in view) ---------- */
-  var processTitleEl = document.getElementById("processTitle");
-  var processStepsEl = document.getElementById("processSteps");
-
-  function revealProcessTitle() {
-    if (processTitleEl) { processTitleEl.classList.add("is-inview"); }
-  }
-  function revealProcessSteps() {
-    if (processStepsEl) { processStepsEl.classList.add("is-inview"); }
-  }
-
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
-    if (processTitleEl) {
-      var processTitleObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            revealProcessTitle();
-            processTitleObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.35 });
-      processTitleObserver.observe(processTitleEl);
-    }
-    if (processStepsEl) {
-      var processStepsObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            revealProcessSteps();
-            processStepsObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      processStepsObserver.observe(processStepsEl);
-    }
-  } else {
-    revealProcessTitle();
-    revealProcessSteps();
-  }
-
-  /* ---------- Contact heading/buttons + footer reveal (once, in view) ---------- */
-  var contactTitleEl = document.getElementById("contactTitle");
-  var contactActionsEl = document.getElementById("contactActions");
-  var siteFooterEl = document.getElementById("siteFooter");
-
-  function revealContactTitle() {
-    if (contactTitleEl) { contactTitleEl.classList.add("is-inview"); }
-  }
-  function revealContactActions() {
-    if (contactActionsEl) { contactActionsEl.classList.add("is-inview"); }
-  }
-  function revealFooter() {
-    if (siteFooterEl) { siteFooterEl.classList.add("is-inview"); }
-  }
-
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
-    if (contactTitleEl) {
-      var contactTitleObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            revealContactTitle();
-            contactTitleObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.35 });
-      contactTitleObserver.observe(contactTitleEl);
-    }
-    if (contactActionsEl) {
-      var contactActionsObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            revealContactActions();
-            contactActionsObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.35 });
-      contactActionsObserver.observe(contactActionsEl);
-    }
-    if (siteFooterEl) {
-      var footerObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            revealFooter();
-            footerObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      footerObserver.observe(siteFooterEl);
-    }
-  } else {
-    revealContactTitle();
-    revealContactActions();
-    revealFooter();
-  }
-
-  /* ---------- Header scrim: fade in once scrolled past 80px ---------- */
-  var headerScrim = document.querySelector(".header-scrim");
-  function toggleHeaderScrim() {
-    if (headerScrim) {
-      headerScrim.classList.toggle("is-scrolled", (window.scrollY || window.pageYOffset || 0) > 80);
-    }
-  }
-  toggleHeaderScrim();
-  window.addEventListener("scroll", toggleHeaderScrim, { passive: true });
-
-  /* ---------- Init ---------- */
-  applyLanguage(currentLang);
-  setActiveLink(navLinks[0]);
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { spy(); onScroll(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener('resize', spy, { passive: true });
+  spy();
 })();
 </script>
 </body>
