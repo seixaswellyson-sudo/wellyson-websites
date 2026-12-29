@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellyson Seixas — Hero concepts</title>
+<meta name="description" content="Three hero light-treatment concepts for the Wellyson Seixas portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0708;
+    --cream: #F4EAE1;
+    --crimson: #E30613;
+    --cream-80: rgba(244, 234, 225, 0.82);
+    --cream-70: rgba(244, 234, 225, 0.70);
+    --cream-65: rgba(244, 234, 225, 0.65);
+    --cream-40: rgba(244, 234, 225, 0.4);
+    --cream-18: rgba(244, 234, 225, 0.18);
+    --cream-12: rgba(244, 234, 225, 0.12);
+    --cream-08: rgba(244, 234, 225, 0.08);
+    --dark: #0B0708;
+    --panel: #150A0B;
+    --panel-deep: #2A0A0C;
+    --accent: #E30613;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --display: "Anton", "Arial Narrow", "Inter", sans-serif;
+    --script: "Yellowtail", cursive;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--crimson); color: #0B0708; }
+
+  a { color: inherit; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease);
+  }
+  .btn-cream {
+    background: var(--cream);
+    color: var(--dark);
+    border: 1px solid var(--cream);
+  }
+  .btn-cream:hover { background: #E30613; border-color: #E30613; color: #0B0708; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--cream);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover { border-color: var(--crimson); color: var(--cream); background: rgba(227, 6, 19, 0.14); }
+  .btn:active { transform: translateY(1px); }
+
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: -24% -22%;
+    z-index: 0;
+    pointer-events: none;
+    perspective: 1600px;
+    -webkit-mask-image: radial-gradient(120% 100% at 50% 50%, #000 30%, rgba(0,0,0,.55) 62%, transparent 100%);
+    mask-image: radial-gradient(120% 100% at 50% 50%, #000 30%, rgba(0,0,0,.55) 62%, transparent 100%);
+  }
+  .hero-grid-plane {
+    width: 210%;
+    margin-left: -55%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(10px, 1.1vw, 18px);
+    transform-style: preserve-3d;
+    transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translateZ(0);
+    will-change: transform;
+    animation: heroGridDrift 60s linear infinite alternate;
+  }
+  .hero-grid-shift {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(10px, 1.1vw, 18px);
+    transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .hero-grid-card {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(244, 234, 225, .14);
+    background: #150A0B;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+  }
+  .hero-grid-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    opacity: .82;
+    filter: saturate(.9) contrast(.95);
+  }
+  .hero-grid-card:nth-child(3n+2) { transform: translateY(28px); }
+  .hero-grid-card:nth-child(3n) { transform: translateY(-18px); }
+  @keyframes heroGridDrift {
+    from { transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translate3d(0, 0, 0); }
+    to { transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translate3d(-3%, -4%, 0); }
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(115% 85% at 50% 45%, rgba(11,7,8,.62) 0%, rgba(11,7,8,.88) 55%, var(--bg) 100%);
+    pointer-events: none;
+  }
+  @media (max-width: 899px) {
+    .hero-grid { inset: -12% -60%; }
+    .hero-grid-plane, .hero-grid-shift {
+      width: 150%;
+      margin-left: -25%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hero-grid-plane {
+      transform: rotateX(12deg) rotateY(-10deg);
+      animation-duration: 75s;
+      animation-name: heroGridDriftMobile;
+    }
+    .hero::after {
+      background: radial-gradient(120% 90% at 50% 42%, rgba(11,7,8,.80) 0%, rgba(11,7,8,.94) 55%, var(--bg) 100%);
+    }
+    .hero-grid-card img { opacity: .8; }
+    @keyframes heroGridDriftMobile {
+      from { transform: rotateX(12deg) rotateY(-10deg) translate3d(0, 0, 0); }
+      to { transform: rotateX(12deg) rotateY(-10deg) translate3d(-3%, -4%, 0); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-grid-plane { animation: none; }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(104px, 15vh, 156px) 32px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    pointer-events: none;
+  }
+  .hero-inner a { pointer-events: auto; }
+
+  /* Masked line reveals: eyebrow / h1 / sub, staggered 80ms */
+  .reveal-mask {
+    display: block;
+    overflow: hidden;
+    margin: 0;
+  }
+  .reveal-inner {
+    display: block;
+    transform: translateY(115%);
+    animation: masked-rise 800ms cubic-bezier(.16, 1, .3, 1) forwards;
+    will-change: transform;
+  }
+  .eyebrow .reveal-inner { animation-delay: 0ms; }
+  .hero-title .reveal-inner { animation-delay: 80ms; }
+  .hero-sub .reveal-inner { animation-delay: 160ms; }
+
+  @keyframes masked-rise {
+    from { transform: translateY(115%); }
+    to { transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: var(--script);
+    font-size: clamp(27px, 2.6vw, 34px);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: lowercase;
+    line-height: 1.35;
+    color: var(--cream);
+    margin-bottom: 18px;
+  }
+  .eyebrow .reveal-inner::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+  .eyebrow .reveal-inner::after {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-left: 14px;
+  }
+
+  .hero-title {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(44px, 6.4vw, 96px);
+    line-height: .92;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+    color: var(--cream);
+    max-width: 920px;
+    margin: 0 auto 28px;
+    text-wrap: balance;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    line-height: 1.62;
+    color: var(--cream-80);
+    max-width: 620px;
+    margin: 0 auto 36px;
+    text-wrap: balance;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fade-up 800ms cubic-bezier(.16, 1, .3, 1) 340ms forwards;
+  }
+  .hero-actions .btn { min-height: 52px; padding: 0 28px; }
+  @keyframes fade-up {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- Concept scaffolding ---- */
+  .variant-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 234, 225, .35);
+    background: rgba(11, 7, 8, .55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero-a .hero-inner,
+  .hero-b .hero-inner,
+  .hero-c .hero-inner { z-index: 3; }
+
+  /* ---- A: spotlight ---- */
+  .hero-a { --mx: 50%; --my: 42%; }
+  .hero-a .hero-grid { pointer-events: auto; }
+  .spotlight {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(800px at var(--mx) var(--my), rgba(227,6,19,.45), transparent 70%);
+  }
+  .spot-bloom {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    z-index: 2;
+    width: min(920px, 95vw);
+    height: min(560px, 70vh);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(227,6,19,.55), transparent 70%);
+    filter: blur(100px);
+    pointer-events: none;
+  }
+  .spot-core {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    z-index: 2;
+    width: min(440px, 62vw);
+    height: min(260px, 36vh);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(227,6,19,.35), transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  .grain {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: .06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  .hero-a .hero-grid-card:hover {
+    border-color: rgba(227, 6, 19, .9);
+    box-shadow: inset 0 0 0 1px rgba(227, 6, 19, .9), 0 30px 60px -30px rgba(0, 0, 0, .8);
+  }
+
+  /* ---- B: beam + dust ---- */
+  .beam {
+    position: absolute;
+    left: 0;
+    top: -50vh;
+    z-index: 2;
+    width: 70vw;
+    height: 200vh;
+    background: linear-gradient(90deg, transparent, rgba(227,6,19,.42), transparent);
+    filter: blur(50px);
+    transform: rotate(-18deg) translateX(-80vw);
+    transform-origin: 50% 50%;
+    pointer-events: none;
+    animation: beam-sweep 7s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .beam-core {
+    position: absolute;
+    left: 0;
+    top: -50vh;
+    z-index: 2;
+    width: 70vw;
+    height: 200vh;
+    background: linear-gradient(90deg, transparent 46%, rgba(255,120,120,.35) 50%, transparent 54%);
+    filter: blur(6px);
+    transform: rotate(-18deg) translateX(-80vw);
+    transform-origin: 50% 50%;
+    pointer-events: none;
+    animation: beam-sweep 7s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes beam-sweep {
+    from { transform: rotate(-18deg) translateX(-80vw); }
+    to { transform: rotate(-18deg) translateX(120vw); }
+  }
+  .dust-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .dust {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(244,234,225,.35);
+    opacity: 0;
+    animation: dust-rise 9s linear infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes dust-rise {
+    0% { transform: translateY(0); opacity: 0; }
+    12% { opacity: .9; }
+    85% { opacity: .55; }
+    100% { transform: translateY(-56vh); opacity: 0; }
+  }
+  .hero-b .btn { box-shadow: 0 0 60px rgba(227,6,19,.45); }
+
+  /* ---- C: neon floor + halo ---- */
+  .neon-floor {
+    position: absolute;
+    left: -25%;
+    right: -25%;
+    bottom: -6%;
+    z-index: 2;
+    height: 58%;
+    pointer-events: none;
+    opacity: .85;
+    filter: drop-shadow(0 0 12px rgba(227,6,19,.8));
+    background-image:
+      repeating-linear-gradient(90deg, rgba(227,6,19,.85) 0 1px, transparent 1px 72px),
+      repeating-linear-gradient(0deg, rgba(227,6,19,.85) 0 1px, transparent 1px 60px);
+    transform: perspective(600px) rotateX(70deg);
+    transform-origin: 50% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 58%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 58%);
+    animation: floor-scroll 2.8s linear infinite;
+  }
+  @keyframes floor-scroll {
+    from { background-position: 0 0; }
+    to { background-position: 0 60px; }
+  }
+  .halo {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    z-index: 2;
+    width: min(760px, 85vw);
+    height: min(420px, 55vh);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(227,6,19,.4), transparent 70%);
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .hero-c .hero-grid-card { box-shadow: 0 24px 80px rgba(227,6,19,.38); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beam, .beam-core, .dust, .neon-floor { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- A -->
+  <section class="hero hero-a" id="heroA" aria-label="Hero variant A">
+    <span class="variant-badge" aria-hidden="true">A</span>
+    <div class="hero-grid" aria-hidden="true">
+      <div class="hero-grid-plane">
+        <div class="hero-grid-shift">
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+        </div>
+      </div>
+    </div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="spot-bloom" aria-hidden="true"></div>
+    <div class="spot-core" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal-mask"><span class="reveal-inner">Done-for-you websites</span></p>
+      <h1 class="hero-title reveal-mask"><span class="reveal-inner">I build websites that turn visitors into leads.</span></h1>
+      <p class="hero-sub reveal-mask"><span class="reveal-inner">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-ghost" href="https://wa.me/5547992130613" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="hero hero-b" id="heroB" aria-label="Hero variant B">
+    <span class="variant-badge" aria-hidden="true">B</span>
+    <div class="hero-grid" aria-hidden="true">
+      <div class="hero-grid-plane">
+        <div class="hero-grid-shift">
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+        </div>
+      </div>
+    </div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="beam-core" aria-hidden="true"></div>
+    <div class="dust-wrap" id="dustB" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal-mask"><span class="reveal-inner">Done-for-you websites</span></p>
+      <h1 class="hero-title reveal-mask"><span class="reveal-inner">I build websites that turn visitors into leads.</span></h1>
+      <p class="hero-sub reveal-mask"><span class="reveal-inner">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-ghost" href="https://wa.me/5547992130613" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="hero hero-c" id="heroC" aria-label="Hero variant C">
+    <span class="variant-badge" aria-hidden="true">C</span>
+    <div class="hero-grid" aria-hidden="true">
+      <div class="hero-grid-plane">
+        <div class="hero-grid-shift">
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+        </div>
+      </div>
+    </div>
+    <div class="neon-floor" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal-mask"><span class="reveal-inner">Done-for-you websites</span></p>
+      <h1 class="hero-title reveal-mask"><span class="reveal-inner">I build websites that turn visitors into leads.</span></h1>
+      <p class="hero-sub reveal-mask"><span class="reveal-inner">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-ghost" href="https://wa.me/5547992130613" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+<script>
+(function () {
+  var hero = document.getElementById('heroA');
+  if (!hero) return;
+  var lastMove = 0;
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    lastMove = performance.now();
+  });
+  function drift(now) {
+    if (now - lastMove > 2500) {
+      var t = now / 1000;
+      var r = hero.getBoundingClientRect();
+      var x = r.width / 2 + Math.sin(t * 0.25) * r.width * 0.28;
+      var y = r.height / 2 + Math.cos(t * 0.19) * r.height * 0.18;
+      hero.style.setProperty('--mx', x + 'px');
+      hero.style.setProperty('--my', y + 'px');
+    }
+    requestAnimationFrame(drift);
+  }
+  requestAnimationFrame(drift);
+})();
+</script>
+<script>
+(function () {
+  var wrap = document.getElementById('dustB');
+  if (!wrap) return;
+  for (var i = 0; i < 18; i++) {
+    var p = document.createElement('span');
+    p.className = 'dust';
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.bottom = (Math.random() * 30) + '%';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.animationDuration = (6 + Math.random() * 6) + 's';
+    wrap.appendChild(p);
+  }
+})();
+</script>
+
+</body>
+</html>
