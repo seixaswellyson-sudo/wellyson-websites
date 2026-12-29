@@ -343,6 +343,34 @@ section[id]{scroll-margin-top:56px}
   .offer__cta .btn{max-width:100%;white-space:normal;line-height:1.22;padding:12px 20px;text-align:center}
 }
 
+/* free-sample dialog: dark sheet (#120C0D), thin red hairline, Anton heading, 46px controls, full-width sheet below 480px */
+.sample{width:min(520px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:20px;background:var(--ink-2);color:var(--cream);
+  box-shadow:0 0 0 1px rgba(227,6,19,.62),0 30px 80px -30px rgba(227,6,19,.5),0 24px 70px rgba(0,0,0,.72);overflow:auto;overscroll-behavior:contain}
+.sample::backdrop{background:rgba(5,3,4,.76)}
+.sample[open]{animation:sampleIn .3s var(--ease)}
+@keyframes sampleIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sample__form{position:relative;display:grid;gap:15px;padding:clamp(22px,3vw,30px)}
+.sample__close{position:absolute;top:12px;right:12px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(244,234,225,.2);background:rgba(244,234,225,.04);color:var(--cream);transition:border-color .3s var(--ease),background .3s var(--ease)}
+.sample__close:hover{border-color:rgba(227,6,19,.85);background:rgba(227,6,19,.18)}
+.sample__close svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sample__title{font-size:clamp(26px,3.3vw,38px);line-height:.98;padding-right:54px}
+.sample__lead{font-size:14px;line-height:1.55;color:var(--cream-70);margin-top:-7px;max-width:30rem}
+.sample__field{display:grid;gap:7px}
+.sample__field > span{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-50)}
+.sample__field textarea,.sample__field input{display:block;width:100%;min-height:46px;padding:11px 14px;border-radius:12px;border:1px solid rgba(244,234,225,.16);background:var(--ink);color:var(--cream);font:inherit;font-size:15px;line-height:1.45;
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.sample__field textarea{min-height:106px;resize:vertical}
+.sample__field textarea::placeholder,.sample__field input::placeholder{color:rgba(244,234,225,.36);opacity:1}
+.sample__field textarea:focus,.sample__field input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(227,6,19,.24)}
+.sample__send{width:100%;margin-top:4px}
+html.modal-open{overflow:hidden}
+@media (max-width:480px){
+  .sample{inset:auto 0 0 0;margin:0;width:100%;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0}
+  .sample[open]{animation:sheetIn .3s var(--ease)}
+  .sample__form{padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
 /* film — the intro video sits under the hero on a dark card (#120C0D), 24px radius, thin red underglow, label above */
 .film{position:relative;z-index:1;background:var(--ink);padding:clamp(40px,5vw,68px) 0 clamp(12px,1.4vw,20px)}
 .film__inner{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
@@ -513,6 +541,7 @@ section[id]{scroll-margin-top:56px}
   .hero__title .hl .wi{animation:none !important;background-position:0 0,0% 0 !important}
   .film__btn{transition:none !important}
   .wa-float{transition:none !important}
+  .sample[open],.sample__close,.sample__field textarea,.sample__field input,.sample__send{animation:none !important;transition:none !important}
 }
 </style>
 <script src="https://seixaswellyson-sudo.github.io/wellyson-websites/analytics-consent-pf.js" defer></script>
@@ -572,7 +601,7 @@ section[id]{scroll-margin-top:56px}
         </h1>
         <p class="hero__sub fade" style="--d:.4s" data-i18n="hero.sub">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</p>
         <div class="hero__cta fade" style="--d:.5s">
-          <a class="btn btn--primary" data-wa-offer href="https://wa.me/5547992130613?text=Hi%20Wellyson%2C%20I%20want%20a%20free%20sample%20site%20for%20my%20business.%20My%20business%20is%3A%20" target="_blank" rel="noopener"><span data-i18n="cta.sample">Get a free sample site</span><i aria-hidden="true"></i></a>
+          <a class="btn btn--primary" href="https://wa.me/5547992130613" target="_blank" rel="noopener" data-sample-open aria-haspopup="dialog" aria-controls="sample-dialog"><span data-i18n="cta.sample">Get a free sample site</span><i aria-hidden="true"></i></a>
           <a class="btn btn--ghost" href="#work" data-i18n="cta.work">See the work</a>
         </div>
         <p class="hero__cue fade" style="--d:.62s" aria-hidden="true"><i></i><span data-i18n="hero.cue">Role para explorar</span></p>
@@ -976,7 +1005,7 @@ section[id]{scroll-margin-top:56px}
     <h2 class="display offer__title fade" id="offer-title" data-i18n="offer.h">Want to see your business as a website before you pay?</h2>
     <p class="offer__lead fade" style="--d:.08s" data-i18n="offer.p">A first version of your site, made before you pay anything. If you like it, we go live.</p>
     <div class="offer__cta fade" style="--d:.16s">
-      <a class="btn btn--primary" data-wa-offer href="https://wa.me/5547992130613?text=Hi%20Wellyson%2C%20I%20want%20a%20free%20sample%20site%20for%20my%20business.%20My%20business%20is%3A%20" target="_blank" rel="noopener"><span data-i18n="cta.sample">Get a free sample site</span><i aria-hidden="true"></i></a>
+      <a class="btn btn--primary" href="https://wa.me/5547992130613" target="_blank" rel="noopener" data-sample-open aria-haspopup="dialog" aria-controls="sample-dialog"><span data-i18n="cta.sample">Get a free sample site</span><i aria-hidden="true"></i></a>
     </div>
   </section>
 </main>
@@ -1022,6 +1051,29 @@ section[id]{scroll-margin-top:56px}
 <a class="wa-float" id="wa-float" href="https://wa.me/5547992130613" target="_blank" rel="noopener" aria-label="WhatsApp" data-i18n-aria="wa.aria" data-track="wa">
   <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3.2c-7.06 0-12.8 5.73-12.8 12.79 0 2.25.59 4.45 1.71 6.39L3.2 28.8l6.6-1.73a12.78 12.78 0 0 0 6.24 1.6h.01c7.05 0 12.79-5.74 12.79-12.8 0-3.42-1.33-6.63-3.75-9.04a12.7 12.7 0 0 0-9.05-3.63Zm0 23.3h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.58 10.58 0 0 1-1.63-5.65c0-5.86 4.78-10.64 10.65-10.64 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.12 7.53c0 5.86-4.78 10.63-10.65 10.63Zm5.84-7.97c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.67 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.43 5.44 4.81.76.33 1.35.52 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg>
 </a>
+
+<dialog class="sample" id="sample-dialog" aria-labelledby="sample-title">
+  <form class="sample__form" id="sample-form" novalidate>
+    <button type="button" class="sample__close" id="sample-close" aria-label="Close" data-i18n-aria="sample.close">
+      <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11"/></svg>
+    </button>
+    <h2 class="display sample__title" id="sample-title" data-i18n="sample.title">Get a free sample site</h2>
+    <p class="sample__lead" data-i18n="sample.lead">Tell me what you need. I open WhatsApp with your message ready to send.</p>
+    <label class="sample__field">
+      <span data-i18n="sample.f1">What do you want?</span>
+      <textarea id="sample-want" name="want" rows="3" required placeholder="A site for my barbershop, with prices and a WhatsApp button" data-i18n-ph="sample.f1.ph"></textarea>
+    </label>
+    <label class="sample__field">
+      <span data-i18n="sample.f2">Business name</span>
+      <input id="sample-biz" name="biz" type="text" autocomplete="organization" maxlength="120" placeholder="Barbearia do Zé" data-i18n-ph="sample.f2.ph">
+    </label>
+    <label class="sample__field">
+      <span data-i18n="sample.f3">Where can I reach you?</span>
+      <input id="sample-contact" name="contact" type="text" autocomplete="off" maxlength="160" placeholder="Email or phone" data-i18n-ph="sample.f3.ph">
+    </label>
+    <button type="submit" class="btn btn--primary sample__send"><span data-i18n="sample.send">Send on WhatsApp</span><i aria-hidden="true"></i></button>
+  </form>
+</dialog>
 
 <script>
 (function () {
@@ -1089,9 +1141,16 @@ section[id]{scroll-margin-top:56px}
       'contact.lead': 'Message me on WhatsApp and tell me what you need. Same-day reply.',
       'cta.book': 'Book a conversation',
       'cta.sample': 'Get a free sample site',
-      'offer.msg': 'Hi Wellyson, I want a free sample site for my business. My business is: ',
       'offer.h': 'Want to see your business as a website before you pay?',
       'offer.p': 'A first version of your site, made before you pay anything. If you like it, we go live.',
+      'sample.title': 'Get a free sample site',
+      'sample.lead': 'Tell me what you need. I open WhatsApp with your message ready to send.',
+      'sample.f1': 'What do you want?',
+      'sample.f1.ph': 'A site for my barbershop, with prices and a WhatsApp button',
+      'sample.f2': 'Business name', 'sample.f2.ph': 'Barbearia do Zé',
+      'sample.f3': 'Where can I reach you?', 'sample.f3.ph': 'Email or phone',
+      'sample.send': 'Send on WhatsApp', 'sample.close': 'Close', 'sample.req': 'Please fill in this field.',
+      'sample.tpl': 'Free sample site request. Business: {X}. Wants: {Y}. Contact: {Z}.',
       'wa.aria': 'Message Wellyson on WhatsApp',
       'foot.nav': 'Navigation', 'foot.social': 'Social', 'foot.portfolio': 'Portfolio', 'foot.contact': 'Contact',
       'foot.reply': 'Same-day reply', 'foot.base': 'Base', 'foot.br': 'Brazil', 'foot.remote': 'Remote service',
@@ -1159,9 +1218,16 @@ section[id]{scroll-margin-top:56px}
       'contact.lead': 'Me chama no WhatsApp e conta o que você precisa. Resposta no mesmo dia.',
       'cta.book': 'Agendar uma conversa',
       'cta.sample': 'Receba um site de amostra grátis',
-      'offer.msg': 'Oi Wellyson, quero um site de amostra grátis pro meu negócio. Meu negócio é: ',
       'offer.h': 'Quer ver teu negócio como site antes de pagar?',
       'offer.p': 'Uma primeira versão do teu site, feita antes de pagar nada. Se gostar, a gente coloca no ar.',
+      'sample.title': 'Receba um site de amostra grátis',
+      'sample.lead': 'Me conta o que você precisa. Eu abro o WhatsApp com a tua mensagem pronta pra enviar.',
+      'sample.f1': 'O que você quer?',
+      'sample.f1.ph': 'Um site pra minha barbearia, com preços e botão de WhatsApp',
+      'sample.f2': 'Nome do negócio', 'sample.f2.ph': 'Barbearia do Zé',
+      'sample.f3': 'Como falo com você?', 'sample.f3.ph': 'E-mail ou telefone',
+      'sample.send': 'Enviar no WhatsApp', 'sample.close': 'Fechar', 'sample.req': 'Preenche este campo, por favor.',
+      'sample.tpl': 'Pedido de site de amostra. Negocio: {X}. Quer: {Y}. Contato: {Z}.',
       'wa.aria': 'Chamar Wellyson no WhatsApp',
       'foot.nav': 'Navegação', 'foot.social': 'Redes', 'foot.portfolio': 'Portfólio', 'foot.contact': 'Contato',
       'foot.reply': 'Resposta no mesmo dia', 'foot.base': 'Base', 'foot.br': 'Brasil', 'foot.remote': 'Atendimento remoto',
@@ -1184,9 +1250,9 @@ section[id]{scroll-margin-top:56px}
     for (i = 0; i < list.length; i++) { k = list[i].getAttribute('data-i18n-aria'); if (d[k] != null) list[i].setAttribute('aria-label', d[k]); }
     list = document.querySelectorAll('[data-i18n-alt]');
     for (i = 0; i < list.length; i++) { k = list[i].getAttribute('data-i18n-alt'); if (d[k] != null) list[i].setAttribute('alt', d[k]); }
-    /* the free-sample CTA opens WhatsApp with a prefilled message in the current language */
-    list = document.querySelectorAll('[data-wa-offer]');
-    if (d['offer.msg']) for (i = 0; i < list.length; i++) list[i].setAttribute('href', 'https://wa.me/5547992130613?text=' + encodeURIComponent(d['offer.msg']));
+    /* the free-sample dialog's placeholders follow the language too */
+    list = document.querySelectorAll('[data-i18n-ph]');
+    for (i = 0; i < list.length; i++) { k = list[i].getAttribute('data-i18n-ph'); if (d[k] != null) list[i].setAttribute('placeholder', d[k]); }
     var meta = document.querySelector('meta[name="description"]'); if (meta && d['meta.desc']) meta.setAttribute('content', d['meta.desc']);
     var btns = document.querySelectorAll('.lang button');
     for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-lang') === lang ? 'true' : 'false');
@@ -1326,6 +1392,46 @@ section[id]{scroll-margin-top:56px}
     }
     syncFilmBtn();
   }
+
+  /* ---------- free-sample dialog: no backend. Builds one WhatsApp message from the three fields and opens it in a new tab;
+     nothing is stored and nothing is sent anywhere else ---------- */
+  (function () {
+    var dlg = document.getElementById('sample-dialog');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var form = document.getElementById('sample-form');
+    var openers = document.querySelectorAll('[data-sample-open]');
+    var closeBtn = document.getElementById('sample-close');
+    var fields = [document.getElementById('sample-want'), document.getElementById('sample-biz'), document.getElementById('sample-contact')];
+    var i;
+    function open(ev) {
+      if (ev) ev.preventDefault();
+      if (!dlg.open) { dlg.showModal(); doc.classList.add('modal-open'); }
+      if (fields[0]) fields[0].focus({ preventScroll: true });
+    }
+    function close() { if (dlg.open) dlg.close(); }
+    for (i = 0; i < openers.length; i++) openers[i].addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) close(); });
+    dlg.addEventListener('close', function () { doc.classList.remove('modal-open'); });
+    for (i = 0; i < fields.length; i++) if (fields[i]) fields[i].addEventListener('input', function () { this.setCustomValidity(''); });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var d = dict[(doc.lang || '').indexOf('pt') === 0 ? 'pt' : 'en'];
+      var vals = [], ok = true, msg, a;
+      for (i = 0; i < fields.length; i++) vals[i] = fields[i] ? String(fields[i].value || '').replace(/^\s+|\s+$/g, '') : '';
+      for (i = 0; i < fields.length; i++) {
+        if (!vals[i]) { if (fields[i]) fields[i].setCustomValidity(d['sample.req'] || ''); ok = false; }
+      }
+      if (!ok) { form.reportValidity(); return; }
+      /* EN: Business: X. Wants: Y. Contact: Z. — X = business name, Y = what they want, Z = contact */
+      msg = String(d['sample.tpl'] || '').split('{X}').join(vals[1]).split('{Y}').join(vals[0]).split('{Z}').join(vals[2]);
+      a = document.createElement('a');
+      a.href = 'https://wa.me/5547992130613?text=' + encodeURIComponent(msg);
+      a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      close();
+    });
+  })();
 
 })();
 </script>
