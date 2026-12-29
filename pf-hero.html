@@ -8,338 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script defer>
-(function () {
-  "use strict";
-
-  var I18N = {
-    en: {
-      title: "Wellyson Seixas — Done-for-you websites",
-      metaDescription: "Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.",
-      navWork: "Work",
-      navProcess: "Process",
-      navContact: "Contact",
-      bookCall: "Book a call",
-      whatsapp: "WhatsApp",
-      eyebrow: "Done-for-you websites",
-      heroTitle: "I build websites that turn visitors into leads.",
-      heroSub: "Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.",
-      scrollCue: "See my work ↓",
-      tagOnline: "online course",
-      tagTrading: "trading course",
-      tagNail: "nail course",
-      menuOpen: "Open menu",
-      menuClose: "Close menu",
-      primaryNav: "Primary",
-      languageLabel: "Language",
-      logoAlt: "Wellyson Seixas"
-    },
-    pt: {
-      title: "Wellyson Seixas — Sites feitos para você",
-      metaDescription: "Design, texto e publicação, tudo por minha conta. Seu site no ar em 7 dias, feito do zero, sem template.",
-      navWork: "Trabalhos",
-      navProcess: "Processo",
-      navContact: "Contato",
-      bookCall: "Agendar chamada",
-      whatsapp: "WhatsApp",
-      eyebrow: "Sites feitos para você",
-      heroTitle: "Eu crio sites que transformam visitantes em clientes.",
-      heroSub: "Design, texto e publicação, tudo por minha conta. Seu site no ar em 7 dias, feito do zero, sem template.",
-      scrollCue: "Ver meus trabalhos ↓",
-      tagOnline: "curso online",
-      tagTrading: "curso de trading",
-      tagNail: "curso de unhas",
-      menuOpen: "Abrir menu",
-      menuClose: "Fechar menu",
-      primaryNav: "Principal",
-      languageLabel: "Idioma",
-      logoAlt: "Wellyson Seixas"
-    }
-  };
-
-  var currentLang = "en";
-  try {
-    if (window.localStorage && window.localStorage.getItem("wellyson-lang") === "pt") {
-      currentLang = "pt";
-    }
-  } catch (e) { /* storage unavailable */ }
-
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function applyLanguage(lang) {
-    currentLang = I18N[lang] ? lang : "en";
-    var dict = I18N[currentLang];
-    document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
-    document.title = dict.title;
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) { meta.setAttribute("content", dict.metaDescription); }
-
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n");
-      if (dict[key] !== undefined) { el.textContent = dict[key]; }
-    });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-aria");
-      if (dict[key] !== undefined) { el.setAttribute("aria-label", dict[key]); }
-    });
-    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
-      var key = el.getAttribute("data-i18n-alt");
-      if (dict[key] !== undefined) { el.setAttribute("alt", dict[key]); }
-    });
-
-    var enBtn = document.getElementById("langEn");
-    var ptBtn = document.getElementById("langPt");
-    if (enBtn) {
-      enBtn.classList.toggle("is-active", currentLang === "en");
-      enBtn.setAttribute("aria-pressed", String(currentLang === "en"));
-    }
-    if (ptBtn) {
-      ptBtn.classList.toggle("is-active", currentLang === "pt");
-      ptBtn.setAttribute("aria-pressed", String(currentLang === "pt"));
-    }
-
-    var menuBtn = document.getElementById("menuButton");
-    if (menuBtn) {
-      var open = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-label", open ? dict.menuClose : dict.menuOpen);
-    }
-
-    try {
-      if (window.localStorage) { window.localStorage.setItem("wellyson-lang", currentLang); }
-    } catch (e) { /* storage unavailable */ }
-
-    window.requestAnimationFrame(function () { moveHighlightToActive(); });
-  }
-
-  /* ---------- Language switch ---------- */
-  var langEn = document.getElementById("langEn");
-  var langPt = document.getElementById("langPt");
-  if (langEn) { langEn.addEventListener("click", function () { applyLanguage("en"); }); }
-  if (langPt) { langPt.addEventListener("click", function () { applyLanguage("pt"); }); }
-
-  /* ---------- Nav pill highlight (slides to active section) ---------- */
-  var nav = document.getElementById("mainNav");
-  var highlight = document.getElementById("navHighlight");
-  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll(".nav-link")) : [];
-
-  function moveHighlightTo(link) {
-    if (!highlight || !link) { return; }
-    if (!link.offsetWidth) { return; }
-    highlight.style.width = link.offsetWidth + "px";
-    highlight.style.transform = "translateX(" + (link.offsetLeft - 4) + "px)";
-    highlight.style.opacity = "1";
-  }
-  function moveHighlightToActive() {
-    var active = nav ? nav.querySelector(".nav-link.is-active") : null;
-    moveHighlightTo(active || navLinks[0]);
-  }
-  function setActiveLink(link) {
-    if (!link) { return; }
-    navLinks.forEach(function (l) {
-      var on = l === link;
-      l.classList.toggle("is-active", on);
-      if (on) { l.setAttribute("aria-current", "true"); } else { l.removeAttribute("aria-current"); }
-    });
-    document.querySelectorAll(".mobile-menu-link").forEach(function (l) {
-      l.classList.toggle("is-active", l.getAttribute("href") === link.getAttribute("href"));
-    });
-    moveHighlightTo(link);
-  }
-
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function () { setActiveLink(link); });
-  });
-
-  /* Scrollspy: highlight slides to whichever section is in view. */
-  var spySections = ["work", "process", "contact"]
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
-  if (spySections.length && "IntersectionObserver" in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var id = entry.target.id;
-          var link = navLinks.filter(function (l) { return l.getAttribute("href") === "#" + id; })[0];
-          setActiveLink(link);
-        }
-      });
-    }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
-    spySections.forEach(function (s) { spy.observe(s); });
-  }
-
-  window.addEventListener("resize", moveHighlightToActive);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(moveHighlightToActive);
-  }
-  window.addEventListener("load", moveHighlightToActive);
-
-  /* ---------- Mobile menu ---------- */
-  var menuButton = document.getElementById("menuButton");
-  var mobileMenu = document.getElementById("mobileMenu");
-
-  function setMenuOpen(open) {
-    if (!menuButton || !mobileMenu) { return; }
-    menuButton.classList.toggle("is-open", open);
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute("aria-label", open ? I18N[currentLang].menuClose : I18N[currentLang].menuOpen);
-    mobileMenu.classList.toggle("is-open", open);
-    mobileMenu.setAttribute("aria-hidden", String(!open));
-    document.body.classList.toggle("menu-open", open);
-    if (open) {
-      var first = mobileMenu.querySelector(".mobile-menu-link");
-      if (first) { window.setTimeout(function () { first.focus(); }, 60); }
-    }
-  }
-  if (menuButton) {
-    menuButton.addEventListener("click", function () {
-      setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
-    });
-  }
-  document.querySelectorAll(".mobile-menu-link").forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      var href = link.getAttribute("href");
-      var target = navLinks.filter(function (l) { return l.getAttribute("href") === href; })[0];
-      setActiveLink(target);
-      setMenuOpen(false);
-      if (target) { moveHighlightToActive(); }
-      e.preventDefault();
-    });
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
-      setMenuOpen(false);
-      menuButton.focus();
-    }
-  });
-  window.addEventListener("resize", function () {
-    if (window.innerWidth >= 900 && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
-      setMenuOpen(false);
-    }
-  });
-
-  /* ---------- Orbit: cards circle the headline, kept upright ---------- */
-  var orbit = document.getElementById("orbit");
-  var headline = document.getElementById("heroTitle");
-  var hero = document.getElementById("hero");
-  var orbitCards = orbit ? Array.prototype.slice.call(orbit.querySelectorAll("[data-orbit-card]")) : [];
-  var LAP_MS = 50000; /* 50 seconds per lap */
-  var orbitPaused = false;
-  var orbitAngle = Math.PI * 0.95; /* first card starts at the left of the headline */
-  var lastTime = null;
-
-  function positionOrbitCards() {
-    if (!orbit || !headline || !hero || !orbitCards.length) { return; }
-    if (window.getComputedStyle(orbit).display === "none") { return; }
-    var heroRect = hero.getBoundingClientRect();
-    var headRect = headline.getBoundingClientRect();
-    var cx = headRect.left - heroRect.left + headRect.width / 2;
-    var cy = headRect.top - heroRect.top + headRect.height / 2;
-
-    var maxHalfW = 0;
-    var maxHalfH = 0;
-    orbitCards.forEach(function (card) {
-      maxHalfW = Math.max(maxHalfW, card.offsetWidth / 2);
-      maxHalfH = Math.max(maxHalfH, card.offsetHeight / 2);
-    });
-    if (!maxHalfW) { return; }
-
-    /* Ellipse radii, pulled in close around the headline. */
-    var rxNeeded = headRect.width / 2 + maxHalfW + 26;
-    var rxMax = heroRect.width / 2 - maxHalfW - 10;
-    var rx = Math.max(120, Math.min(rxNeeded, rxMax));
-    var ry = headRect.height / 2 + maxHalfH + 32;
-
-    /* Text blocks a card must never sit on: eyebrow, headline, sub, buttons. */
-    var protectedRects = [".eyebrow", ".hero-sub", ".hero-actions"].reduce(function (acc, sel) {
-      var el = hero.querySelector(sel);
-      if (el) {
-        var r = el.getBoundingClientRect();
-        acc.push({ l: r.left - heroRect.left, t: r.top - heroRect.top, r: r.right - heroRect.left, b: r.bottom - heroRect.top });
-      }
-      return acc;
-    }, [{ l: headRect.left - heroRect.left, t: headRect.top - heroRect.top, r: headRect.right - heroRect.left, b: headRect.bottom - heroRect.top }]);
-
-    orbitCards.forEach(function (card, i) {
-      var a = orbitAngle + i * (Math.PI * 2 / orbitCards.length);
-      var x = cx + rx * Math.cos(a);
-      var y = cy + ry * Math.sin(a);
-      var halfW = card.offsetWidth / 2;
-      var halfH = card.offsetHeight / 2;
-      /* Push the card out of any text block it would overlap, along the
-         shortest exit, then keep it inside the hero. */
-      for (var iter = 0; iter < 4; iter++) {
-        var moved = false;
-        protectedRects.forEach(function (rc) {
-          var pushLeft = (x + halfW) - rc.l;
-          var pushRight = rc.r - (x - halfW);
-          var pushUp = (y + halfH) - rc.t;
-          var pushDown = rc.b - (y - halfH);
-          if (pushLeft > 0 && pushRight > 0 && pushUp > 0 && pushDown > 0) {
-            moved = true;
-            var min = Math.min(pushLeft, pushRight, pushUp, pushDown);
-            if (min === pushLeft) { x -= pushLeft + 6; }
-            else if (min === pushRight) { x += pushRight + 6; }
-            else if (min === pushUp) { y -= pushUp + 6; }
-            else { y += pushDown + 6; }
-          }
-        });
-        if (!moved) { break; }
-      }
-      x = Math.max(halfW + 10, Math.min(heroRect.width - halfW - 10, x));
-      y = Math.max(halfH + 10, Math.min(heroRect.height - halfH - 10, y));
-      card.style.left = "0px";
-      card.style.top = "0px";
-      /* translate only — no rotation, so every card stays upright */
-      card.style.transform = "translate(-50%, -50%) translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px)";
-    });
-  }
-
-  function orbitFrame(timestamp) {
-    if (lastTime === null) { lastTime = timestamp; }
-    var delta = timestamp - lastTime;
-    lastTime = timestamp;
-    if (!orbitPaused && !reducedMotion.matches) {
-      orbitAngle += (delta / LAP_MS) * Math.PI * 2;
-    }
-    positionOrbitCards();
-    if (!reducedMotion.matches) {
-      window.requestAnimationFrame(orbitFrame);
-    }
-  }
-
-  orbitCards.forEach(function (card) {
-    card.addEventListener("pointerenter", function () { orbitPaused = true; });
-    card.addEventListener("pointerleave", function () { orbitPaused = false; });
-    card.addEventListener("focusin", function () { orbitPaused = true; });
-    card.addEventListener("focusout", function () { orbitPaused = false; });
-  });
-
-  function startOrbit() {
-    lastTime = null;
-    positionOrbitCards();
-    if (!reducedMotion.matches) {
-      window.requestAnimationFrame(orbitFrame);
-    }
-  }
-  if (typeof reducedMotion.addEventListener === "function") {
-    reducedMotion.addEventListener("change", function () {
-      lastTime = null;
-      positionOrbitCards();
-      if (!reducedMotion.matches) { window.requestAnimationFrame(orbitFrame); }
-    });
-  }
-  window.addEventListener("resize", positionOrbitCards);
-  window.addEventListener("load", function () { positionOrbitCards(); moveHighlightToActive(); });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(positionOrbitCards);
-  }
-
-  /* ---------- Init ---------- */
-  applyLanguage(currentLang);
-  setActiveLink(navLinks[0]);
-  startOrbit();
-})();
-</script>
 <style>
   :root {
     --bg: #0A0908;
@@ -898,29 +566,236 @@
     flex: none;
   }
 
-  /* ================= Hero ready line ================= */
-  .hero-ready {
+  /* ================= Stats strip ================= */
+  .stats {
     background: var(--bg);
-    color: var(--cream);
-    text-align: center;
-    padding: 26px 24px 30px;
-    border-top: 1px solid var(--cream-12);
+    border-top: 1px solid rgba(242, 236, 225, 0.12);
+    padding: clamp(56px, 8vw, 96px) 32px;
   }
-  .hero-ready::before {
-    content: "";
+  .stats-row {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat-item {
+    padding: 6px 36px;
+    text-align: left;
+  }
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child { padding-right: 0; }
+  .stat-item + .stat-item {
+    border-left: 1px solid rgba(242, 236, 225, 0.12);
+  }
+  .stat-value {
     display: block;
-    width: 44px;
-    height: 1px;
-    background: var(--cream);
-    opacity: 0.55;
-    margin: 0 auto 14px;
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--cream);
+    white-space: nowrap;
   }
-  .hero-ready p {
-    margin: 0;
-    font-size: 16px;
+  .stat-label {
+    display: block;
+    margin-top: 14px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     line-height: 1.5;
+    color: var(--cream-65);
+  }
+
+  /* ================= Work grid ================= */
+  .work {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    padding: clamp(72px, 10vw, 128px) 32px clamp(80px, 10vw, 120px);
+  }
+  .work::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://seixaswellyson-sudo.github.io/wellyson-websites/pf-work.webp");
+    background-size: cover;
+    background-position: center top;
+    opacity: 0.13;
+    pointer-events: none;
+  }
+  .work::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 32% at 88% 8%, rgba(255, 166, 66, 0.07), transparent 70%),
+      linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%);
+    pointer-events: none;
+  }
+  .work-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .work-eyebrow {
+    margin: 0 0 20px;
+    text-align: left;
+  }
+  .work-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+  .work-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    color: var(--cream);
+    max-width: 640px;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+  .work-title .reveal-inner {
+    animation: none;
+    transform: translateY(115%);
+    transition: transform 800ms var(--ease);
+  }
+  .work-title.is-inview .reveal-inner { transform: translateY(0); }
+  .work-intro {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--cream-80);
+    max-width: 62ch;
+    margin: 0 0 48px;
+    text-wrap: balance;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 44px;
+    border-radius: 18px;
+    border: 1px solid rgba(242, 236, 225, 0.10);
+    background: rgba(242, 236, 225, 0.03);
+    overflow: hidden;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s var(--ease) calc(var(--i) * 60ms),
+      transform 0.7s var(--ease) calc(var(--i) * 60ms),
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .work-grid.is-inview .work-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .work-card:hover,
+  .work-card:focus-visible {
+    border-color: rgba(200, 20, 43, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 44px rgba(255, 166, 66, 0.10);
+  }
+  .work-card-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    flex: none;
+    background: rgba(242, 236, 225, 0.05);
+  }
+  .work-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 700ms var(--ease);
+  }
+  .work-card:hover .work-card-media img,
+  .work-card:focus-visible .work-card-media img {
+    transform: scale(1.045);
+  }
+  .work-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .work-card-name {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--cream);
+    margin: 0 0 8px;
+  }
+  .work-card-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cream-65);
+    margin: 0 0 18px;
+  }
+  .work-card-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: auto;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--cream-80);
+    transition: transform 0.35s var(--ease), color 0.3s ease;
+  }
+  .work-card:hover .work-card-link,
+  .work-card:focus-visible .work-card-link {
+    transform: translateX(4px);
+    color: var(--cream);
+  }
+  .work-note {
+    margin: 36px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--cream);
+    opacity: 0.55;
+    max-width: 62ch;
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .work-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .work-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 899px) {
+    .stats { padding-inline: 20px; }
+    .work { padding-inline: 20px; }
+    .work-intro { margin-bottom: 36px; }
+  }
+  @media (max-width: 699px) {
+    .stats-row { grid-template-columns: 1fr; }
+    .stat-item {
+      padding: 26px 0;
+      text-align: center;
+    }
+    .stat-item:first-child { padding-top: 0; }
+    .stat-item:last-child { padding-bottom: 0; }
+    .stat-item + .stat-item {
+      border-left: 0;
+      border-top: 1px solid rgba(242, 236, 225, 0.12);
+    }
   }
 
   /* ================= Responsive ================= */
@@ -995,6 +870,15 @@
     .strip-track { animation: none !important; }
     .scroll-cue .cue-arrow { animation: none !important; }
     .mobile-menu-link { opacity: 1; transform: none; }
+    .work-card,
+    .work-title .reveal-inner {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .work-card:hover .work-card-media img,
+    .work-card:focus-visible .work-card-media img,
+    .work-card:hover .work-card-link,
+    .work-card:focus-visible .work-card-link { transform: none !important; }
   }
 </style>
 </head>
@@ -1105,8 +989,544 @@
       </div>
     </div>
   </section>
-</main>
 
-<footer class="hero-ready"><p>hero ready</p></footer>
+  <section class="stats" id="stats">
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-value"><span class="stat-count" data-count="7">7</span> <span data-i18n="statDays">days</span></span>
+        <span class="stat-label" data-i18n="statBrief">from brief to launch</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value"><span class="stat-count" data-count="6">6</span></span>
+        <span class="stat-label" data-i18n="statSites">sites built from scratch</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value"><span class="stat-count" data-count="2">2</span></span>
+        <span class="stat-label" data-i18n="statLanguages">languages, EN and PT</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="workTitle">
+    <div class="work-inner">
+      <p class="eyebrow work-eyebrow"><span data-i18n="workEyebrow">SELECTED WORK</span></p>
+
+      <h2 class="work-title reveal-mask" id="workTitle"><span class="reveal-inner" data-i18n="workTitle">Six sites, built from scratch.</span></h2>
+
+      <p class="work-intro" data-i18n="workIntro">Different industries, same process: strategy, design, copy and code, all in one place.</p>
+
+      <div class="work-grid" id="workGrid">
+        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/aria-odontologia-demo/" target="_blank" rel="noopener" style="--i:0">
+          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="Screenshot of the Aria Odontologia dental clinic website demo" data-i18n-alt="workAriaAlt" loading="lazy" decoding="async"></span>
+          <span class="work-card-body">
+            <span class="work-card-name">Aria Odontologia</span>
+            <span class="work-card-desc" data-i18n="workAriaDesc">Dental clinic site in Portuguese, built around booking.</span>
+            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
+          </span>
+        </a>
+
+        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/english-together-site/" target="_blank" rel="noopener" style="--i:1">
+          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="Screenshot of the English Together online English course website demo" data-i18n-alt="workEnglishAlt" loading="lazy" decoding="async"></span>
+          <span class="work-card-body">
+            <span class="work-card-name">English Together</span>
+            <span class="work-card-desc" data-i18n="workEnglishDesc">Landing page for an online English course.</span>
+            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
+          </span>
+        </a>
+
+        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/skilledfx-academy-demo/" target="_blank" rel="noopener" style="--i:2">
+          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="Screenshot of the SkilledFX Academy trading course website demo" data-i18n-alt="workSkilledAlt" loading="lazy" decoding="async"></span>
+          <span class="work-card-body">
+            <span class="work-card-name">SkilledFX Academy</span>
+            <span class="work-card-desc" data-i18n="workSkilledDesc">Trading course site with a clear path to enrolment.</span>
+            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
+          </span>
+        </a>
+
+        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/thais-teles-nail-course-demo/" target="_blank" rel="noopener" style="--i:3">
+          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="Screenshot of the Thais Teles nail course website demo" data-i18n-alt="workThaisAlt" loading="lazy" decoding="async"></span>
+          <span class="work-card-body">
+            <span class="work-card-name">Thais Teles</span>
+            <span class="work-card-desc" data-i18n="workThaisDesc">Nail course page built for mobile sign-ups.</span>
+            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
+          </span>
+        </a>
+
+        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/mannequin-cafe-sample/" target="_blank" rel="noopener" style="--i:4">
+          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="Screenshot of the Mannequin Cafe website sample" data-i18n-alt="workCafeAlt" loading="lazy" decoding="async"></span>
+          <span class="work-card-body">
+            <span class="work-card-name">Mannequin Cafe</span>
+            <span class="work-card-desc" data-i18n="workCafeDesc">Cafe site sample: menu, hours and location.</span>
+            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
+          </span>
+        </a>
+
+        <a class="work-card" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/trocha-hardtec-sample/" target="_blank" rel="noopener" style="--i:5">
+          <span class="work-card-media"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="Screenshot of the Trocha Hardtec industrial supplier website sample" data-i18n-alt="workTrochaAlt" loading="lazy" decoding="async"></span>
+          <span class="work-card-body">
+            <span class="work-card-name">Trocha Hardtec</span>
+            <span class="work-card-desc" data-i18n="workTrochaDesc">Industrial supplier sample, built to look established.</span>
+            <span class="work-card-link" data-i18n="viewSite">View site ↗</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="work-note" data-i18n="workNote">These are demos I designed and built. They are not the brands' official sites.</p>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+
+  var I18N = {
+    en: {
+      title: "Wellyson Seixas — Done-for-you websites",
+      metaDescription: "Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.",
+      navWork: "Work",
+      navProcess: "Process",
+      navContact: "Contact",
+      bookCall: "Book a call",
+      whatsapp: "WhatsApp",
+      eyebrow: "Done-for-you websites",
+      heroTitle: "I build websites that turn visitors into leads.",
+      heroSub: "Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.",
+      scrollCue: "See my work ↓",
+      tagOnline: "online course",
+      tagTrading: "trading course",
+      tagNail: "nail course",
+      menuOpen: "Open menu",
+      menuClose: "Close menu",
+      primaryNav: "Primary",
+      languageLabel: "Language",
+      logoAlt: "Wellyson Seixas",
+      statDays: "days",
+      statBrief: "from brief to launch",
+      statSites: "sites built from scratch",
+      statLanguages: "languages, EN and PT",
+      workEyebrow: "SELECTED WORK",
+      workTitle: "Six sites, built from scratch.",
+      workIntro: "Different industries, same process: strategy, design, copy and code, all in one place.",
+      workAriaDesc: "Dental clinic site in Portuguese, built around booking.",
+      workEnglishDesc: "Landing page for an online English course.",
+      workSkilledDesc: "Trading course site with a clear path to enrolment.",
+      workThaisDesc: "Nail course page built for mobile sign-ups.",
+      workCafeDesc: "Cafe site sample: menu, hours and location.",
+      workTrochaDesc: "Industrial supplier sample, built to look established.",
+      viewSite: "View site ↗",
+      workNote: "These are demos I designed and built. They are not the brands' official sites.",
+      workAriaAlt: "Screenshot of the Aria Odontologia dental clinic website demo",
+      workEnglishAlt: "Screenshot of the English Together online English course website demo",
+      workSkilledAlt: "Screenshot of the SkilledFX Academy trading course website demo",
+      workThaisAlt: "Screenshot of the Thais Teles nail course website demo",
+      workCafeAlt: "Screenshot of the Mannequin Cafe website sample",
+      workTrochaAlt: "Screenshot of the Trocha Hardtec industrial supplier website sample"
+    },
+    pt: {
+      title: "Wellyson Seixas — Sites feitos para você",
+      metaDescription: "Design, texto e publicação, tudo por minha conta. Seu site no ar em 7 dias, feito do zero, sem template.",
+      navWork: "Trabalhos",
+      navProcess: "Processo",
+      navContact: "Contato",
+      bookCall: "Agendar chamada",
+      whatsapp: "WhatsApp",
+      eyebrow: "Sites feitos para você",
+      heroTitle: "Eu crio sites que transformam visitantes em clientes.",
+      heroSub: "Design, texto e publicação, tudo por minha conta. Seu site no ar em 7 dias, feito do zero, sem template.",
+      scrollCue: "Ver meus trabalhos ↓",
+      tagOnline: "curso online",
+      tagTrading: "curso de trading",
+      tagNail: "curso de unhas",
+      menuOpen: "Abrir menu",
+      menuClose: "Fechar menu",
+      primaryNav: "Principal",
+      languageLabel: "Idioma",
+      logoAlt: "Wellyson Seixas",
+      statDays: "dias",
+      statBrief: "do briefing ao lançamento",
+      statSites: "sites feitos do zero",
+      statLanguages: "idiomas, EN e PT",
+      workEyebrow: "TRABALHOS SELECIONADOS",
+      workTitle: "Seis sites, feitos do zero.",
+      workIntro: "Indústrias diferentes, o mesmo processo: estratégia, design, texto e código, tudo em um só lugar.",
+      workAriaDesc: "Site de clínica odontológica em português, feito para agendar consultas.",
+      workEnglishDesc: "Landing page para um curso de inglês online.",
+      workSkilledDesc: "Site de curso de trading com um caminho claro para a inscrição.",
+      workThaisDesc: "Página de curso de unhas feita para inscrições pelo celular.",
+      workCafeDesc: "Amostra de site de cafeteria: cardápio, horários e localização.",
+      workTrochaDesc: "Amostra de fornecedor industrial, com aparência consolidada.",
+      viewSite: "Ver site ↗",
+      workNote: "Estes são demos que eu criei e desenvolvi. Eles não são os sites oficiais das marcas.",
+      workAriaAlt: "Captura de tela do demo do site da clínica odontológica Aria Odontologia",
+      workEnglishAlt: "Captura de tela do demo do site do curso de inglês online English Together",
+      workSkilledAlt: "Captura de tela do demo do site do curso de trading SkilledFX Academy",
+      workThaisAlt: "Captura de tela do demo da página do curso de unhas Thais Teles",
+      workCafeAlt: "Captura de tela da amostra do site do Mannequin Cafe",
+      workTrochaAlt: "Captura de tela da amostra do site do fornecedor industrial Trocha Hardtec"
+    }
+  };
+
+  var currentLang = "en";
+  try {
+    if (window.localStorage && window.localStorage.getItem("wellyson-lang") === "pt") {
+      currentLang = "pt";
+    }
+  } catch (e) { /* storage unavailable */ }
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function applyLanguage(lang) {
+    currentLang = I18N[lang] ? lang : "en";
+    var dict = I18N[currentLang];
+    document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
+    document.title = dict.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) { meta.setAttribute("content", dict.metaDescription); }
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) { el.textContent = dict[key]; }
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (dict[key] !== undefined) { el.setAttribute("aria-label", dict[key]); }
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-alt");
+      if (dict[key] !== undefined) { el.setAttribute("alt", dict[key]); }
+    });
+
+    var enBtn = document.getElementById("langEn");
+    var ptBtn = document.getElementById("langPt");
+    if (enBtn) {
+      enBtn.classList.toggle("is-active", currentLang === "en");
+      enBtn.setAttribute("aria-pressed", String(currentLang === "en"));
+    }
+    if (ptBtn) {
+      ptBtn.classList.toggle("is-active", currentLang === "pt");
+      ptBtn.setAttribute("aria-pressed", String(currentLang === "pt"));
+    }
+
+    var menuBtn = document.getElementById("menuButton");
+    if (menuBtn) {
+      var open = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-label", open ? dict.menuClose : dict.menuOpen);
+    }
+
+    try {
+      if (window.localStorage) { window.localStorage.setItem("wellyson-lang", currentLang); }
+    } catch (e) { /* storage unavailable */ }
+
+    window.requestAnimationFrame(function () { moveHighlightToActive(); });
+  }
+
+  /* ---------- Language switch ---------- */
+  var langEn = document.getElementById("langEn");
+  var langPt = document.getElementById("langPt");
+  if (langEn) { langEn.addEventListener("click", function () { applyLanguage("en"); }); }
+  if (langPt) { langPt.addEventListener("click", function () { applyLanguage("pt"); }); }
+
+  /* ---------- Nav pill highlight (slides to active section) ---------- */
+  var nav = document.getElementById("mainNav");
+  var highlight = document.getElementById("navHighlight");
+  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll(".nav-link")) : [];
+
+  function moveHighlightTo(link) {
+    if (!highlight || !link) { return; }
+    if (!link.offsetWidth) { return; }
+    highlight.style.width = link.offsetWidth + "px";
+    highlight.style.transform = "translateX(" + (link.offsetLeft - 4) + "px)";
+    highlight.style.opacity = "1";
+  }
+  function moveHighlightToActive() {
+    var active = nav ? nav.querySelector(".nav-link.is-active") : null;
+    moveHighlightTo(active || navLinks[0]);
+  }
+  function setActiveLink(link) {
+    if (!link) { return; }
+    navLinks.forEach(function (l) {
+      var on = l === link;
+      l.classList.toggle("is-active", on);
+      if (on) { l.setAttribute("aria-current", "true"); } else { l.removeAttribute("aria-current"); }
+    });
+    document.querySelectorAll(".mobile-menu-link").forEach(function (l) {
+      l.classList.toggle("is-active", l.getAttribute("href") === link.getAttribute("href"));
+    });
+    moveHighlightTo(link);
+  }
+
+  navLinks.forEach(function (link) {
+    link.addEventListener("click", function () { setActiveLink(link); });
+  });
+
+  /* Scrollspy: highlight slides to whichever section is in view. */
+  var spySections = ["work", "process", "contact"]
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  if (spySections.length && "IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          var link = navLinks.filter(function (l) { return l.getAttribute("href") === "#" + id; })[0];
+          setActiveLink(link);
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+    spySections.forEach(function (s) { spy.observe(s); });
+  }
+
+  window.addEventListener("resize", moveHighlightToActive);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(moveHighlightToActive);
+  }
+  window.addEventListener("load", moveHighlightToActive);
+
+  /* ---------- Mobile menu ---------- */
+  var menuButton = document.getElementById("menuButton");
+  var mobileMenu = document.getElementById("mobileMenu");
+
+  function setMenuOpen(open) {
+    if (!menuButton || !mobileMenu) { return; }
+    menuButton.classList.toggle("is-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? I18N[currentLang].menuClose : I18N[currentLang].menuOpen);
+    mobileMenu.classList.toggle("is-open", open);
+    mobileMenu.setAttribute("aria-hidden", String(!open));
+    document.body.classList.toggle("menu-open", open);
+    if (open) {
+      var first = mobileMenu.querySelector(".mobile-menu-link");
+      if (first) { window.setTimeout(function () { first.focus(); }, 60); }
+    }
+  }
+  if (menuButton) {
+    menuButton.addEventListener("click", function () {
+      setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+    });
+  }
+  document.querySelectorAll(".mobile-menu-link").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var href = link.getAttribute("href");
+      var target = navLinks.filter(function (l) { return l.getAttribute("href") === href; })[0];
+      setActiveLink(target);
+      setMenuOpen(false);
+      if (target) { moveHighlightToActive(); }
+      e.preventDefault();
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 900 && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+    }
+  });
+
+  /* ---------- Orbit: cards circle the headline, kept upright ---------- */
+  var orbit = document.getElementById("orbit");
+  var headline = document.getElementById("heroTitle");
+  var hero = document.getElementById("hero");
+  var orbitCards = orbit ? Array.prototype.slice.call(orbit.querySelectorAll("[data-orbit-card]")) : [];
+  var LAP_MS = 50000; /* 50 seconds per lap */
+  var orbitPaused = false;
+  var orbitAngle = Math.PI * 0.95; /* first card starts at the left of the headline */
+  var lastTime = null;
+
+  function positionOrbitCards() {
+    if (!orbit || !headline || !hero || !orbitCards.length) { return; }
+    if (window.getComputedStyle(orbit).display === "none") { return; }
+    var heroRect = hero.getBoundingClientRect();
+    var headRect = headline.getBoundingClientRect();
+    var cx = headRect.left - heroRect.left + headRect.width / 2;
+    var cy = headRect.top - heroRect.top + headRect.height / 2;
+
+    var maxHalfW = 0;
+    var maxHalfH = 0;
+    orbitCards.forEach(function (card) {
+      maxHalfW = Math.max(maxHalfW, card.offsetWidth / 2);
+      maxHalfH = Math.max(maxHalfH, card.offsetHeight / 2);
+    });
+    if (!maxHalfW) { return; }
+
+    /* Ellipse radii, pulled in close around the headline. */
+    var rxNeeded = headRect.width / 2 + maxHalfW + 26;
+    var rxMax = heroRect.width / 2 - maxHalfW - 10;
+    var rx = Math.max(120, Math.min(rxNeeded, rxMax));
+    var ry = headRect.height / 2 + maxHalfH + 32;
+
+    /* Text blocks a card must never sit on: eyebrow, headline, sub, buttons. */
+    var protectedRects = [".eyebrow", ".hero-sub", ".hero-actions"].reduce(function (acc, sel) {
+      var el = hero.querySelector(sel);
+      if (el) {
+        var r = el.getBoundingClientRect();
+        acc.push({ l: r.left - heroRect.left, t: r.top - heroRect.top, r: r.right - heroRect.left, b: r.bottom - heroRect.top });
+      }
+      return acc;
+    }, [{ l: headRect.left - heroRect.left, t: headRect.top - heroRect.top, r: headRect.right - heroRect.left, b: headRect.bottom - heroRect.top }]);
+
+    orbitCards.forEach(function (card, i) {
+      var a = orbitAngle + i * (Math.PI * 2 / orbitCards.length);
+      var x = cx + rx * Math.cos(a);
+      var y = cy + ry * Math.sin(a);
+      var halfW = card.offsetWidth / 2;
+      var halfH = card.offsetHeight / 2;
+      /* Push the card out of any text block it would overlap, along the
+         shortest exit, then keep it inside the hero. */
+      for (var iter = 0; iter < 4; iter++) {
+        var moved = false;
+        protectedRects.forEach(function (rc) {
+          var pushLeft = (x + halfW) - rc.l;
+          var pushRight = rc.r - (x - halfW);
+          var pushUp = (y + halfH) - rc.t;
+          var pushDown = rc.b - (y - halfH);
+          if (pushLeft > 0 && pushRight > 0 && pushUp > 0 && pushDown > 0) {
+            moved = true;
+            var min = Math.min(pushLeft, pushRight, pushUp, pushDown);
+            if (min === pushLeft) { x -= pushLeft + 6; }
+            else if (min === pushRight) { x += pushRight + 6; }
+            else if (min === pushUp) { y -= pushUp + 6; }
+            else { y += pushDown + 6; }
+          }
+        });
+        if (!moved) { break; }
+      }
+      x = Math.max(halfW + 10, Math.min(heroRect.width - halfW - 10, x));
+      y = Math.max(halfH + 10, Math.min(heroRect.height - halfH - 10, y));
+      card.style.left = "0px";
+      card.style.top = "0px";
+      /* translate only — no rotation, so every card stays upright */
+      card.style.transform = "translate(-50%, -50%) translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px)";
+    });
+  }
+
+  function orbitFrame(timestamp) {
+    if (lastTime === null) { lastTime = timestamp; }
+    var delta = timestamp - lastTime;
+    lastTime = timestamp;
+    if (!orbitPaused && !reducedMotion.matches) {
+      orbitAngle += (delta / LAP_MS) * Math.PI * 2;
+    }
+    positionOrbitCards();
+    if (!reducedMotion.matches) {
+      window.requestAnimationFrame(orbitFrame);
+    }
+  }
+
+  orbitCards.forEach(function (card) {
+    card.addEventListener("pointerenter", function () { orbitPaused = true; });
+    card.addEventListener("pointerleave", function () { orbitPaused = false; });
+    card.addEventListener("focusin", function () { orbitPaused = true; });
+    card.addEventListener("focusout", function () { orbitPaused = false; });
+  });
+
+  function startOrbit() {
+    lastTime = null;
+    positionOrbitCards();
+    if (!reducedMotion.matches) {
+      window.requestAnimationFrame(orbitFrame);
+    }
+  }
+  if (typeof reducedMotion.addEventListener === "function") {
+    reducedMotion.addEventListener("change", function () {
+      lastTime = null;
+      positionOrbitCards();
+      if (!reducedMotion.matches) { window.requestAnimationFrame(orbitFrame); }
+    });
+  }
+  window.addEventListener("resize", positionOrbitCards);
+  window.addEventListener("load", function () { positionOrbitCards(); moveHighlightToActive(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(positionOrbitCards);
+  }
+
+  /* ---------- Stats count-up + work reveals (once, in view) ---------- */
+  var statsSection = document.getElementById("stats");
+  var workTitleEl = document.getElementById("workTitle");
+  var workGridEl = document.getElementById("workGrid");
+  var statsCounted = false;
+
+  function setStatCountsFinal() {
+    document.querySelectorAll(".stat-count").forEach(function (el) {
+      el.textContent = el.getAttribute("data-count");
+    });
+  }
+  function countUpStats() {
+    if (statsCounted) { return; }
+    statsCounted = true;
+    if (reducedMotion.matches) { setStatCountsFinal(); return; }
+    var duration = 550; /* slow-fast-slow, once */
+    document.querySelectorAll(".stat-count").forEach(function (el) {
+      var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+      var started = null;
+      function step(ts) {
+        if (started === null) { started = ts; }
+        var p = Math.min((ts - started) / duration, 1);
+        var eased = 0.5 - 0.5 * Math.cos(Math.PI * p);
+        el.textContent = String(Math.round(target * eased));
+        if (p < 1) { window.requestAnimationFrame(step); }
+        else { el.textContent = String(target); }
+      }
+      window.requestAnimationFrame(step);
+    });
+  }
+  function revealWorkTitle() {
+    if (workTitleEl) { workTitleEl.classList.add("is-inview"); }
+  }
+  function revealWorkGrid() {
+    if (workGridEl) { workGridEl.classList.add("is-inview"); }
+  }
+
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    if (statsSection) {
+      var statsObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            countUpStats();
+            statsObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      statsObserver.observe(statsSection);
+    }
+    if (workTitleEl) {
+      var titleObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            revealWorkTitle();
+            titleObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      titleObserver.observe(workTitleEl);
+    }
+    if (workGridEl) {
+      var gridObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            revealWorkGrid();
+            gridObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      gridObserver.observe(workGridEl);
+    }
+  } else {
+    /* Reduced motion or no IntersectionObserver: show final state at once. */
+    revealWorkTitle();
+    revealWorkGrid();
+    setStatCountsFinal();
+    statsCounted = true;
+  }
+
+  /* ---------- Init ---------- */
+  applyLanguage(currentLang);
+  setActiveLink(navLinks[0]);
+  startOrbit();
+})();
+</script>
 </body>
 </html>
