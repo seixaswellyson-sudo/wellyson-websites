@@ -609,6 +609,38 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   .wa-float{transition:none !important}
   .sample[open],.sample__close,.sample__field textarea,.sample__field input,.sample__send{animation:none !important;transition:none !important}
 }
+/* ---------- #cover-intro: fixed fullscreen cover shown before the hero, flat #0B0708 background. His photo sits in a
+   centered vertical card (62vh) and starts blurred (18px) until it sharpens; a red rule and the name WELLYSON SEIXAS rise in;
+   the cover leaves by itself after 3s (fade starts at 3s; the small script at the end of the page removes it from the DOM). ---------- */
+#cover-intro{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(12px,2vh,22px);overflow:hidden;isolation:isolate;pointer-events:none;padding:clamp(12px,2.4vh,24px) var(--pad);
+  background:#0B0708;user-select:none;-webkit-user-select:none;
+  animation:cover-intro-out .65s cubic-bezier(.4,0,.2,1) 3s forwards}
+.cover-intro__card{position:relative;flex:none;height:min(62vh,calc((100vw - 2 * var(--pad)) * 1.42));aspect-ratio:290/412;
+  border-radius:14px;overflow:hidden;background:var(--ink-2);border:1px solid rgba(244,234,225,.1);
+  box-shadow:0 26px 70px -20px rgba(0,0,0,.9)}
+.cover-intro__photo{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 22%;
+  transform-origin:50% 30%;transform:scale(1.08);filter:blur(18px) brightness(.66) contrast(1.04);
+  animation:cover-photo-sharpen 2.4s cubic-bezier(.5,0,.2,1) both}
+@keyframes cover-photo-sharpen{
+  0%{filter:blur(18px) brightness(.66) contrast(1.04);transform:scale(1.08)}
+  30%{filter:blur(14px) brightness(.68) contrast(1.04);transform:scale(1.05)}
+  100%{filter:blur(0) brightness(.74) contrast(1.04);transform:scale(1)}
+}
+.cover-intro__mark{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.7vh,18px);text-align:center}
+.cover-intro__rule{display:block;width:clamp(34px,4vw,56px);height:2px;background:var(--red);box-shadow:0 0 18px rgba(227,6,19,.75);
+  opacity:0;transform:scaleX(.25);animation:cover-rule-in .7s var(--ease) .4s forwards}
+.cover-intro__name{font-family:var(--display);font-weight:400;font-size:clamp(34px,8.6vw,112px);line-height:.92;letter-spacing:-.005em;
+  color:var(--cream);white-space:nowrap;text-shadow:0 18px 60px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(20px);animation:cover-intro-rise 1s var(--ease) .5s forwards}
+@keyframes cover-intro-rise{to{opacity:1;transform:none}}
+@keyframes cover-rule-in{to{opacity:1;transform:none}}
+@keyframes cover-intro-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){
+  #cover-intro{animation-duration:.3s}
+  .cover-intro__photo{animation:none;filter:blur(0) brightness(.74) contrast(1.04);transform:none}
+  .cover-intro__rule,.cover-intro__name{animation:none;opacity:1;transform:none}
+}
 </style>
 <script src="https://seixaswellyson-sudo.github.io/wellyson-websites/analytics-consent-pf.js" defer></script>
 </head>
@@ -635,6 +667,17 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
 </header>
 
 <main>
+  <!-- ============ #cover-intro: fullscreen cover before the hero — black background, photo in a centered 62vh vertical card that sharpens, red rule + WELLYSON SEIXAS rise in, leaves by itself after 3s ============ -->
+  <div id="cover-intro" aria-hidden="true">
+    <div class="cover-intro__card">
+      <img class="cover-intro__photo" src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo.webp" width="290" height="412" alt="" decoding="async" fetchpriority="high" draggable="false">
+    </div>
+    <div class="cover-intro__mark">
+      <span class="cover-intro__rule"></span>
+      <span class="cover-intro__name">WELLYSON SEIXAS</span>
+    </div>
+  </div>
+
   <!-- ============ HERO ============ -->
   <section class="hero" id="index" aria-labelledby="hero-title">
     <div class="hero__shade" aria-hidden="true"></div>
@@ -1757,29 +1800,16 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   window.addEventListener('scroll', function () { window.clearTimeout(timer); timer = window.setTimeout(seen, 500); }, { passive: true });
 })();
 </script>
-/* hero caption fitter: on desktop cards, hide the small caption when the caption content cannot fit the card
-   instead of clipping it (the title itself always stays nowrap) */
-(function(){
-  function fitHeroCaptions(){
-    if (window.innerWidth < 901) return;
-    var shots = document.querySelectorAll('.hero__cards .shot');
-    for (var i = 0; i < shots.length; i++) {
-      var fig = shots[i].querySelector('figcaption'), small = fig && fig.querySelector('small'), b = fig && fig.querySelector('b');
-      if (!fig || !small || !b) continue;
-      small.classList.remove('cap-hide');
-      var cs = window.getComputedStyle(fig);
-      var inner = fig.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (small.scrollWidth > inner + 0.5 || b.scrollWidth > inner + 0.5) small.classList.add('cap-hide');
-    }
-  }
-  window.fitHeroCaptions = fitHeroCaptions;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fitHeroCaptions);
-  else fitHeroCaptions();
-  window.addEventListener('load', fitHeroCaptions);
-  window.addEventListener('resize', fitHeroCaptions);
-  if (window.MutationObserver) {
-    new MutationObserver(fitHeroCaptions).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  }
+<script>
+/* #cover-intro: it leaves by itself after 3s — the CSS animation fades it out starting at 3s; this only removes
+   the node once it is invisible (and covers the case where animations are turned off) */
+(function () {
+  var cover = document.getElementById('cover-intro');
+  if (!cover) return;
+  window.setTimeout(function () {
+    if (cover.parentNode) cover.parentNode.removeChild(cover);
+  }, 3900);
 })();
+</script>
 </body>
 </html>
