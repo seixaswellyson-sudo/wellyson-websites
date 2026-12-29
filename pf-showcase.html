@@ -142,9 +142,17 @@ html.is-dark .top.is-stuck{background:rgba(10,10,12,.93)}
 .proj__head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end;gap:clamp(20px,4vw,64px)}
 .proj__note{font-size:clamp(14px,1.1vw,16px);line-height:1.65;color:var(--muted);max-width:28rem;justify-self:end}
 .show{margin-top:clamp(32px,4.4vw,60px)}
-.show__lead{position:relative;width:100%;aspect-ratio:16/10;max-height:min(76vh,780px);overflow:hidden;border-radius:22px;
-  background:var(--surface);border:1px solid var(--line);box-shadow:var(--elev)}
-.show__lead video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.show__lead{position:relative;display:block;width:100%;aspect-ratio:16/10;max-height:min(76vh,780px);overflow:hidden;border-radius:22px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--elev);text-decoration:none;color:inherit}
+.show__lead img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.show__lead:hover img{transform:scale(1.02)}
+.show__lead__cta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:9px;
+  min-height:44px;padding:13px 22px;border-radius:999px;background:rgba(10,10,12,.74);border:1px solid rgba(255,255,255,.3);
+  color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .3s,transform .3s}
+.show__lead__cta::after{content:'';width:7px;height:7px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.show__lead:hover .show__lead__cta{background:rgba(10,10,12,.9);transform:translate(-50%,-50%) scale(1.03)}
+@media (max-width:600px){.show__lead__cta{font-size:11px;padding:11px 16px;letter-spacing:.1em}}
 .reel{--reel-gap:clamp(16px,1.8vw,28px);margin:var(--reel-gap) calc(50% - 50vw) 0;overflow:hidden}
 .reel__track{display:flex;width:max-content;animation:reel 48s linear infinite;will-change:transform}
 .reel__group{display:flex;gap:var(--reel-gap);padding-right:var(--reel-gap);flex:none}
@@ -422,7 +430,7 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     </div>
   </section>
 
-  <!-- ============ PROJETOS: destaque em video (site-plum) + faixa continua (ember, anim, gloss) ============ -->
+  <!-- ============ PROJETOS: destaque em imagem clicavel (funeraria) + faixa continua de 5 sites ============ -->
   <section class="sec proj" id="projetos" aria-labelledby="projetos-title">
     <div class="wrap">
       <div class="proj__head">
@@ -434,28 +442,27 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
       </div>
 
       <div class="show">
-        <div class="show__lead fx fx-img">
-          <video src="site-plum.mp4" width="1280" height="800" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-        </div>
+        <a class="show__lead fx fx-img" href="https://seixaswellyson-sudo.github.io/funeraria-noiva-do-mar/" target="_blank" rel="noopener" aria-label="Ver o site Funerária Noiva do Mar">
+          <img src="fun-hero.webp" width="1200" height="750" alt="Funerária Noiva do Mar — site desenhado por Wellyson" loading="eager" decoding="async">
+          <span class="show__lead__cta">Clique para ver o site</span>
+        </a>
       </div>
 
       <div class="reel">
         <div class="reel__track">
-          <div class="reel__group">
-            <div class="reel__card"><video src="site-ember.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-anim.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+                    <div class="reel__group">
+            <div class="reel__card"><video src="site-english.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-aria.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-plum.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
             <div class="reel__card"><video src="site-gloss.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
             <div class="reel__card"><video src="site-ember.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-anim.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-gloss.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
           </div>
-          <div class="reel__group" aria-hidden="true">
-            <div class="reel__card"><video src="site-ember.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-anim.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+                    <div class="reel__group" aria-hidden="true">
+            <div class="reel__card"><video src="site-english.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-aria.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-plum.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
             <div class="reel__card"><video src="site-gloss.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
             <div class="reel__card"><video src="site-ember.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-anim.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-gloss.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
           </div>
         </div>
       </div>
@@ -726,11 +733,11 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     }
   }
 
-  /* vídeos dos projetos (destaque + faixa): tocam sozinhos em câmera lenta (0.5x),
+  /* vídeos dos projetos (destaque + faixa): tocam sozinhos em velocidade natural,
      só enquanto estão na tela; com movimento reduzido ficam parados no primeiro quadro. */
   var pvids = [].slice.call(document.querySelectorAll('.proj video'));
   if (pvids.length) {
-    var SLOW = 0.5;
+    var SLOW = 1;
     var vSlow = function (v) { try { v.defaultPlaybackRate = SLOW; v.playbackRate = SLOW; } catch (e) {} };
     var vOn = function (v, on) {
       if (on && !reduce) {
