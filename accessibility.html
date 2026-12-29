@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessibility — Wellyson Seixas</title>
+<meta name="description" content="How this site is built to work with a keyboard, a screen reader and reduced motion settings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0908;
+    --cream: #F2ECE1;
+    --crimson: #C8142B;
+    --muted: rgba(242, 236, 225, 0.72);
+    --hairline: rgba(242, 236, 225, 0.12);
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--crimson); color: var(--cream); }
+  a:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+  }
+  .wrap {
+    max-width: 68ch;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--cream);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .back-link:hover { color: var(--cream); }
+  main { padding: 40px 0 72px; }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(242, 236, 225, 0.65);
+    margin: 0 0 16px;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 8vw, 64px);
+    line-height: 1.05;
+    color: var(--cream);
+    margin: 0 0 16px;
+  }
+  .updated {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 0 0 44px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--cream);
+    margin: 38px 0 10px;
+  }
+  p { margin: 0 0 16px; }
+  main a {
+    color: var(--cream);
+    text-decoration-color: var(--crimson);
+    text-underline-offset: 3px;
+  }
+  main a:hover { color: var(--muted); }
+  .site-footer {
+    border-top: 1px solid var(--hairline);
+    padding: 22px 0 30px;
+  }
+  .site-footer p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    .wrap { padding-inline: 20px; }
+    main { padding-top: 28px; }
+    body { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header wrap">
+  <a class="wordmark" href="pf-hero.html">Wellyson Seixas</a>
+  <a class="back-link" href="pf-hero.html">Back to site</a>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Accessibility statement</p>
+  <h1>Accessibility</h1>
+  <p class="updated">Last updated: 28 December 2026</p>
+
+  <h2>The aim</h2>
+  <p>This site is built to be usable with a keyboard, a screen reader and reduced-motion settings, aiming at WCAG 2.1 AA.</p>
+  <p>Accessibility is treated as part of building the site properly, not as something added afterwards.</p>
+
+  <h2>What is in place</h2>
+  <p>The pages use semantic headings and landmarks, links and buttons that can be reached and operated from the keyboard, and a visible outline on whatever currently has focus.</p>
+  <p>Text is set in cream on the dark background for contrast, type stays at a readable size, tap targets are at least 44px tall, and nothing plays audio automatically.</p>
+  <p>If your device asks for reduced motion, animations are turned down and content is shown in its final state instead of moving.</p>
+
+  <h2>Known limits</h2>
+  <p>The work section shows screenshots of demonstration websites. Because those are pictures of other sites, they are not fully screen-reader friendly: a screen reader can describe the image, but it cannot read the demo the way it would read the live page.</p>
+  <p>Following the link on each card opens the demo itself, which is the best way to explore it with assistive technology.</p>
+
+  <h2>Tell me if something blocks you</h2>
+  <p>If anything on this site stops you from using it — a control you cannot reach, text you cannot read, motion you cannot turn off — please say so. A short message describing what happened is enough to fix it.</p>
+  <p>Questions: <a href="https://wa.me/5547992130613" target="_blank" rel="noopener">WhatsApp +55 47 99213-0613</a></p>
+
+  <h2>Contact</h2>
+  <p>Questions: <a href="https://wa.me/5547992130613" target="_blank" rel="noopener">WhatsApp +55 47 99213-0613</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Wellyson Seixas</p>
+  </div>
+</footer>
+
+</body>
+</html>
