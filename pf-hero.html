@@ -52,15 +52,20 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 
 /* ---------- topo ---------- */
-.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);
-  border-bottom:1px solid transparent;transition:border-color .4s var(--ease),background .4s var(--ease)}
-.top.is-stuck{border-bottom-color:var(--line);background:rgba(255,255,255,.93)}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.top.is-stuck{background:rgba(255,255,255,.93)}
+.top.is-stuck::after{opacity:1}
+/* pagina invertida para preto (rolagem dentro da forma): o topo muda de cor no mesmo instante que o resto */
+html.is-dark .top{--text:#F5F5F5;--text-72:rgba(245,245,245,.72);--muted:#9B9B9B;--line:rgba(255,255,255,.12);
+  background:rgba(10,10,12,.82)}
+html.is-dark .top.is-stuck{background:rgba(10,10,12,.93)}
 .top__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .brand{display:inline-flex;align-items:baseline;font-family:var(--display);font-weight:700;text-transform:uppercase;
   font-size:clamp(17px,1.7vw,20px);letter-spacing:.06em;line-height:1;color:var(--text);text-decoration:none;white-space:nowrap}
 .brand i{font-style:normal;color:var(--accent);margin-left:.06em;text-shadow:0 1px 12px rgba(225,19,19,.35)}
 .nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
-.nav a{position:relative;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--text-72);text-decoration:none;padding:6px 0;transition:color .3s var(--ease)}
+.nav a{position:relative;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--text-72);text-decoration:none;padding:6px 0}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
 .nav a:hover,.nav a:focus-visible{color:var(--text)}
 .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
@@ -69,7 +74,7 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 .top__end{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px)}
 .lang{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;letter-spacing:.1em;line-height:1;color:var(--muted)}
 .lang [aria-hidden]{opacity:.35}
-.lang button{appearance:none;margin:0;border:0;background:none;color:var(--muted);font:inherit;letter-spacing:inherit;line-height:1;padding:4px 1px;cursor:pointer;position:relative;transition:color .3s var(--ease)}
+.lang button{appearance:none;margin:0;border:0;background:none;color:var(--muted);font:inherit;letter-spacing:inherit;line-height:1;padding:4px 1px;cursor:pointer;position:relative}
 .lang button::after{content:"";position:absolute;left:1px;right:1px;bottom:-1px;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s var(--ease)}
 .lang button:hover{color:var(--text)}
 .lang button.is-on{color:var(--text)}
@@ -84,7 +89,7 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 .btn--accent{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(17,17,17,.08),0 18px 34px -18px rgba(225,19,19,.6)}
 .btn--accent:hover,.btn--accent:focus-visible{background:#FF1F1F;transform:translateY(-2px);box-shadow:0 2px 4px rgba(17,17,17,.1),0 26px 48px -18px rgba(225,19,19,.7)}
 .btn--accent:hover svg,.btn--accent:focus-visible svg{transform:translate(2px,-2px)}
-.btn--ghost{border-color:rgba(17,17,17,.24);color:var(--text)}
+.btn--ghost{border-color:rgba(17,17,17,.24);background:transparent;color:var(--text)}
 .btn--ghost:hover,.btn--ghost:focus-visible{border-color:var(--accent);background:rgba(225,19,19,.04);transform:translateY(-2px)}
 
 /* ---------- títulos de seção ---------- */
@@ -178,6 +183,17 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 .sobre__side dt{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:2px}
 .sobre__side dd{font-size:15px;line-height:1.5;color:var(--text)}
 .sobre__side dd b{color:var(--accent);font-weight:600}
+/* o que está incluído: bloco abaixo do texto e da tabela, dentro do Sobre */
+.inc{grid-column:1 / -1;margin-top:clamp(4px,1vw,12px);padding-top:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+.inc__kicker{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.inc__kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px rgba(225,19,19,.5)}
+.inc__title{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.5vw,48px);line-height:1;letter-spacing:-.005em;color:var(--text);margin-top:14px;max-width:23ch;text-wrap:balance}
+.inc__title em{font-style:normal;color:var(--accent);text-shadow:0 0 40px rgba(225,19,19,.26)}
+.inc__list{counter-reset:inc;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px);margin:clamp(22px,3vw,36px) 0 0;padding:0;border-top:1px solid var(--line)}
+.inc__list li{counter-increment:inc;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:3px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--text-72)}
+.inc__list li::before{content:counter(inc,decimal-leading-zero);grid-row:1 / span 2;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--accent);padding-top:4px}
+.inc__list b{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.01em;line-height:1.25;color:var(--text)}
+.inc__list span{grid-column:2}
 
 /* ---------- a forma: estrela 2D chapada que gira, abre e inverte a pagina para preto ----------
    Sem JS (ou com movimento reduzido): fica estatica, aberta e clara sobre o preto.
@@ -189,16 +205,12 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 .star__rot{transform-origin:0 0;transform-box:view-box}
 .star__arm line{stroke:currentColor;stroke-width:6;stroke-linecap:round}
 .star__arm circle,.star__core{fill:currentColor}
-.js .star{height:240vh;padding:0;background:#FFFFFF}
-.js .star__sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;will-change:background-color}
+.js .star{height:190vh;padding:0;background:var(--ink)}
+.js .star__sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:#FFFFFF}
 .js .star__shape{width:min(74vmin,520px);color:#2B2B2B}
 
 /* ---------- a foto: aparece uma vez, no fim, antes do contato ---------- */
-.foto{position:relative;overflow:hidden;padding:clamp(98px,12.5vw,172px) 0;background:var(--ink);text-align:center}
-.foto__bg{position:absolute;left:-8%;top:-14%;width:116%;height:128%;max-width:none;object-fit:cover;opacity:.5;z-index:0;
-  filter:blur(34px) saturate(1.1) brightness(.75);pointer-events:none;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+.foto{position:relative;overflow:hidden;padding:clamp(28px,4.5vw,64px) 0 clamp(56px,7vw,100px);background:var(--ink);text-align:center}
 .foto__word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;font-family:var(--display);font-weight:700;text-transform:uppercase;
   font-size:clamp(64px,14vw,200px);line-height:.8;letter-spacing:-.03em;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none;user-select:none}
 .foto__glow{position:absolute;left:50%;top:50%;z-index:0;width:min(560px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;will-change:transform;
@@ -221,7 +233,25 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
   color:var(--text);margin-top:clamp(14px,1.6vw,22px);max-width:19ch;text-wrap:balance}
 .contato__title em{font-style:normal;color:var(--accent);text-shadow:0 0 42px rgba(225,19,19,.24)}
 .contato__lead{margin-top:clamp(16px,1.8vw,24px);max-width:34rem;font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:var(--text-72)}
-.contato__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:clamp(24px,3vw,36px)}
+/* formulário: amostra grátis -> monta a mensagem e abre o WhatsApp (sem backend) */
+.form{margin-top:clamp(24px,3vw,36px);max-width:44rem}
+.form__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field--wide{grid-column:1 / -1}
+.field span{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea{width:100%;min-height:52px;margin:0;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.05);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45;
+  transition:border-color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+.field textarea{min-height:104px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(245,245,245,.36)}
+.field input:hover,.field textarea:hover{border-color:rgba(255,255,255,.3)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(225,19,19,.22)}
+.field input:focus-visible,.field textarea:focus-visible{outline:none}
+.form__foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
+.form__note{font-size:13px;line-height:1.5;color:var(--muted)}
+.form__status{margin-top:14px;font-size:14px;line-height:1.5;color:var(--text-72);min-height:1em}
+.form__status[hidden]{display:none}
+.form__status.is-error{color:#FF6B6B}
 .contato__alt{margin-top:clamp(18px,2.2vw,26px);font-size:14px;color:var(--muted)}
 .contato__alt a{color:var(--text);text-decoration:underline;text-decoration-color:rgba(225,19,19,.7);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .3s var(--ease)}
 .contato__alt a:hover,.contato__alt a:focus-visible{color:var(--accent)}
@@ -272,6 +302,8 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
   --elev-lg:0 1px 2px rgba(0,0,0,.45),0 60px 110px -55px rgba(0,0,0,.9)}
 .contato .btn--ghost{border-color:rgba(255,255,255,.28)}
 .contato .btn--ghost:hover,.contato .btn--ghost:focus-visible{border-color:var(--accent);background:rgba(225,19,19,.14)}
+.consent .btn--ghost{border-color:rgba(255,255,255,.28)}
+.consent .btn--ghost:hover,.consent .btn--ghost:focus-visible{border-color:var(--accent);background:rgba(225,19,19,.14)}
 .contato .kicker::after{background:rgba(255,255,255,.24)}
 .foot{box-shadow:none}
 .foot__base{border-top-color:rgba(255,255,255,.1)}
@@ -298,10 +330,12 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
   .proj__note{justify-self:start}
   .sobre__in{grid-template-columns:minmax(0,1fr);gap:clamp(28px,6vw,44px)}
   .sobre__side{padding-top:0}
+  .inc__list{grid-template-columns:minmax(0,1fr)}
   .foot__in{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   .grid{grid-template-columns:minmax(0,1fr);gap:34px}
+  .form__grid{grid-template-columns:minmax(0,1fr);gap:14px}
   .hero{min-height:0;padding:clamp(34px,8vw,54px) 0 clamp(36px,9vw,58px)}
   .btn{min-height:50px;padding:0 22px;font-size:15px}
   .hero__title{max-width:100%;font-size:clamp(30px,9.4vw,38px)}
@@ -325,6 +359,7 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s linear .28s}
   .top__end.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto;
     transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s}
+  html.is-dark .top__end{background:#0A0A0C}
   .top__end .nav{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%}
   .top__end .nav a{font-size:18px;font-weight:600;letter-spacing:0;color:var(--text);padding:15px 0;border-bottom:1px solid var(--line)}
   .top__end .nav a::after{display:none}
@@ -383,7 +418,7 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
           <span data-i18n="ctaWa">Chamar no WhatsApp</span>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
         </a>
-        <a class="btn btn--ghost" href="#projetos" data-i18n="ctaWork">Ver projetos</a>
+        <a class="btn btn--ghost" href="#contato" data-i18n="ctaWork">Receber minha amostra</a>
       </div>
     </div>
   </section>
@@ -485,6 +520,20 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
           <div class="fx" style="--d:.34s"><dt data-i18n="dtTime">Prazo</dt><dd data-i18n="ddTime">Site no ar em <b>7 dias</b></dd></div>
         </dl>
       </aside>
+
+      <div class="inc">
+        <p class="inc__kicker fx" data-i18n="incKicker">O que está incluído</p>
+        <h3 class="inc__title fx" style="--d:.08s" data-i18n="incTitle">Bonito é o mínimo. O que importa é o <em>cliente que chega.</em></h3>
+        <ul class="inc__list">
+          <li class="fx" style="--d:.04s"><b data-i18n="inc1t">SEO</b><span data-i18n="inc1d">Texto e estrutura pensados para as buscas.</span></li>
+          <li class="fx" style="--d:.08s"><b data-i18n="inc2t">GEO</b><span data-i18n="inc2d">Site preparado para ser lido por IA como ChatGPT, Gemini e Perplexity.</span></li>
+          <li class="fx" style="--d:.12s"><b data-i18n="inc3t">AEO</b><span data-i18n="inc3d">Respostas diretas que motores de resposta citam.</span></li>
+          <li class="fx" style="--d:.16s"><b data-i18n="inc4t">Google</b><span data-i18n="inc4d">Posicionamento no Google com páginas por serviço e por cidade.</span></li>
+          <li class="fx" style="--d:.2s"><b data-i18n="inc5t">Rastreamento</b><span data-i18n="inc5d">Rastreamento de visitas e contatos.</span></li>
+          <li class="fx" style="--d:.24s"><b data-i18n="inc6t">Painel do cliente</b><span data-i18n="inc6d">Visitas, contatos e o que está no ar, em um só lugar.</span></li>
+          <li class="fx" style="--d:.28s"><b data-i18n="inc7t">Acompanhamento</b><span data-i18n="inc7d">30 dias de acompanhamento para resolver qualquer problema.</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -506,7 +555,6 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
 
   <!-- ============ A FOTO: uma vez só, no fim, antes do contato ============ -->
   <section class="foto" aria-label="Wellyson Seixas">
-    <img class="foto__bg" src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-work.webp" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async">
     <div class="foto__word" aria-hidden="true">Wellyson</div>
     <div class="foto__glow" aria-hidden="true"></div>
     <div class="foto__parallax">
@@ -521,16 +569,34 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     <div class="wrap">
       <div class="contato__panel">
         <p class="kicker fx"><b>03</b><span data-i18n="kickerContact">Contato</span></p>
-        <h2 class="contato__title fx" style="--d:.08s" id="contato-title" data-i18n="contactTitle">Seu negócio merece um site nesse <em>nível.</em></h2>
-        <p class="contato__lead fx" style="--d:.16s" data-i18n="contactLead">Me chama no WhatsApp e conta o que você precisa. Resposta no mesmo dia.</p>
-        <div class="contato__cta">
-          <a class="btn btn--accent fx" style="--d:.24s" href="https://wa.me/5547992130613?text=Oi+Wellyson%2C+quero+um+site" target="_blank" rel="noopener">
-            <span data-i18n="ctaWa">Chamar no WhatsApp</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-          </a>
-          <a class="btn btn--ghost fx" style="--d:.32s" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="ctaBook">Agendar uma conversa</a>
-        </div>
-        <p class="contato__alt fx" style="--d:.4s"><span data-i18n="altAsk">Prefere escrever?</span> <a href="mailto:seixaswellyson@gmail.com">seixaswellyson@gmail.com</a></p>
+        <h2 class="contato__title fx" style="--d:.08s" id="contato-title" data-i18n="contactTitle">Peça uma amostra <em>grátis.</em></h2>
+        <p class="contato__lead fx" style="--d:.16s" data-i18n="contactLead">Responda os quatro campos. A mensagem fica pronta e abre no meu WhatsApp.</p>
+        <form class="form fx" style="--d:.24s" id="amostra-form" novalidate>
+          <div class="form__grid">
+            <label class="field">
+              <span data-i18n="fBiz">Nome do negócio</span>
+              <input type="text" name="negocio" autocomplete="organization" required maxlength="80" data-i18n-ph="phBiz" placeholder="Ex.: Padaria da esquina">
+            </label>
+            <label class="field">
+              <span data-i18n="fCity">Cidade</span>
+              <input type="text" name="cidade" autocomplete="address-level2" required maxlength="60" data-i18n-ph="phCity" placeholder="Ex.: Blumenau, SC">
+            </label>
+            <label class="field field--wide">
+              <span data-i18n="fWhat">O que o negócio faz</span>
+              <textarea name="oque" rows="3" required maxlength="400" data-i18n-ph="phWhat" placeholder="Ex.: vendo pães e bolos por encomenda"></textarea>
+            </label>
+            <label class="field field--wide">
+              <span data-i18n="fContact">Contato (WhatsApp ou e-mail)</span>
+              <input type="text" name="contato" required maxlength="100" data-i18n-ph="phContact" placeholder="Ex.: (47) 99999-0000 ou voce@email.com">
+            </label>
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--accent" type="submit" data-i18n="fSubmit">Receber minha amostra</button>
+            <p class="form__note" data-i18n="fNote">Grátis. A mensagem abre pronta no WhatsApp.</p>
+          </div>
+          <p class="form__status" id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+        <p class="contato__alt fx" style="--d:.3s"><span data-i18n="altAsk">Prefere escrever?</span> <a href="mailto:seixaswellyson@gmail.com">seixaswellyson@gmail.com</a></p>
       </div>
     </div>
   </section>
@@ -606,7 +672,6 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
   var starRot = star ? star.querySelector('.star__rot') : null;
   var starArms = star ? [].slice.call(star.querySelectorAll('.star__arm')) : [];
   function starEase(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function starMix(a, b, t) { return Math.round(a + (b - a) * t); }
   function starSet(p) {
     if (!star || !starStick || !starShape || !starRot) return;
     p = Math.max(0, Math.min(1, p));
@@ -618,9 +683,12 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
       if (dt) dt.setAttribute('cx', len);
     }
     starRot.style.transform = 'rotate(' + (e * 144).toFixed(2) + 'deg) scale(' + (0.86 + e * 0.38).toFixed(3) + ')';
-    var g = starMix(255, 10, e), c = e < 0.5 ? 43 : 232;
-    starStick.style.backgroundColor = 'rgb(' + g + ',' + g + ',' + starMix(255, 12, e) + ')';
-    starShape.style.color = 'rgb(' + c + ',' + c + ',' + c + ')';
+    /* inversao direta no meio do caminho: branco -> preto num passo so, sem passar por cinza;
+       a forma, o fundo da secao e o topo (classe no html) trocam juntos no mesmo quadro */
+    var dark = p >= 0.5;
+    starStick.style.backgroundColor = dark ? '#0A0A0C' : '#FFFFFF';
+    starShape.style.color = dark ? '#E8E8E8' : '#2B2B2B';
+    if (!reduce) doc.classList.toggle('is-dark', dark);
   }
 
   /* ---------- scroll: topo, barra de progresso e parallax (um rAF por quadro) ---------- */
@@ -637,14 +705,18 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
       var p = Math.min(1, Math.max(0, y / max));
       bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     }
-    if (reduce) return;
-    if (star && starStick) {
-      var sr = star.getBoundingClientRect();
-      var span = sr.height - vh;
-      starSet(span > 0 ? -sr.top / span : 1);
+    if (reduce) {
+      /* movimento reduzido: a forma e estatica; o topo escurece quando a faixa preta chega nele */
+      if (star) doc.classList.toggle('is-dark', star.getBoundingClientRect().top <= (top ? top.offsetHeight * 0.5 : 34));
+      return;
     }
     if (glow && hero && y < vh * 1.2) {
       glow.style.setProperty('--gy', (y * 0.22).toFixed(1));
+    }
+    if (star && starStick) {
+      var sr = star.getBoundingClientRect();
+      var span = sr.height - starStick.offsetHeight;
+      starSet(span > 0 ? -sr.top / span : 1);
     }
     if (fotoOn && foto && par) {
       var r = foto.getBoundingClientRect();
@@ -707,9 +779,11 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
 (function () {
   var nodes = [].slice.call(document.querySelectorAll('[data-i18n]'));
   var arias = [].slice.call(document.querySelectorAll('[data-i18n-aria]'));
-  var ptText = {}, ptAria = {};
+  var phs = [].slice.call(document.querySelectorAll('[data-i18n-ph]'));
+  var ptText = {}, ptAria = {}, ptPh = {};
   nodes.forEach(function (el) { ptText[el.getAttribute('data-i18n')] = el.innerHTML; });
   arias.forEach(function (el) { ptAria[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+  phs.forEach(function (el) { ptPh[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder') || ''; });
 
   var enText = {
     skip: 'Skip to content',
@@ -717,7 +791,7 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     heroEyebrow: 'Sites made for you.',
     heroTitle: 'I build sites that turn visitors into <em>clients.</em>',
     heroSub: 'Copy, design, images and publishing. Your site live in 7 days, on your own domain.',
-    ctaWa: 'Chat on WhatsApp', ctaWork: 'See the work',
+    ctaWa: 'Chat on WhatsApp', ctaWork: 'Get my free sample',
     kickerWork: 'Work', kickerAbout: 'About me', kickerContact: 'Contact',
     projTitle: 'Selected <em>work.</em>',
     projNote: 'Demo sites I designed and built. Not client work.',
@@ -732,15 +806,30 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     dtExp: 'Experience', ddExp: '3 years in video and social media',
     dtTools: 'Tools', ddTools: 'CapCut, DaVinci Resolve, HubSpot',
     dtTime: 'Timeline', ddTime: 'Site live in <b>7 days</b>',
-    contactTitle: 'Your business deserves a site at this <em>level.</em>',
-    contactLead: 'Message me on WhatsApp and tell me what you need. Same-day reply.',
-    ctaBook: 'Book a call', altAsk: 'Prefer email?',
+    contactTitle: 'Ask for a <em>free sample.</em>',
+    contactLead: 'Fill in the four fields. The message is ready and opens in my WhatsApp.',
+    altAsk: 'Prefer email?',
+    fBiz: 'Business name', fCity: 'City', fWhat: 'What the business does', fContact: 'Contact (WhatsApp or email)',
+    fSubmit: 'Get my free sample', fNote: 'Free. The message opens ready in WhatsApp.',
+    incKicker: 'What is included',
+    incTitle: 'Good looks are the minimum. What matters is the <em>customer who arrives.</em>',
+    inc1t: 'SEO', inc1d: 'Copy and structure built for search.',
+    inc2t: 'GEO', inc2d: 'A site prepared to be read by AI such as ChatGPT, Gemini and Perplexity.',
+    inc3t: 'AEO', inc3d: 'Direct answers that answer engines cite.',
+    inc4t: 'Google', inc4d: 'Positioning on Google with pages per service and per city.',
+    inc5t: 'Tracking', inc5d: 'Tracking of visits and contacts.',
+    inc6t: 'Client dashboard', inc6d: 'Visits, contacts and what is live, in one place.',
+    inc7t: 'Follow-up', inc7d: '30 days of follow-up to fix any problem.',
     footTagline: 'Sites made for you. Blumenau, SC — remote service.',
     footSocial: 'Social', footEmail: 'Email', footPortfolio: 'Portfolio',
     footBase: 'Built from scratch, no templates.',
     consentTitle: 'Analytics preferences',
     consentText: 'May I anonymously measure the pages, sections and buttons people visit? No screen recordings and no form text. You can change this any time.',
     consentNo: 'Decline', consentYes: 'Allow analytics', consentChange: 'Change preference'
+  };
+  var enPh = {
+    phBiz: 'e.g. Corner Bakery', phCity: 'e.g. Blumenau, SC',
+    phWhat: 'e.g. I sell breads and cakes made to order', phContact: 'e.g. (47) 99999-0000 or you@email.com'
   };
   var enAria = {
     brandAria: 'Wellyson Seixas — home',
@@ -813,6 +902,11 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
       var key = el.getAttribute('data-i18n-aria'), value = useEn ? enAria[key] : ptAria[key];
       if (value != null) el.setAttribute('aria-label', value);
     });
+    phs.forEach(function (el) {
+      var key = el.getAttribute('data-i18n-ph'), value = useEn ? enPh[key] : ptPh[key];
+      if (value != null) el.setAttribute('placeholder', value);
+    });
+    if (fStatus) { fStatus.hidden = true; fStatus.textContent = ''; fStatus.classList.remove('is-error'); }
     document.documentElement.lang = useEn ? 'en' : 'pt-BR';
     buttons.forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
@@ -831,6 +925,46 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
   var saved = null;
   try { saved = localStorage.getItem('portfolio.lang'); } catch (e) {}
   apply(saved === 'en' ? 'en' : 'pt');
+
+  /* ---------- formulario da amostra gratis: monta a mensagem com os campos e abre o WhatsApp (sem backend) ---------- */
+  var form = document.getElementById('amostra-form');
+  var fStatus = document.getElementById('form-status');
+  if (form) {
+    var fFields = [].slice.call(form.querySelectorAll('input, textarea'));
+    var say = function (text, isErr) {
+      if (!fStatus) return;
+      fStatus.hidden = !text;
+      fStatus.textContent = text || '';
+      fStatus.classList.toggle('is-error', !!isErr);
+    };
+    fFields.forEach(function (el) {
+      el.addEventListener('input', function () {
+        if (fStatus && !fStatus.hidden && fStatus.classList.contains('is-error')) say('', false);
+      });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = {}, firstBad = null;
+      fFields.forEach(function (el) {
+        var val = (el.value || '').replace(/^\s+|\s+$/g, '');
+        v[el.name] = val;
+        if (!val && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        say(isEn() ? 'Please fill in all four fields.' : 'Preencha os quatro campos para continuar.', true);
+        firstBad.focus();
+        return;
+      }
+      var msg = isEn()
+        ? 'Hi Wellyson! I want a free sample.\n\nBusiness: ' + v.negocio + '\nCity: ' + v.cidade + '\nWhat the business does: ' + v.oque + '\nContact: ' + v.contato
+        : 'Olá, Wellyson! Quero receber uma amostra grátis.\n\nNegócio: ' + v.negocio + '\nCidade: ' + v.cidade + '\nO que o negócio faz: ' + v.oque + '\nContato: ' + v.contato;
+      var url = 'https://wa.me/5547992130613?text=' + encodeURIComponent(msg);
+      say(isEn() ? 'Opening WhatsApp with your message…' : 'Abrindo o WhatsApp com a sua mensagem…', false);
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+  }
 
   /* ---------- menu hamburguer no celular ---------- */
   var menuBtn = document.querySelector('.menu-btn');
