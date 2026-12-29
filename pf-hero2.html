@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellyson Seixas — Done-for-you websites</title>
+<meta name="description" content="Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer>
+(function () {
+  "use strict";
+
+  var I18N = {
+    en: {
+      title: "Wellyson Seixas — Done-for-you websites",
+      metaDescription: "Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.",
+      navWork: "Work",
+      navProcess: "Process",
+      navContact: "Contact",
+      bookCall: "Book a call",
+      whatsapp: "WhatsApp",
+      eyebrow: "Done-for-you websites",
+      heroTitle: "I build websites that turn visitors into leads.",
+      heroSub: "Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.",
+      scrollCue: "See my work ↓",
+      tagOnline: "online course",
+      tagTrading: "trading course",
+      tagNail: "nail course",
+      menuOpen: "Open menu",
+      menuClose: "Close menu",
+      primaryNav: "Primary",
+      languageLabel: "Language",
+      logoAlt: "Wellyson Seixas"
+    },
+    pt: {
+      title: "Wellyson Seixas — Sites feitos para você",
+      metaDescription: "Design, texto e publicação, tudo por minha conta. Seu site no ar em 7 dias, feito do zero, sem template.",
+      navWork: "Trabalhos",
+      navProcess: "Processo",
+      navContact: "Contato",
+      bookCall: "Agendar chamada",
+      whatsapp: "WhatsApp",
+      eyebrow: "Sites feitos para você",
+      heroTitle: "Eu crio sites que transformam visitantes em clientes.",
+      heroSub: "Design, texto e publicação, tudo por minha conta. Seu site no ar em 7 dias, feito do zero, sem template.",
+      scrollCue: "Ver meus trabalhos ↓",
+      tagOnline: "curso online",
+      tagTrading: "curso de trading",
+      tagNail: "curso de unhas",
+      menuOpen: "Abrir menu",
+      menuClose: "Fechar menu",
+      primaryNav: "Principal",
+      languageLabel: "Idioma",
+      logoAlt: "Wellyson Seixas"
+    }
+  };
+
+  var currentLang = "en";
+  try {
+    if (window.localStorage && window.localStorage.getItem("wellyson-lang") === "pt") {
+      currentLang = "pt";
+    }
+  } catch (e) { /* storage unavailable */ }
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function applyLanguage(lang) {
+    currentLang = I18N[lang] ? lang : "en";
+    var dict = I18N[currentLang];
+    document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
+    document.title = dict.title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) { meta.setAttribute("content", dict.metaDescription); }
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) { el.textContent = dict[key]; }
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (dict[key] !== undefined) { el.setAttribute("aria-label", dict[key]); }
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-alt");
+      if (dict[key] !== undefined) { el.setAttribute("alt", dict[key]); }
+    });
+
+    var enBtn = document.getElementById("langEn");
+    var ptBtn = document.getElementById("langPt");
+    if (enBtn) {
+      enBtn.classList.toggle("is-active", currentLang === "en");
+      enBtn.setAttribute("aria-pressed", String(currentLang === "en"));
+    }
+    if (ptBtn) {
+      ptBtn.classList.toggle("is-active", currentLang === "pt");
+      ptBtn.setAttribute("aria-pressed", String(currentLang === "pt"));
+    }
+
+    var menuBtn = document.getElementById("menuButton");
+    if (menuBtn) {
+      var open = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-label", open ? dict.menuClose : dict.menuOpen);
+    }
+
+    try {
+      if (window.localStorage) { window.localStorage.setItem("wellyson-lang", currentLang); }
+    } catch (e) { /* storage unavailable */ }
+
+    window.requestAnimationFrame(function () { moveHighlightToActive(); });
+  }
+
+  /* ---------- Language switch ---------- */
+  var langEn = document.getElementById("langEn");
+  var langPt = document.getElementById("langPt");
+  if (langEn) { langEn.addEventListener("click", function () { applyLanguage("en"); }); }
+  if (langPt) { langPt.addEventListener("click", function () { applyLanguage("pt"); }); }
+
+  /* ---------- Nav pill highlight (slides to active section) ---------- */
+  var nav = document.getElementById("mainNav");
+  var highlight = document.getElementById("navHighlight");
+  var navLinks = nav ? Array.prototype.slice.call(nav.querySelectorAll(".nav-link")) : [];
+
+  function moveHighlightTo(link) {
+    if (!highlight || !link) { return; }
+    if (!link.offsetWidth) { return; }
+    highlight.style.width = link.offsetWidth + "px";
+    highlight.style.transform = "translateX(" + (link.offsetLeft - 4) + "px)";
+    highlight.style.opacity = "1";
+  }
+  function moveHighlightToActive() {
+    var active = nav ? nav.querySelector(".nav-link.is-active") : null;
+    moveHighlightTo(active || navLinks[0]);
+  }
+  function setActiveLink(link) {
+    if (!link) { return; }
+    navLinks.forEach(function (l) {
+      var on = l === link;
+      l.classList.toggle("is-active", on);
+      if (on) { l.setAttribute("aria-current", "true"); } else { l.removeAttribute("aria-current"); }
+    });
+    document.querySelectorAll(".mobile-menu-link").forEach(function (l) {
+      l.classList.toggle("is-active", l.getAttribute("href") === link.getAttribute("href"));
+    });
+    moveHighlightTo(link);
+  }
+
+  navLinks.forEach(function (link) {
+    link.addEventListener("click", function () { setActiveLink(link); });
+  });
+
+  /* Scrollspy: highlight slides to whichever section is in view. */
+  var spySections = ["work", "process", "contact"]
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  if (spySections.length && "IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          var link = navLinks.filter(function (l) { return l.getAttribute("href") === "#" + id; })[0];
+          setActiveLink(link);
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+    spySections.forEach(function (s) { spy.observe(s); });
+  }
+
+  window.addEventListener("resize", moveHighlightToActive);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(moveHighlightToActive);
+  }
+  window.addEventListener("load", moveHighlightToActive);
+
+  /* ---------- Mobile menu ---------- */
+  var menuButton = document.getElementById("menuButton");
+  var mobileMenu = document.getElementById("mobileMenu");
+
+  function setMenuOpen(open) {
+    if (!menuButton || !mobileMenu) { return; }
+    menuButton.classList.toggle("is-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? I18N[currentLang].menuClose : I18N[currentLang].menuOpen);
+    mobileMenu.classList.toggle("is-open", open);
+    mobileMenu.setAttribute("aria-hidden", String(!open));
+    document.body.classList.toggle("menu-open", open);
+    if (open) {
+      var first = mobileMenu.querySelector(".mobile-menu-link");
+      if (first) { window.setTimeout(function () { first.focus(); }, 60); }
+    }
+  }
+  if (menuButton) {
+    menuButton.addEventListener("click", function () {
+      setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+    });
+  }
+  document.querySelectorAll(".mobile-menu-link").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var href = link.getAttribute("href");
+      var target = navLinks.filter(function (l) { return l.getAttribute("href") === href; })[0];
+      setActiveLink(target);
+      setMenuOpen(false);
+      if (target) { moveHighlightToActive(); }
+      e.preventDefault();
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth >= 900 && menuButton && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
+    }
+  });
+
+  /* ---------- Orbit: cards circle the headline, kept upright ---------- */
+  var orbit = document.getElementById("orbit");
+  var headline = document.getElementById("heroTitle");
+  var hero = document.getElementById("hero");
+  var orbitCards = orbit ? Array.prototype.slice.call(orbit.querySelectorAll("[data-orbit-card]")) : [];
+  var LAP_MS = 50000; /* 50 seconds per lap */
+  var orbitPaused = false;
+  var orbitAngle = Math.PI * 0.95; /* first card starts at the left of the headline */
+  var lastTime = null;
+
+  function positionOrbitCards() {
+    if (!orbit || !headline || !hero || !orbitCards.length) { return; }
+    if (window.getComputedStyle(orbit).display === "none") { return; }
+    var heroRect = hero.getBoundingClientRect();
+    var headRect = headline.getBoundingClientRect();
+    var cx = headRect.left - heroRect.left + headRect.width / 2;
+    var cy = headRect.top - heroRect.top + headRect.height / 2;
+
+    var maxHalfW = 0;
+    var maxHalfH = 0;
+    orbitCards.forEach(function (card) {
+      maxHalfW = Math.max(maxHalfW, card.offsetWidth / 2);
+      maxHalfH = Math.max(maxHalfH, card.offsetHeight / 2);
+    });
+    if (!maxHalfW) { return; }
+
+    /* Ellipse radii, pulled in close around the headline. */
+    var rxNeeded = headRect.width / 2 + maxHalfW + 26;
+    var rxMax = heroRect.width / 2 - maxHalfW - 10;
+    var rx = Math.max(120, Math.min(rxNeeded, rxMax));
+    var ry = headRect.height / 2 + maxHalfH + 32;
+
+    /* Text blocks a card must never sit on: eyebrow, headline, sub, buttons. */
+    var protectedRects = [".eyebrow", ".hero-sub", ".hero-actions"].reduce(function (acc, sel) {
+      var el = hero.querySelector(sel);
+      if (el) {
+        var r = el.getBoundingClientRect();
+        acc.push({ l: r.left - heroRect.left, t: r.top - heroRect.top, r: r.right - heroRect.left, b: r.bottom - heroRect.top });
+      }
+      return acc;
+    }, [{ l: headRect.left - heroRect.left, t: headRect.top - heroRect.top, r: headRect.right - heroRect.left, b: headRect.bottom - heroRect.top }]);
+
+    orbitCards.forEach(function (card, i) {
+      var a = orbitAngle + i * (Math.PI * 2 / orbitCards.length);
+      var x = cx + rx * Math.cos(a);
+      var y = cy + ry * Math.sin(a);
+      var halfW = card.offsetWidth / 2;
+      var halfH = card.offsetHeight / 2;
+      /* Push the card out of any text block it would overlap, along the
+         shortest exit, then keep it inside the hero. */
+      for (var iter = 0; iter < 4; iter++) {
+        var moved = false;
+        protectedRects.forEach(function (rc) {
+          var pushLeft = (x + halfW) - rc.l;
+          var pushRight = rc.r - (x - halfW);
+          var pushUp = (y + halfH) - rc.t;
+          var pushDown = rc.b - (y - halfH);
+          if (pushLeft > 0 && pushRight > 0 && pushUp > 0 && pushDown > 0) {
+            moved = true;
+            var min = Math.min(pushLeft, pushRight, pushUp, pushDown);
+            if (min === pushLeft) { x -= pushLeft + 6; }
+            else if (min === pushRight) { x += pushRight + 6; }
+            else if (min === pushUp) { y -= pushUp + 6; }
+            else { y += pushDown + 6; }
+          }
+        });
+        if (!moved) { break; }
+      }
+      x = Math.max(halfW + 10, Math.min(heroRect.width - halfW - 10, x));
+      y = Math.max(halfH + 10, Math.min(heroRect.height - halfH - 10, y));
+      card.style.left = "0px";
+      card.style.top = "0px";
+      /* translate only — no rotation, so every card stays upright */
+      card.style.transform = "translate(-50%, -50%) translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px)";
+    });
+  }
+
+  function orbitFrame(timestamp) {
+    if (lastTime === null) { lastTime = timestamp; }
+    var delta = timestamp - lastTime;
+    lastTime = timestamp;
+    if (!orbitPaused && !reducedMotion.matches) {
+      orbitAngle += (delta / LAP_MS) * Math.PI * 2;
+    }
+    positionOrbitCards();
+    if (!reducedMotion.matches) {
+      window.requestAnimationFrame(orbitFrame);
+    }
+  }
+
+  orbitCards.forEach(function (card) {
+    card.addEventListener("pointerenter", function () { orbitPaused = true; });
+    card.addEventListener("pointerleave", function () { orbitPaused = false; });
+    card.addEventListener("focusin", function () { orbitPaused = true; });
+    card.addEventListener("focusout", function () { orbitPaused = false; });
+  });
+
+  function startOrbit() {
+    lastTime = null;
+    positionOrbitCards();
+    if (!reducedMotion.matches) {
+      window.requestAnimationFrame(orbitFrame);
+    }
+  }
+  if (typeof reducedMotion.addEventListener === "function") {
+    reducedMotion.addEventListener("change", function () {
+      lastTime = null;
+      positionOrbitCards();
+      if (!reducedMotion.matches) { window.requestAnimationFrame(orbitFrame); }
+    });
+  }
+  window.addEventListener("resize", positionOrbitCards);
+  window.addEventListener("load", function () { positionOrbitCards(); moveHighlightToActive(); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(positionOrbitCards);
+  }
+
+  /* ---------- Init ---------- */
+  applyLanguage(currentLang);
+  setActiveLink(navLinks[0]);
+  startOrbit();
+})();
+</script>
+<style>
+  :root {
+    --bg: #0A0908;
+    --cream: #F2ECE1;
+    --crimson: #C8142B;
+    --cream-80: rgba(242, 236, 225, 0.82);
+    --cream-65: rgba(242, 236, 225, 0.65);
+    --cream-40: rgba(242, 236, 225, 0.4);
+    --cream-18: rgba(242, 236, 225, 0.18);
+    --cream-12: rgba(242, 236, 225, 0.12);
+    --cream-08: rgba(242, 236, 225, 0.08);
+    --dark: #0A0908;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  body.menu-open { overflow: hidden; }
+
+  ::selection { background: var(--crimson); color: var(--cream); }
+
+  a { color: inherit; }
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+  }
+
+  /* ================= Header ================= */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 32px;
+    background: transparent;
+  }
+
+  .logo-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    flex: none;
+    text-decoration: none;
+  }
+  .logo-link img {
+    display: block;
+    height: 30px;
+    width: auto;
+  }
+
+  .nav-wrap {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 50%;
+    margin-top: -26px;
+  }
+
+  .main-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--cream-18);
+    background: rgba(10, 9, 8, 0.42);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .nav-highlight {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    height: 44px;
+    width: 82px;
+    border-radius: 999px;
+    background: var(--cream);
+    opacity: 1;
+    transition: transform 0.55s var(--ease), width 0.55s var(--ease), opacity 0.3s ease;
+    will-change: transform, width;
+  }
+  .nav-link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--cream-80);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.35s ease;
+  }
+  .nav-link:hover { color: var(--cream); }
+  .nav-link.is-active { color: var(--dark); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+    flex: none;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cream-65);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
+  .lang-btn:hover { color: var(--cream); }
+  .lang-btn.is-active {
+    color: var(--cream);
+    background: var(--cream-12);
+    box-shadow: inset 0 -2px 0 var(--crimson);
+  }
+  .lang-sep { color: var(--cream-40); font-size: 16px; line-height: 1; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease);
+  }
+  .btn-cream {
+    background: var(--cream);
+    color: var(--dark);
+    border: 1px solid var(--cream);
+  }
+  .btn-cream:hover { background: #fffaf0; border-color: #fffaf0; }
+  .btn-ghost {
+    background: rgba(10, 9, 8, 0.38);
+    color: var(--cream);
+    border: 1px solid var(--cream-40);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover { border-color: var(--cream); background: rgba(10, 9, 8, 0.55); }
+  .btn:active { transform: translateY(1px); }
+
+  .header-book { min-height: 44px; padding: 0 20px; }
+
+  .menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--cream-18);
+    border-radius: 999px;
+    background: rgba(10, 9, 8, 0.42);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    flex: none;
+  }
+  .menu-button-lines {
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 14px;
+  }
+  .menu-button-lines::before,
+  .menu-button-lines::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cream);
+    transition: transform 0.45s var(--ease), top 0.45s var(--ease);
+  }
+  .menu-button-lines::before { top: 1px; }
+  .menu-button-lines::after { top: 11px; }
+  .menu-button.is-open .menu-button-lines::before { top: 6px; transform: rotate(45deg); }
+  .menu-button.is-open .menu-button-lines::after { top: 6px; transform: rotate(-45deg); }
+
+  /* ================= Mobile menu ================= */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 96px 32px 48px;
+    background:
+      radial-gradient(ellipse 80% 55% at 85% 15%, rgba(200, 20, 43, 0.16), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 15% 85%, rgba(255, 170, 80, 0.1), transparent 60%),
+      var(--bg);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+  }
+  .mobile-menu.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.45s ease;
+  }
+  .mobile-menu-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 16px;
+    min-height: 44px;
+    padding: 6px 0;
+    font-family: var(--serif);
+    font-size: clamp(48px, 13vw, 76px);
+    line-height: 1.08;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), color 0.3s ease;
+    transition-delay: 0s, 0s, 0s;
+  }
+  .mobile-menu-link .menu-index {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--crimson);
+    letter-spacing: 0.08em;
+  }
+  .mobile-menu.is-open .mobile-menu-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s;
+  }
+  .mobile-menu-link:hover { color: var(--cream-80); }
+  .mobile-menu-book { margin-top: 34px; min-height: 52px; padding: 0 28px; }
+
+  /* ================= Hero ================= */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 62% 48% at 50% 36%, rgba(10, 9, 8, 0.34), rgba(10, 9, 8, 0.66) 72%, rgba(10, 9, 8, 0.82) 100%),
+      radial-gradient(ellipse 42% 34% at 84% 68%, rgba(255, 166, 66, 0.1), transparent 70%),
+      linear-gradient(180deg, rgba(10, 9, 8, 0.78) 0%, rgba(10, 9, 8, 0.42) 30%, rgba(10, 9, 8, 0.5) 58%, rgba(10, 9, 8, 0.94) 100%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(104px, 15vh, 156px) 32px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    pointer-events: none;
+  }
+  .hero-inner a,
+  .hero-inner .orbit-card { pointer-events: auto; }
+
+  /* Masked line reveals: eyebrow / h1 / sub, staggered 80ms */
+  .reveal-mask {
+    display: block;
+    overflow: hidden;
+    margin: 0;
+  }
+  .reveal-inner {
+    display: block;
+    transform: translateY(115%);
+    animation: masked-rise 800ms cubic-bezier(.16, 1, .3, 1) forwards;
+    will-change: transform;
+  }
+  .eyebrow .reveal-inner { animation-delay: 0ms; }
+  .hero-title .reveal-inner { animation-delay: 80ms; }
+  .hero-sub .reveal-inner { animation-delay: 160ms; }
+
+  @keyframes masked-rise {
+    from { transform: translateY(115%); }
+    to { transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--cream-80);
+    margin-bottom: 26px;
+  }
+  .eyebrow .reveal-inner::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+  .eyebrow .reveal-inner::after {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-left: 14px;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 7vw, 104px);
+    line-height: 1.04;
+    letter-spacing: -0.005em;
+    color: var(--cream);
+    max-width: 920px;
+    margin: 0 auto 28px;
+    text-wrap: balance;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    line-height: 1.62;
+    color: var(--cream-80);
+    max-width: 620px;
+    margin: 0 auto 36px;
+    text-wrap: balance;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fade-up 800ms cubic-bezier(.16, 1, .3, 1) 340ms forwards;
+  }
+  .hero-actions .btn { min-height: 52px; padding: 0 28px; }
+  @keyframes fade-up {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-cue-wrap {
+    margin-top: auto;
+    padding-top: 40px;
+    opacity: 0;
+    animation: cue-in 800ms cubic-bezier(.16, 1, .3, 1) 560ms forwards;
+  }
+  @keyframes cue-in { to { opacity: 1; } }
+  .scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--cream-65);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .scroll-cue:hover { color: var(--cream); }
+  .scroll-cue .cue-arrow {
+    display: inline-block;
+    animation: cue-drift 2.4s ease-in-out 560ms infinite;
+  }
+  @keyframes cue-drift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* ================= Orbit (desktop) ================= */
+  .orbit {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    animation: orbit-in 900ms ease 500ms forwards;
+  }
+  @keyframes orbit-in { to { opacity: 1; } }
+
+  .orbit-card {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    min-height: 44px;
+    padding: 10px 14px 11px;
+    border-radius: 14px;
+    border: 1px solid var(--cream-18);
+    background: rgba(10, 9, 8, 0.58);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    color: var(--cream);
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    will-change: transform;
+  }
+  .orbit-card::before {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--crimson);
+    margin-bottom: 5px;
+  }
+  .orbit-card:hover,
+  .orbit-card:focus-visible {
+    border-color: rgba(242, 236, 225, 0.55);
+    background: rgba(10, 9, 8, 0.78);
+  }
+  .orbit-card-name {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .orbit-card-tag {
+    display: block;
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--cream-65);
+    white-space: nowrap;
+  }
+  .orbit-card--1 { left: 11%; top: 33%; }
+  .orbit-card--2 { left: 72%; top: 13%; }
+  .orbit-card--3 { left: 78%; top: 52%; }
+
+  /* ================= Orbit strip (mobile) ================= */
+  .orbit-strip {
+    display: none;
+    width: 100%;
+    max-width: 100vw;
+    overflow: hidden;
+    margin: 0 0 24px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .strip-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    padding: 2px 6px;
+    animation: strip-scroll 38s linear infinite;
+  }
+  .orbit-strip:hover .strip-track,
+  .orbit-strip:focus-within .strip-track { animation-play-state: paused; }
+  @keyframes strip-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .strip-track .orbit-card {
+    position: static;
+    transform: none;
+    flex: none;
+  }
+
+  /* ================= Hero ready line ================= */
+  .hero-ready {
+    background: var(--bg);
+    color: var(--cream);
+    text-align: center;
+    padding: 26px 24px 30px;
+    border-top: 1px solid var(--cream-12);
+  }
+  .hero-ready::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 1px;
+    background: var(--cream);
+    opacity: 0.55;
+    margin: 0 auto 14px;
+  }
+  .hero-ready p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+  }
+
+  /* ================= Responsive ================= */
+  @media (max-width: 899px) {
+    .site-header { padding: 12px 18px; }
+    .nav-wrap { display: none; }
+    .menu-button { display: inline-flex; }
+    .header-actions { gap: 8px; }
+    .header-book { padding: 0 16px; }
+
+    .orbit { display: none; }
+    .orbit-strip {
+      display: block;
+      padding-inline: 20px;
+      margin-inline: auto;
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .strip-track {
+      animation: none;
+      width: 100%;
+      justify-content: center;
+    }
+    .strip-track .orbit-card {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 10px 10px 11px;
+    }
+    .strip-track .orbit-card[aria-hidden="true"] { display: none; }
+    .orbit-strip .orbit-card-name,
+    .orbit-strip .orbit-card-tag { white-space: normal; }
+
+    .hero-inner { padding: 100px 20px 20px; }
+    .eyebrow { margin-bottom: 20px; }
+    .hero-title {
+      max-width: 350px;
+      margin-bottom: 22px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      max-width: 340px;
+      margin-bottom: 26px;
+    }
+    .hero-actions .btn { padding: 0 22px; }
+    .scroll-cue-wrap { padding-top: 26px; }
+  }
+
+  @media (max-width: 430px) {
+    .site-header { padding-inline: 14px; gap: 8px; }
+    .header-actions { gap: 6px; }
+    .header-book { padding: 0 14px; }
+    .lang-btn { min-width: 44px; padding: 0 4px; }
+  }
+
+  /* ================= Reduced motion ================= */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal-inner,
+    .hero-actions,
+    .scroll-cue-wrap,
+    .orbit {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .hero-actions { transform: none !important; }
+    .strip-track { animation: none !important; }
+    .scroll-cue .cue-arrow { animation: none !important; }
+    .mobile-menu-link { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <a class="logo-link" href="#top" aria-label="Wellyson Seixas">
+    <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-logo.webp" alt="Wellyson Seixas" data-i18n-alt="logoAlt" width="176" height="101">
+  </a>
+
+  <div class="nav-wrap">
+    <nav class="main-nav" id="mainNav" aria-label="Primary" data-i18n-aria="primaryNav">
+      <span class="nav-highlight" id="navHighlight" aria-hidden="true"></span>
+      <a class="nav-link is-active" href="#work" aria-current="true" data-i18n="navWork">Work</a>
+      <a class="nav-link" href="#process" data-i18n="navProcess">Process</a>
+      <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+  </div>
+
+  <div class="header-actions">
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="languageLabel">
+      <button type="button" class="lang-btn is-active" id="langEn" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" id="langPt" aria-pressed="false">PT</button>
+    </div>
+    <a class="btn btn-cream header-book" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
+    <button type="button" class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="menuOpen">
+      <span class="menu-button-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav aria-label="Primary" data-i18n-aria="primaryNav">
+    <a class="mobile-menu-link" href="#work" style="--i:0"><span class="menu-index" aria-hidden="true">01</span><span data-i18n="navWork">Work</span></a>
+    <a class="mobile-menu-link" href="#process" style="--i:1"><span class="menu-index" aria-hidden="true">02</span><span data-i18n="navProcess">Process</span></a>
+    <a class="mobile-menu-link" href="#contact" style="--i:2"><span class="menu-index" aria-hidden="true">03</span><span data-i18n="navContact">Contact</span></a>
+  </nav>
+  <a class="btn btn-cream mobile-menu-book" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
+</div>
+
+<main>
+  <section class="hero" id="hero" aria-label="Wellyson Seixas">
+    <picture class="hero-media">
+      <source media="(max-width: 899px)" srcset="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-hero-portrait.webp">
+      <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-hero-landscape.webp" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="orbit" id="orbit" aria-label="Selected work">
+      <article class="orbit-card orbit-card--1" data-orbit-card tabindex="0">
+        <span class="orbit-card-name">English Together</span>
+        <span class="orbit-card-tag" data-i18n="tagOnline">online course</span>
+      </article>
+      <article class="orbit-card orbit-card--2" data-orbit-card tabindex="0">
+        <span class="orbit-card-name">Skilled FX</span>
+        <span class="orbit-card-tag" data-i18n="tagTrading">trading course</span>
+      </article>
+      <article class="orbit-card orbit-card--3" data-orbit-card tabindex="0">
+        <span class="orbit-card-name">Thais Teles</span>
+        <span class="orbit-card-tag" data-i18n="tagNail">nail course</span>
+      </article>
+    </div>
+
+    <div class="hero-inner">
+      <p class="eyebrow reveal-mask"><span class="reveal-inner" data-i18n="eyebrow">Done-for-you websites</span></p>
+
+      <h1 class="hero-title reveal-mask" id="heroTitle"><span class="reveal-inner" id="heroTitleText" data-i18n="heroTitle">I build websites that turn visitors into leads.</span></h1>
+
+      <p class="hero-sub reveal-mask"><span class="reveal-inner" data-i18n="heroSub">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</span></p>
+
+      <div class="orbit-strip" aria-label="Selected work">
+        <div class="strip-track">
+          <article class="orbit-card">
+            <span class="orbit-card-name">English Together</span>
+            <span class="orbit-card-tag" data-i18n="tagOnline">online course</span>
+          </article>
+          <article class="orbit-card">
+            <span class="orbit-card-name">Skilled FX</span>
+            <span class="orbit-card-tag" data-i18n="tagTrading">trading course</span>
+          </article>
+          <article class="orbit-card">
+            <span class="orbit-card-name">Thais Teles</span>
+            <span class="orbit-card-tag" data-i18n="tagNail">nail course</span>
+          </article>
+          <article class="orbit-card" aria-hidden="true">
+            <span class="orbit-card-name">English Together</span>
+            <span class="orbit-card-tag" data-i18n="tagOnline">online course</span>
+          </article>
+          <article class="orbit-card" aria-hidden="true">
+            <span class="orbit-card-name">Skilled FX</span>
+            <span class="orbit-card-tag" data-i18n="tagTrading">trading course</span>
+          </article>
+          <article class="orbit-card" aria-hidden="true">
+            <span class="orbit-card-name">Thais Teles</span>
+            <span class="orbit-card-tag" data-i18n="tagNail">nail course</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
+        <a class="btn btn-ghost" href="https://wa.me/5547992130613" target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp</a>
+      </div>
+
+      <div class="scroll-cue-wrap">
+        <a class="scroll-cue" href="#work"><span data-i18n="scrollCue">See my work ↓</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="hero-ready"><p>hero ready</p></footer>
+</body>
+</html>

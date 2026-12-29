@@ -126,7 +126,7 @@
     if (!highlight || !link) { return; }
     if (!link.offsetWidth) { return; }
     highlight.style.width = link.offsetWidth + "px";
-    highlight.style.transform = "translateX(" + link.offsetLeft + "px)";
+    highlight.style.transform = "translateX(" + (link.offsetLeft - 4) + "px)";
     highlight.style.opacity = "1";
   }
   function moveHighlightToActive() {
@@ -243,17 +243,50 @@
     });
     if (!maxHalfW) { return; }
 
-    /* Ellipse radii: wide enough that a card at the side clears the headline,
-       tall enough that a card at the top/bottom clears it too. */
-    var rxNeeded = headRect.width / 2 + maxHalfW + 34;
+    /* Ellipse radii, pulled in close around the headline. */
+    var rxNeeded = headRect.width / 2 + maxHalfW + 26;
     var rxMax = heroRect.width / 2 - maxHalfW - 10;
     var rx = Math.max(120, Math.min(rxNeeded, rxMax));
-    var ry = headRect.height / 2 + maxHalfH + 58;
+    var ry = headRect.height / 2 + maxHalfH + 32;
+
+    /* Text blocks a card must never sit on: eyebrow, headline, sub, buttons. */
+    var protectedRects = [".eyebrow", ".hero-sub", ".hero-actions"].reduce(function (acc, sel) {
+      var el = hero.querySelector(sel);
+      if (el) {
+        var r = el.getBoundingClientRect();
+        acc.push({ l: r.left - heroRect.left, t: r.top - heroRect.top, r: r.right - heroRect.left, b: r.bottom - heroRect.top });
+      }
+      return acc;
+    }, [{ l: headRect.left - heroRect.left, t: headRect.top - heroRect.top, r: headRect.right - heroRect.left, b: headRect.bottom - heroRect.top }]);
 
     orbitCards.forEach(function (card, i) {
       var a = orbitAngle + i * (Math.PI * 2 / orbitCards.length);
       var x = cx + rx * Math.cos(a);
       var y = cy + ry * Math.sin(a);
+      var halfW = card.offsetWidth / 2;
+      var halfH = card.offsetHeight / 2;
+      /* Push the card out of any text block it would overlap, along the
+         shortest exit, then keep it inside the hero. */
+      for (var iter = 0; iter < 4; iter++) {
+        var moved = false;
+        protectedRects.forEach(function (rc) {
+          var pushLeft = (x + halfW) - rc.l;
+          var pushRight = rc.r - (x - halfW);
+          var pushUp = (y + halfH) - rc.t;
+          var pushDown = rc.b - (y - halfH);
+          if (pushLeft > 0 && pushRight > 0 && pushUp > 0 && pushDown > 0) {
+            moved = true;
+            var min = Math.min(pushLeft, pushRight, pushUp, pushDown);
+            if (min === pushLeft) { x -= pushLeft + 6; }
+            else if (min === pushRight) { x += pushRight + 6; }
+            else if (min === pushUp) { y -= pushUp + 6; }
+            else { y += pushDown + 6; }
+          }
+        });
+        if (!moved) { break; }
+      }
+      x = Math.max(halfW + 10, Math.min(heroRect.width - halfW - 10, x));
+      y = Math.max(halfH + 10, Math.min(heroRect.height - halfH - 10, y));
       card.style.left = "0px";
       card.style.top = "0px";
       /* translate only — no rotation, so every card stays upright */
@@ -407,12 +440,12 @@
   .nav-highlight {
     position: absolute;
     top: 4px;
-    left: 0;
+    left: 4px;
     height: 44px;
-    width: 72px;
+    width: 82px;
     border-radius: 999px;
     background: var(--cream);
-    opacity: 0;
+    opacity: 1;
     transition: transform 0.55s var(--ease), width 0.55s var(--ease), opacity 0.3s ease;
     will-change: transform, width;
   }
@@ -789,7 +822,7 @@
     top: 40%;
     transform: translate(-50%, -50%);
     min-height: 44px;
-    padding: 12px 16px 13px;
+    padding: 10px 14px 11px;
     border-radius: 14px;
     border: 1px solid var(--cream-18);
     background: rgba(10, 9, 8, 0.58);
@@ -804,11 +837,11 @@
   .orbit-card::before {
     content: "";
     display: block;
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--crimson);
-    margin-bottom: 7px;
+    margin-bottom: 5px;
   }
   .orbit-card:hover,
   .orbit-card:focus-visible {
@@ -832,9 +865,9 @@
     color: var(--cream-65);
     white-space: nowrap;
   }
-  .orbit-card--1 { left: 16%; top: 40%; }
-  .orbit-card--2 { left: 63%; top: 20%; }
-  .orbit-card--3 { left: 79%; top: 54%; }
+  .orbit-card--1 { left: 11%; top: 33%; }
+  .orbit-card--2 { left: 72%; top: 13%; }
+  .orbit-card--3 { left: 78%; top: 52%; }
 
   /* ================= Orbit strip (mobile) ================= */
   .orbit-strip {
@@ -899,7 +932,27 @@
     .header-book { padding: 0 16px; }
 
     .orbit { display: none; }
-    .orbit-strip { display: block; }
+    .orbit-strip {
+      display: block;
+      padding-inline: 20px;
+      margin-inline: auto;
+      overflow: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .strip-track {
+      animation: none;
+      width: 100%;
+      justify-content: center;
+    }
+    .strip-track .orbit-card {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 10px 10px 11px;
+    }
+    .strip-track .orbit-card[aria-hidden="true"] { display: none; }
+    .orbit-strip .orbit-card-name,
+    .orbit-strip .orbit-card-tag { white-space: normal; }
 
     .hero-inner { padding: 100px 20px 20px; }
     .eyebrow { margin-bottom: 20px; }
