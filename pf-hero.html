@@ -93,6 +93,9 @@ h1,h2,h3,p,figure{margin:0}
     linear-gradient(90deg,rgba(11,7,8,.97) 0%,rgba(11,7,8,.9) 34%,rgba(11,7,8,.58) 62%,rgba(11,7,8,.5) 100%),
     linear-gradient(180deg,rgba(11,7,8,.82) 0%,rgba(11,7,8,.18) 28%,rgba(11,7,8,.5) 66%,rgba(11,7,8,.96) 100%);
 }
+/* the hero melts into the ink below: the floor grid and halo fade out over the last ~170px, copy and cards stay above it */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(130px,17vh,190px);z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,7,8,0) 0%,rgba(11,7,8,.34) 36%,rgba(11,7,8,.78) 72%,var(--ink) 100%)}
 /* the neon floor: rotated grid plane, lines fade toward the horizon, background-position drifts slowly */
 .floor-wrap{position:absolute;left:0;right:0;bottom:0;height:56%;z-index:-2;overflow:hidden;pointer-events:none;
   perspective:460px;perspective-origin:50% 0%;-webkit-mask-image:none}
@@ -131,10 +134,25 @@ html[lang="en"] .lang-pt{display:none !important}
 html[lang="pt-BR"] .lang-en{display:none !important}
 .hero__title .row{display:block;overflow:hidden;padding:0 .07em .035em 0;margin-bottom:-.035em}
 .hero__title .row--m{display:none}
-.hero__title .row > span{display:inline-block;white-space:nowrap;will-change:transform;transform:translateY(112%);
-  transition:transform 1.05s var(--ease) var(--d,0s)}
-.hero__title.is-in .row > span{transform:none}
+.hero__title .row > span{display:inline-block;white-space:nowrap}
+/* every word sits in its own overflow-hidden mask and rises from below, one short beat after the next */
+.hero__title .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .015em .09em;margin:0 -.015em -.09em}
+.hero__title .wi{display:inline-block;transform:translateY(118%);will-change:transform;
+  transition:transform 1.05s var(--ease) var(--wd,0s)}
+.hero__title.is-in .wi{transform:none}
 .hero__title .hl{color:var(--red);text-shadow:0 0 46px rgba(227,6,19,.55),0 0 110px rgba(227,6,19,.3)}
+/* the red words are painted from a gradient so one slow highlight can sweep across them once */
+.hero__title .hl .wm{padding-right:.07em;margin-right:-.07em}
+.hero__title .hl .wi{text-shadow:none;color:transparent;-webkit-text-fill-color:transparent;
+  background-image:linear-gradient(180deg,#E30613 0%,#EF1B27 100%),linear-gradient(105deg,rgba(255,255,255,0) 36%,rgba(255,236,230,.94) 50%,rgba(255,255,255,0) 64%);
+  background-size:100% 100%,240% 100%;background-position:0 0,0% 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 22px rgba(227,6,19,.5)) drop-shadow(0 0 48px rgba(227,6,19,.24))}
+.hero__title.is-in .hl .wi{animation:hlSheen 1.5s var(--ease) var(--sh,1.6s) 1 both}
+@keyframes hlSheen{0%{background-position:0 0,100% 0}100%{background-position:0 0,0% 0}}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero__title .hl .wi{color:var(--red);-webkit-text-fill-color:var(--red);background-image:none;animation:none}
+}
 .hero__sub{max-width:34rem;font-size:clamp(15px,1.16vw,18px);line-height:1.62;color:var(--cream-70)}
 .hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:clamp(24px,3.4vh,38px)}
 
@@ -178,8 +196,11 @@ html[lang="pt-BR"] .lang-en{display:none !important}
 /* ---------- shared section language: generous air, tiny labels, calm fades ---------- */
 .sec{position:relative;padding:clamp(92px,12.5vw,196px) var(--pad)}
 .wrap{width:100%;max-width:var(--max);margin:0 auto}
-.rule{position:relative;height:1px;border:0;margin:0;background:linear-gradient(90deg,transparent 0%,rgba(227,6,19,.7) 16%,rgba(227,6,19,.7) 84%,transparent 100%);
-  box-shadow:0 0 16px rgba(227,6,19,.55),0 0 44px rgba(227,6,19,.24);opacity:.8}
+/* section seams: no line, no blur band — a 120–200px fade into ink with the red underglow dying out */
+.rule{position:relative;display:block;height:clamp(120px,13vw,180px);border:0;margin:0;overflow:hidden;background:var(--ink);box-shadow:none}
+.rule::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,8,0) 0%,rgba(11,7,8,.5) 42%,var(--ink) 100%)}
+.rule::after{content:"";position:absolute;left:6%;right:6%;top:2%;height:72%;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 46%,rgba(227,6,19,.3) 0%,rgba(227,6,19,.13) 46%,rgba(227,6,19,0) 78%)}
 .kicker{display:inline-flex;align-items:center;gap:14px;font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-50)}
 .kicker b{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.12em;color:var(--red);text-shadow:0 0 18px rgba(227,6,19,.65)}
 .kicker::after{content:"";width:44px;height:1px;background:rgba(227,6,19,.65);box-shadow:0 0 10px rgba(227,6,19,.7)}
@@ -283,12 +304,54 @@ section[id]{scroll-margin-top:56px}
 .contact{position:relative;overflow:hidden;padding-top:clamp(110px,14vw,210px);padding-bottom:clamp(100px,12vw,176px)}
 .contact::before{content:"";position:absolute;left:0;right:0;bottom:0;height:84%;pointer-events:none;
   background:radial-gradient(46% 58% at 28% 88%,rgba(227,6,19,.34) 0%,rgba(227,6,19,.16) 42%,rgba(227,6,19,0) 76%);filter:blur(28px)}
-.contact .wrap{position:relative}
+.contact .wrap{position:relative;z-index:1}
 .contact__title{font-size:clamp(32px,7.4vw,116px);margin-top:clamp(24px,3vw,44px)}
 .contact__title span{display:block}
 .contact__row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:clamp(26px,4vw,64px);margin-top:clamp(44px,5.6vw,84px)}
 .contact__lead{max-width:30rem}
 .contact__cta{display:flex;flex-wrap:wrap;gap:12px 14px}
+.contact::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(120px,11vw,170px);z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,7,8,0) 0%,rgba(11,7,8,.55) 48%,var(--ink) 100%)}
+
+/* film — the intro video sits right under the hero: full-width 16:9, no border, label above */
+.film{position:relative;background:var(--ink);padding:120px 0}
+.film__inner{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.film__label{display:flex;align-items:center;gap:14px;margin-bottom:clamp(20px,2.4vw,34px);
+  font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1;
+  font-size:clamp(20px,2.2vw,32px);color:var(--cream)}
+.film__label::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 18px rgba(227,6,19,.9);flex:none}
+.film__frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.film__frame video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.film__btn{position:absolute;left:clamp(12px,1.6vw,22px);bottom:clamp(16px,2vw,26px);z-index:2;display:inline-flex;align-items:center;justify-content:center;
+  width:48px;height:48px;border-radius:50%;background:rgba(11,7,8,.74);border:1px solid rgba(244,234,225,.3);color:var(--cream);
+  transition:background .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.film__btn:hover{background:var(--red);border-color:var(--red);transform:scale(1.05)}
+.film__btn svg{width:16px;height:16px;fill:currentColor}
+.film__btn .i-play{display:none}
+.film__btn.is-paused .i-pause{display:none}
+.film__btn.is-paused .i-play{display:block}
+.film__bar{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:2;background:rgba(244,234,225,.16);pointer-events:none}
+.film__bar i{display:block;width:100%;height:100%;background:var(--red);box-shadow:0 0 12px rgba(227,6,19,.85);transform:scaleX(0);transform-origin:0 50%}
+
+/* 07 — about me: copy left, black-and-white portrait right (above the copy on small screens) */
+.bio{background:var(--ink)}
+.bio__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);align-items:start;gap:clamp(32px,5vw,96px)}
+.bio__title{font-size:clamp(34px,6.3vw,98px);margin-top:clamp(22px,2.8vw,40px)}
+.bio__body{margin-top:clamp(26px,3.2vw,44px);max-width:38rem}
+.bio__body p{font-size:clamp(16px,1.3vw,20px);line-height:1.7;color:var(--cream-70)}
+.bio__body p:first-child{color:var(--cream)}
+.bio__body p + p{margin-top:1.05em}
+.bio__photo{justify-self:end;width:100%;max-width:290px;margin:0}
+.bio__photo img{width:100%;height:auto;aspect-ratio:290/412;object-fit:cover;object-position:50% 30%;
+  filter:grayscale(1) contrast(1.06);border:1px solid rgba(227,6,19,.8);box-shadow:0 24px 70px -30px rgba(227,6,19,.55);background:var(--ink-2)}
+
+/* fixed WhatsApp button: right edge, centred on desktop, bottom-right on phones, above everything except the header */
+.wa-float{position:fixed;right:clamp(16px,1.8vw,26px);top:50%;transform:translateY(-50%);z-index:40;
+  display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;
+  background:var(--red);color:#fff;box-shadow:0 12px 34px rgba(227,6,19,.45),0 0 0 1px rgba(227,6,19,.6),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .4s var(--ease),background .35s var(--ease),box-shadow .4s var(--ease)}
+.wa-float:hover{background:#f00a18;box-shadow:0 16px 44px rgba(227,6,19,.62),0 0 0 1px rgba(227,6,19,.75),inset 0 1px 0 rgba(255,255,255,.24)}
+.wa-float svg{width:30px;height:30px;fill:currentColor}
 
 /* footer */
 .site-foot{position:relative;background:var(--ink);padding:clamp(44px,5.4vw,80px) var(--pad) clamp(26px,2.6vw,38px)}
@@ -304,7 +367,7 @@ section[id]{scroll-margin-top:56px}
 .foot__mark{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--cream)}
 .foot__mark i{font-style:normal;color:var(--red);text-shadow:0 0 14px rgba(227,6,19,.8)}
 
-/* ---------- tablet & phone: the same page, tighter, hero stays one clear stack ---------- */
+/* ---------- tablet & phone: the same page, tighter, hero stays one clear column ---------- */
 @media (max-width:1100px) and (min-width:901px){
   .hero__title{font-size:clamp(48px,5.5vw,70px)}
   .shot:nth-child(1){width:74%}
@@ -346,6 +409,11 @@ section[id]{scroll-margin-top:56px}
   .people__grid{grid-template-columns:minmax(0,1fr);gap:28px}
   .people__notes{grid-template-columns:minmax(0,1fr);gap:26px}
   .foot__top{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
+  .site-foot{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+  .bio__grid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .bio__photo{order:-1;justify-self:start}
+  .wa-float{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;transform:none}
+  .wa-float:hover{transform:none}
   .hero__title .row--d{display:none}
   .hero__title .row--m{display:block}
 }
@@ -403,6 +471,10 @@ section[id]{scroll-margin-top:56px}
   .shot{opacity:1 !important;transform:rotate(var(--rot)) !important}
   .shot:hover,.shot:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.02) !important}
   .work-card,.work-card:nth-child(even){transform:none !important}
+  .hero__title .wi{transform:none !important;transition:none !important}
+  .hero__title .hl .wi{animation:none !important;background-position:0 0,0% 0 !important}
+  .film__btn{transition:none !important}
+  .wa-float{transition:none !important}
 }
 </style>
 </head>
@@ -465,18 +537,35 @@ section[id]{scroll-margin-top:56px}
 
       <div class="hero__cards" role="list" aria-label="Projetos em destaque" data-i18n-aria="aria.shots">
         <a class="shot" role="listitem" style="--d:.56s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/english-together-site/" target="_blank" rel="noopener">
-          <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" width="960" height="540" alt="Site conceito English Together" data-i18n-alt="s1.alt" decoding="async">
+          <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" width="960" height="540" alt="English Together demo site" data-i18n-alt="s1.alt" decoding="async">
           <figcaption><b data-i18n="s1.name">English Together</b><small data-i18n="s1.tag">Escola de inglês</small></figcaption>
         </a>
         <a class="shot" role="listitem" style="--d:.66s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/thais-teles-nail-course-demo/" target="_blank" rel="noopener">
-          <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" width="960" height="540" alt="Site conceito Thais Teles" data-i18n-alt="s2.alt" decoding="async">
+          <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" width="960" height="540" alt="Thais Teles demo site" data-i18n-alt="s2.alt" decoding="async">
           <figcaption><b data-i18n="s2.name">Thais Teles</b><small data-i18n="s2.tag">Curso de unhas</small></figcaption>
         </a>
         <a class="shot" role="listitem" style="--d:.76s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/mannequin-cafe-sample/" target="_blank" rel="noopener">
-          <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" width="960" height="540" alt="Site conceito Mannequin Café" data-i18n-alt="s3.alt" decoding="async">
+          <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" width="960" height="540" alt="Mannequin Café demo site" data-i18n-alt="s3.alt" decoding="async">
           <figcaption><b data-i18n="s3.name">Mannequin Café</b><small data-i18n="s3.tag">Cafeteria</small></figcaption>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO ============ -->
+  <section class="film" id="film" aria-labelledby="film-label">
+    <div class="film__inner">
+      <p class="film__label fade" id="film-label" data-i18n="film.label">See how it looks</p>
+    </div>
+    <div class="film__frame">
+      <video id="film-video" muted loop playsinline preload="metadata" aria-labelledby="film-label">
+        <source src="https://seixaswellyson-sudo.github.io/wellyson-websites/v13/intro-reviewed.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="film__btn is-paused" id="film-toggle" aria-label="Play video" aria-pressed="false">
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.1v11.8L14.2 8z"/></svg>
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.3 2h3.3v12H3.3zM9.4 2h3.3v12H9.4z"/></svg>
+      </button>
+      <div class="film__bar" aria-hidden="true"><i id="film-progress"></i></div>
     </div>
   </section>
 
@@ -548,8 +637,8 @@ section[id]{scroll-margin-top:56px}
         </div>
         <div class="fact fade" style="--d:.12s">
           <b><i>02</i></b>
-          <h3 data-i18n="facts.2.h">Sites conceito</h3>
-          <p data-i18n="facts.2.p">Seis projetos neste portfólio. Todos levam a etiqueta conceito.</p>
+          <h3 data-i18n="facts.2.h">Demo sites</h3>
+          <p data-i18n="facts.2.p">Six demo projects I designed and built to show how I work.</p>
         </div>
         <div class="fact fade" style="--d:.2s">
           <b><i>03</i></b>
@@ -631,14 +720,13 @@ section[id]{scroll-margin-top:56px}
             </span>
           </h2>
         </div>
-        <p class="work__note fade" style="--d:.18s" data-i18n="work.note">Os seis projetos abaixo são conceitos feitos para demonstrar o processo. Nenhum é cliente real.</p>
+        <p class="work__note fade" style="--d:.18s" data-i18n="work.note">Demo sites I designed and built. Not client work.</p>
       </div>
 
       <div class="work__grid">
         <a class="work-card fade" style="--d:.04s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/english-together-site/" target="_blank" rel="noopener">
           <div class="work-card__frame">
-            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" width="960" height="540" loading="lazy" decoding="async" alt="Página inicial do site conceito English Together, com o título Você entende inglês, mas trava na hora de falar? e a foto do professor." data-i18n-alt="w1.alt">
-            <span class="badge" data-i18n="badge">conceito</span>
+            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" width="960" height="540" loading="lazy" decoding="async" alt="English Together demo homepage with the headline Você entende inglês, mas trava na hora de falar? and a photo of the teacher." data-i18n-alt="w1.alt">
           </div>
           <div class="work-card__meta">
             <h3>English Together</h3>
@@ -648,8 +736,7 @@ section[id]{scroll-margin-top:56px}
         </a>
         <a class="work-card fade" style="--d:.1s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/skilledfx-academy-demo/" target="_blank" rel="noopener">
           <div class="work-card__frame">
-            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx-academy.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Skilled FX Academy: página escura com o título Trade Like Legends em dourado e botões de inscrição." data-i18n-alt="w2.alt">
-            <span class="badge" data-i18n="badge">conceito</span>
+            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx-academy.webp" width="960" height="540" loading="lazy" decoding="async" alt="Skilled FX Academy demo site: dark page with the headline Trade Like Legends in gold and sign-up buttons." data-i18n-alt="w2.alt">
           </div>
           <div class="work-card__meta">
             <h3>Skilled FX Academy</h3>
@@ -659,8 +746,7 @@ section[id]{scroll-margin-top:56px}
         </a>
         <a class="work-card fade" style="--d:.04s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/trocha-hardtec-sample/" target="_blank" rel="noopener">
           <div class="work-card__frame">
-            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha-hardtec.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito T-Rocha Hard Tec: página escura com o nome em letras grandes e botões para conhecer o curso e ver produtos." data-i18n-alt="w3.alt">
-            <span class="badge" data-i18n="badge">conceito</span>
+            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha-hardtec.webp" width="960" height="540" loading="lazy" decoding="async" alt="T-Rocha Hard Tec demo site: dark page with the name in large letters and buttons to see the course and products." data-i18n-alt="w3.alt">
           </div>
           <div class="work-card__meta">
             <h3>T-Rocha Hard Tec</h3>
@@ -670,8 +756,7 @@ section[id]{scroll-margin-top:56px}
         </a>
         <a class="work-card fade" style="--d:.1s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/thais-teles-nail-course-demo/" target="_blank" rel="noopener">
           <div class="work-card__frame">
-            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Thais Teles: página com o título Beleza que começa na técnica e foto da professora de unhas." data-i18n-alt="w4.alt">
-            <span class="badge" data-i18n="badge">conceito</span>
+            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" width="960" height="540" loading="lazy" decoding="async" alt="Thais Teles demo site: page with the headline Beleza que começa na técnica and a photo of the nail teacher." data-i18n-alt="w4.alt">
           </div>
           <div class="work-card__meta">
             <h3>Thais Teles</h3>
@@ -681,8 +766,7 @@ section[id]{scroll-margin-top:56px}
         </a>
         <a class="work-card fade" style="--d:.04s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/aria-odontologia-demo/" target="_blank" rel="noopener">
           <div class="work-card__frame">
-            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Aria Odontologia: página clara com o título Seu sorriso, em outro nível. e botão para agendar avaliação." data-i18n-alt="w5.alt">
-            <span class="badge" data-i18n="badge">conceito</span>
+            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" width="960" height="540" loading="lazy" decoding="async" alt="Aria Odontologia demo site: light page with the headline Seu sorriso, em outro nível. and a button to book an evaluation." data-i18n-alt="w5.alt">
           </div>
           <div class="work-card__meta">
             <h3>Aria Odontologia</h3>
@@ -692,8 +776,7 @@ section[id]{scroll-margin-top:56px}
         </a>
         <a class="work-card fade" style="--d:.1s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/mannequin-cafe-sample/" target="_blank" rel="noopener">
           <div class="work-card__frame">
-            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Mannequin Café: página clara com o nome em serif, uma xícara ilustrada e o lema Homemade food. Good company." data-i18n-alt="w6.alt">
-            <span class="badge" data-i18n="badge">conceito</span>
+            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" width="960" height="540" loading="lazy" decoding="async" alt="Mannequin Café demo site: light page with the name in serif, an illustrated cup and the motto Homemade food. Good company." data-i18n-alt="w6.alt">
           </div>
           <div class="work-card__meta">
             <h3>Mannequin Café</h3>
@@ -787,10 +870,42 @@ section[id]{scroll-margin-top:56px}
 
   <hr class="rule" aria-hidden="true">
 
-  <!-- ============ 07 CONTATO ============ -->
+  <!-- ============ 07 SOBRE MIM ============ -->
+  <section class="sec bio" id="bio">
+    <div class="wrap">
+      <div class="bio__grid">
+        <div>
+          <p class="kicker fade"><b>07</b><span data-i18n="bio.k">Sobre mim</span></p>
+          <h2 class="display bio__title">
+            <span class="lang-pt"><span class="fade" style="--d:.05s">Sobre</span><span class="fade red" style="--d:.12s">mim.</span></span>
+            <span class="lang-en"><span class="fade" style="--d:.05s">About</span><span class="fade red" style="--d:.12s">me.</span></span>
+          </h2>
+          <div class="bio__body">
+            <span class="lang-pt">
+              <p class="fade" style="--d:.14s">Eu sou o Wellyson, tenho 18 anos e moro em Blumenau, no sul do Brasil. Há três anos eu edito vídeo e cuido das redes sociais de negócios de outras pessoas, e agora eu também construo os sites: design, texto e publicação.</p>
+              <p class="fade" style="--d:.2s">Estudei marketing digital e redes sociais com a HubSpot, e edito no CapCut e no DaVinci Resolve.</p>
+              <p class="fade" style="--d:.26s">Trabalho com poucos clientes ao mesmo tempo e respondo minhas próprias mensagens.</p>
+            </span>
+            <span class="lang-en">
+              <p class="fade" style="--d:.14s">I'm Wellyson, 18, from Blumenau in southern Brazil. I've spent three years editing video and running social media for other people's businesses, and now I build the sites too: design, copy and launch.</p>
+              <p class="fade" style="--d:.2s">I studied digital marketing and social media with HubSpot, and I edit in CapCut and DaVinci Resolve.</p>
+              <p class="fade" style="--d:.26s">I work with a few clients at a time and I answer my own messages.</p>
+            </span>
+          </div>
+        </div>
+        <figure class="bio__photo fade" style="--d:.1s">
+          <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo.webp" width="290" height="412" loading="lazy" decoding="async" alt="Wellyson Seixas, preto e branco" data-i18n-alt="bio.alt">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" aria-hidden="true">
+
+  <!-- ============ 08 CONTATO ============ -->
   <section class="sec contact" id="contact">
     <div class="wrap">
-      <p class="kicker fade"><b>07</b><span data-i18n="contact.k">Contato</span></p>
+      <p class="kicker fade"><b>08</b><span data-i18n="contact.k">Contato</span></p>
       <h2 class="display contact__title">
         <span class="lang-pt">
           <span class="fade" style="--d:.05s">Seu negócio merece</span>
@@ -847,10 +962,14 @@ section[id]{scroll-margin-top:56px}
     <div class="foot__bottom">
       <span class="foot__mark">Wellyson Seixas<i>.</i></span>
       <span data-i18n="foot.copy">© 2026 Wellyson Seixas · Web Creator</span>
-      <span data-i18n="foot.privacy">Sem cookies de rastreio e sem analytics de terceiros.</span>
+      <span data-i18n="foot.privacy">No cookies, no tracking, no profiles. Only anonymous counts of visits, how far people read and which button they click.</span>
     </div>
   </div>
 </footer>
+
+<a class="wa-float" id="wa-float" href="https://wa.me/5547992130613" target="_blank" rel="noopener" aria-label="WhatsApp" data-i18n-aria="wa.aria" data-track="wa">
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 3.2c-7.06 0-12.8 5.73-12.8 12.79 0 2.25.59 4.45 1.71 6.39L3.2 28.8l6.6-1.73a12.78 12.78 0 0 0 6.24 1.6h.01c7.05 0 12.79-5.74 12.79-12.8 0-3.42-1.33-6.63-3.75-9.04a12.7 12.7 0 0 0-9.05-3.63Zm0 23.3h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.02 1.05 1.07-3.92-.25-.4a10.58 10.58 0 0 1-1.63-5.65c0-5.86 4.78-10.64 10.65-10.64 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.12 7.53c0 5.86-4.78 10.63-10.65 10.63Zm5.84-7.97c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.67 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.43 5.44 4.81.76.33 1.35.52 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg>
+</a>
 
 <script>
 (function () {
@@ -866,16 +985,16 @@ section[id]{scroll-margin-top:56px}
       'hero.eyebrow': 'Done-for-you websites.',
       'hero.sub': 'Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.',
       'cta.whatsapp': 'Message on WhatsApp', 'cta.work': 'See the work', 'hero.cue': 'Scroll to explore',
-      's1.alt': 'English Together concept website', 's1.name': 'English Together', 's1.tag': 'English school',
-      's2.alt': 'Thais Teles concept website', 's2.name': 'Thais Teles', 's2.tag': 'Nail course',
-      's3.alt': 'Mannequin Café concept website', 's3.name': 'Mannequin Café', 's3.tag': 'Coffee shop',
+      's1.alt': 'English Together demo site', 's1.name': 'English Together', 's1.tag': 'English school',
+      's2.alt': 'Thais Teles demo site', 's2.name': 'Thais Teles', 's2.tag': 'Nail course',
+      's3.alt': 'Mannequin Café demo site', 's3.name': 'Mannequin Café', 's3.tag': 'Coffee shop',
       'intro.k': 'Profile',
       'intro.a.h': 'What I do', 'intro.a.p': 'Business websites, landing pages, menus, simple shops and booking pages.',
       'intro.b.h': 'How I deliver', 'intro.b.p': 'A project finished in 7 days, with the domain and publishing handled by me.',
       'intro.c.h': 'Who it\'s for', 'intro.c.p': 'Local businesses that need a digital presence that sells, not a digital business card.',
       'facts.k': 'Facts',
       'facts.1.h': 'Projects', 'facts.1.p': 'Complete websites, made by hand, from copy to publishing.',
-      'facts.2.h': 'Concept sites', 'facts.2.p': 'Six projects in this portfolio. All carry the concept label.',
+      'facts.2.h': 'Demo sites', 'facts.2.p': 'Six demo projects I designed and built to show how I work.',
       'facts.3.h': 'Timeline', 'facts.3.p': '7 days to get the site live, with copy, design and publishing.',
       'facts.4.h': 'Service', 'facts.4.p': 'Blumenau, SC. All of Brazil, remote, directly with me.',
       'process.k': 'Process',
@@ -885,15 +1004,16 @@ section[id]{scroll-margin-top:56px}
       'step.3.h': 'Design and code', 'step.3.p': 'I build the page with your colours, real photos and motion in the right place.',
       'step.4.h': 'Publishing', 'step.4.p': 'I test on phone, tablet and desktop. Then I put it live, on your domain.',
       'work.k': 'Work',
-      'work.note': 'The six projects below are concepts made to demonstrate the process. None is a real client.',
-      'badge': 'concept', 'work.view': 'View site',
-      'w1.tag': 'English school', 'w2.tag': 'Trading course', 'w3.tag': 'Tech repair', 'w4.tag': 'Nail course', 'w5.tag': 'Dental clinic', 'w6.tag': 'Coffee shop',
-      'w1.alt': 'English Together concept homepage with the headline Você entende inglês, mas trava na hora de falar? and a photo of the teacher.',
-      'w2.alt': 'Skilled FX Academy concept site: dark page with the headline Trade Like Legends in gold and sign-up buttons.',
-      'w3.alt': 'T-Rocha Hard Tec concept site: dark page with the name in large letters and buttons to see the course and products.',
-      'w4.alt': 'Thais Teles concept site: page with the headline Beleza que começa na técnica and a photo of the nail teacher.',
-      'w5.alt': 'Aria Odontologia concept site: light page with the headline Seu sorriso, em outro nível. and a button to book an evaluation.',
-      'w6.alt': 'Mannequin Café concept site: light page with the name in serif, an illustrated cup and the motto Homemade food. Good company.',
+      'work.note': 'Demo sites I designed and built. Not client work.',
+      'film.label': 'See how it looks', 'film.play': 'Play video', 'film.pause': 'Pause video',
+      'work.view': 'View site',
+      'w1.tag': '— school site', 'w2.tag': '— trading course site', 'w3.tag': '— tech repair site', 'w4.tag': '— nail course site', 'w5.tag': '— dental clinic site', 'w6.tag': '— coffee shop site',
+      'w1.alt': 'English Together demo homepage with the headline Você entende inglês, mas trava na hora de falar? and a photo of the teacher.',
+      'w2.alt': 'Skilled FX Academy demo site: dark page with the headline Trade Like Legends in gold and sign-up buttons.',
+      'w3.alt': 'T-Rocha Hard Tec demo site: dark page with the name in large letters and buttons to see the course and products.',
+      'w4.alt': 'Thais Teles demo site: page with the headline Beleza que começa na técnica and a photo of the nail teacher.',
+      'w5.alt': 'Aria Odontologia demo site: light page with the headline Seu sorriso, em outro nível. and a button to book an evaluation.',
+      'w6.alt': 'Mannequin Café demo site: light page with the name in serif, an illustrated cup and the motto Homemade food. Good company.',
       'method.k': 'Method',
       'method.lead': 'What every site gets, once the briefing is done.',
       'm.1': 'One action per page: the visitor always knows the next step.',
@@ -912,14 +1032,16 @@ section[id]{scroll-margin-top:56px}
       'note.2.h': 'Copy comes first', 'note.2.p': 'Sections are born before the drawing. If the sentence doesn\'t convince, layout won\'t save it.',
       'note.3.h': 'No templates', 'note.3.p': 'Every site starts blank, with your business\'s colours, photos and services.',
       'note.4.h': 'Live is what counts', 'note.4.p': 'I test on phone and desktop. I only call it done when it is live, on your domain.',
+      'bio.k': 'About me', 'bio.alt': 'Wellyson Seixas, black and white portrait',
       'contact.k': 'Contact',
       'contact.lead': 'Message me on WhatsApp and tell me what you need. Same-day reply.',
       'cta.book': 'Book a conversation',
+      'wa.aria': 'Message Wellyson on WhatsApp',
       'foot.nav': 'Navigation', 'foot.social': 'Social', 'foot.portfolio': 'Portfolio', 'foot.contact': 'Contact',
       'foot.reply': 'Same-day reply', 'foot.base': 'Base', 'foot.br': 'Brazil', 'foot.remote': 'Remote service',
       'foot.mail': 'Prefer to write? Send an email. I answer it myself.',
       'foot.copy': '© 2026 Wellyson Seixas · Web Creator',
-      'foot.privacy': 'No tracking cookies and no third-party analytics.'
+      'foot.privacy': 'No cookies, no tracking, no profiles. Only anonymous counts of visits, how far people read and which button they click.'
     },
     pt: {
       'meta.desc': 'Texto, design, imagens e publicação. Seu site no ar em 7 dias, no seu domínio. Web creator em Blumenau, SC.',
@@ -929,16 +1051,16 @@ section[id]{scroll-margin-top:56px}
       'hero.eyebrow': 'Sites feitos pra você.',
       'hero.sub': 'Texto, design, imagens e publicação. Seu site no ar em 7 dias, no seu domínio.',
       'cta.whatsapp': 'Chamar no WhatsApp', 'cta.work': 'Ver trabalhos', 'hero.cue': 'Role para explorar',
-      's1.alt': 'Site conceito English Together', 's1.name': 'English Together', 's1.tag': 'Escola de inglês',
-      's2.alt': 'Site conceito Thais Teles', 's2.name': 'Thais Teles', 's2.tag': 'Curso de unhas',
-      's3.alt': 'Site conceito Mannequin Café', 's3.name': 'Mannequin Café', 's3.tag': 'Cafeteria',
+      's1.alt': 'Site de demonstração English Together', 's1.name': 'English Together', 's1.tag': 'Escola de inglês',
+      's2.alt': 'Site de demonstração Thais Teles', 's2.name': 'Thais Teles', 's2.tag': 'Curso de unhas',
+      's3.alt': 'Site de demonstração Mannequin Café', 's3.name': 'Mannequin Café', 's3.tag': 'Cafeteria',
       'intro.k': 'Perfil',
       'intro.a.h': 'O que faço', 'intro.a.p': 'Sites institucionais, landing pages, cardápios, lojas simples e páginas de agendamento.',
       'intro.b.h': 'Como entrego', 'intro.b.p': 'Projeto fechado em 7 dias, com o domínio e a publicação no ar por minha conta.',
       'intro.c.h': 'Pra quem', 'intro.c.p': 'Negócios locais que precisam de uma presença digital que vende, não de um cartão de visitas.',
       'facts.k': 'Fatos',
       'facts.1.h': 'Projetos', 'facts.1.p': 'Sites completos, feitos à mão, do texto à publicação.',
-      'facts.2.h': 'Sites conceito', 'facts.2.p': 'Seis projetos neste portfólio. Todos levam a etiqueta conceito.',
+      'facts.2.h': 'Sites de demonstração', 'facts.2.p': 'Seis projetos de demonstração que eu desenhei e construí para mostrar como eu trabalho.',
       'facts.3.h': 'Prazo', 'facts.3.p': '7 dias para o site no ar, com texto, design e publicação.',
       'facts.4.h': 'Atendimento', 'facts.4.p': 'Blumenau, SC. Brasil inteiro, à distância, direto comigo.',
       'process.k': 'Processo',
@@ -948,15 +1070,16 @@ section[id]{scroll-margin-top:56px}
       'step.3.h': 'Design e código', 'step.3.p': 'Construo a página com as suas cores, fotos reais e movimento no lugar certo.',
       'step.4.h': 'Publicação', 'step.4.p': 'Testo no celular, no tablet e no computador. Depois coloco no ar, no seu domínio.',
       'work.k': 'Trabalhos',
-      'work.note': 'Os seis projetos abaixo são conceitos feitos para demonstrar o processo. Nenhum é cliente real.',
-      'badge': 'conceito', 'work.view': 'Ver site',
-      'w1.tag': 'Escola de inglês', 'w2.tag': 'Curso de trading', 'w3.tag': 'Assistência técnica', 'w4.tag': 'Curso de unhas', 'w5.tag': 'Clínica odontológica', 'w6.tag': 'Cafeteria',
-      'w1.alt': 'Página inicial do site conceito English Together, com o título Você entende inglês, mas trava na hora de falar? e a foto do professor.',
-      'w2.alt': 'Site conceito Skilled FX Academy: página escura com o título Trade Like Legends em dourado e botões de inscrição.',
-      'w3.alt': 'Site conceito T-Rocha Hard Tec: página escura com o nome em letras grandes e botões para conhecer o curso e ver produtos.',
-      'w4.alt': 'Site conceito Thais Teles: página com o título Beleza que começa na técnica e foto da professora de unhas.',
-      'w5.alt': 'Site conceito Aria Odontologia: página clara com o título Seu sorriso, em outro nível. e botão para agendar avaliação.',
-      'w6.alt': 'Site conceito Mannequin Café: página clara com o nome em serif, uma xícara ilustrada e o lema Homemade food. Good company.',
+      'work.note': 'Sites de demonstração que eu desenhei e construí. Não é trabalho de cliente.',
+      'film.label': 'Veja como fica', 'film.play': 'Reproduzir vídeo', 'film.pause': 'Pausar vídeo',
+      'work.view': 'Ver site',
+      'w1.tag': '— site de escola', 'w2.tag': '— site de curso de trading', 'w3.tag': '— site de assistência técnica', 'w4.tag': '— site de curso de unhas', 'w5.tag': '— site de clínica odontológica', 'w6.tag': '— site de cafeteria',
+      'w1.alt': 'Página inicial do site de demonstração English Together, com o título Você entende inglês, mas trava na hora de falar? e a foto do professor.',
+      'w2.alt': 'Site de demonstração Skilled FX Academy: página escura com o título Trade Like Legends em dourado e botões de inscrição.',
+      'w3.alt': 'Site de demonstração T-Rocha Hard Tec: página escura com o nome em letras grandes e botões para conhecer o curso e ver produtos.',
+      'w4.alt': 'Site de demonstração Thais Teles: página com o título Beleza que começa na técnica e foto da professora de unhas.',
+      'w5.alt': 'Site de demonstração Aria Odontologia: página clara com o título Seu sorriso, em outro nível. e botão para agendar avaliação.',
+      'w6.alt': 'Site de demonstração Mannequin Café: página clara com o nome em serif, uma xícara ilustrada e o lema Homemade food. Good company.',
       'method.k': 'Método',
       'method.lead': 'O que fica em todo site, depois que o briefing termina.',
       'm.1': 'Uma ação por página: o visitante sempre sabe o próximo passo.',
@@ -975,14 +1098,16 @@ section[id]{scroll-margin-top:56px}
       'note.2.h': 'O texto vem primeiro', 'note.2.p': 'As seções nascem antes do desenho. Se a frase não convence, o layout não salva.',
       'note.3.h': 'Sem template', 'note.3.p': 'Cada site começa em branco, com as cores, as fotos e os serviços do seu negócio.',
       'note.4.h': 'Publicado é o que vale', 'note.4.p': 'Testo no celular e no computador. Só considero pronto quando está no ar, no seu domínio.',
+      'bio.k': 'Sobre mim', 'bio.alt': 'Wellyson Seixas, retrato em preto e branco',
       'contact.k': 'Contato',
       'contact.lead': 'Me chama no WhatsApp e conta o que você precisa. Resposta no mesmo dia.',
       'cta.book': 'Agendar uma conversa',
+      'wa.aria': 'Chamar Wellyson no WhatsApp',
       'foot.nav': 'Navegação', 'foot.social': 'Redes', 'foot.portfolio': 'Portfólio', 'foot.contact': 'Contato',
       'foot.reply': 'Resposta no mesmo dia', 'foot.base': 'Base', 'foot.br': 'Brasil', 'foot.remote': 'Atendimento remoto',
       'foot.mail': 'Prefere escrever? Manda um e-mail. Eu mesmo respondo.',
       'foot.copy': '© 2026 Wellyson Seixas · Web Creator',
-      'foot.privacy': 'Sem cookies de rastreio e sem analytics de terceiros.'
+      'foot.privacy': 'Sem cookies, sem rastreamento, sem perfis. Só contagem anônima de visitas, até onde a página é lida e qual botão foi clicado.'
     }
   };
 
@@ -1002,16 +1127,47 @@ section[id]{scroll-margin-top:56px}
     var meta = document.querySelector('meta[name="description"]'); if (meta && d['meta.desc']) meta.setAttribute('content', d['meta.desc']);
     var btns = document.querySelectorAll('.lang button');
     for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-lang') === lang ? 'true' : 'false');
-    /* lines that were hidden in the other language may already be on screen: reveal them now */
-    list = document.querySelectorAll('.fade:not(.is-in), .fade-img:not(.is-in), .shot:not(.is-in), .hero__title:not(.is-in)');
-    for (i = 0; i < list.length; i++) {
-      var r = list[i].getBoundingClientRect();
-      if (r.width > 0 && r.top < window.innerHeight * 0.94 && r.bottom > 0) list[i].classList.add('is-in');
+    /* lines that were hidden in the other language may already be on screen: reveal them now.
+       On first load nothing is revealed here, so the hero intro and the scroll reveals always play from their start state. */
+    if (persist) {
+      list = document.querySelectorAll('.fade:not(.is-in), .fade-img:not(.is-in), .shot:not(.is-in), .hero__title:not(.is-in)');
+      for (i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (r.width > 0 && r.top < window.innerHeight * 0.94 && r.bottom > 0) list[i].classList.add('is-in');
+      }
+      try { localStorage.setItem(STORE, lang); } catch (e) {}
+      syncFilmBtn();
     }
-    if (persist) { try { localStorage.setItem(STORE, lang); } catch (e) {} }
   }
 
   applyLang(getSaved(), false);
+
+  /* ---------- hero headline: each word gets its own overflow mask, words rise from below with a short stagger,
+     then one slow sheen sweeps across the red words once (CSS keys: --wd rise delay, --sh sheen delay) ---------- */
+  (function splitHeroWords() {
+    var title = document.getElementById('hero-title'); if (!title) return;
+    var groups = title.querySelectorAll('.row > span');
+    var STEP = 0.06, SHEEN_LEAD = 1.15;
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      var base = parseFloat(grp.style.getPropertyValue('--d')) || 0;
+      var words = (grp.textContent || '').replace(/^\s+|\s+$/g, '').split(/\s+/);
+      if (!words.length || !words[0]) continue;
+      var isRed = grp.classList.contains('hl');
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < words.length; i++) {
+        if (i) frag.appendChild(document.createTextNode(' '));
+        var wm = document.createElement('span'); wm.className = 'wm';
+        var wi = document.createElement('span'); wi.className = 'wi';
+        wi.style.setProperty('--wd', (base + i * STEP).toFixed(3) + 's');
+        if (isRed) wi.style.setProperty('--sh', (base + words.length * STEP + SHEEN_LEAD).toFixed(3) + 's');
+        wi.textContent = words[i];
+        wm.appendChild(wi); frag.appendChild(wm);
+      }
+      while (grp.firstChild) grp.removeChild(grp.firstChild);
+      grp.appendChild(frag);
+    }
+  })();
 
   var langBtns = document.querySelectorAll('.lang button');
   for (var b = 0; b < langBtns.length; b++) {
@@ -1042,7 +1198,7 @@ section[id]{scroll-margin-top:56px}
   /* ---------- tiny nav: highlight the section in view ---------- */
   var navLinks = [].slice.call(document.querySelectorAll('.nav a'));
   var sections = [].slice.call(document.querySelectorAll('main section[id]'));
-  var sectionToNav = { index: 'index', about: 'about', facts: 'about', process: 'about', work: 'work', method: 'about', people: 'about', contact: 'contact' };
+  var sectionToNav = { index: 'index', film: 'index', about: 'about', facts: 'about', process: 'about', work: 'work', method: 'about', people: 'about', bio: 'about', contact: 'contact' };
   function spy() {
     var y = (window.pageYOffset || doc.scrollTop) + window.innerHeight * 0.38;
     var cur = 'index';
@@ -1060,6 +1216,95 @@ section[id]{scroll-margin-top:56px}
   }, { passive: true });
   window.addEventListener('resize', spy, { passive: true });
   spy();
+
+  /* ---------- intro video: plays only while on screen, pauses when it leaves, small play/pause control, red progress line ---------- */
+  var film = document.getElementById('film-video');
+  var filmBtn = document.getElementById('film-toggle');
+  var filmBar = document.getElementById('film-progress');
+  var filmInView = false, filmUserPaused = false;
+  function filmIsPaused() { return !film || film.paused || film.ended; }
+  function syncFilmBtn() {
+    if (!filmBtn || !film) return;
+    var paused = filmIsPaused();
+    filmBtn.classList.toggle('is-paused', paused);
+    filmBtn.setAttribute('aria-pressed', paused ? 'false' : 'true');
+    var d = dict[doc.lang === 'pt-BR' ? 'pt' : 'en'] || dict.en;
+    var label = paused ? d['film.play'] : d['film.pause'];
+    if (label) filmBtn.setAttribute('aria-label', label);
+  }
+  function filmPlay() {
+    if (!film) return;
+    var p = film.play();
+    if (p && p.catch) p.catch(function () { syncFilmBtn(); });
+  }
+  if (film) {
+    film.muted = true;
+    film.addEventListener('play', function () { filmUserPaused = false; syncFilmBtn(); });
+    film.addEventListener('pause', syncFilmBtn);
+    film.addEventListener('timeupdate', function () {
+      if (filmBar && film.duration && isFinite(film.duration)) filmBar.style.transform = 'scaleX(' + Math.min(1, film.currentTime / film.duration).toFixed(4) + ')';
+    });
+    if (filmBtn) {
+      filmBtn.addEventListener('click', function () {
+        if (film.paused || film.ended) { filmUserPaused = false; if (filmInView) filmPlay(); }
+        else { filmUserPaused = true; film.pause(); }
+        syncFilmBtn();
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var filmIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          filmInView = en.isIntersecting;
+          if (filmInView) { if (!filmUserPaused && film.paused) filmPlay(); }
+          else if (!film.paused) film.pause();
+        });
+      }, { threshold: 0.4 });
+      filmIO.observe(film);
+    }
+    syncFilmBtn();
+  }
+
+  /* ---------- anonymous counts: 1x1 beacons to hits.sh only, once per page load each, random query so nothing is cached.
+     No cookies, no localStorage, no other network calls. ---------- */
+  (function () {
+    var BASE = 'https://hits.sh/pfwellyson.github.io/';
+    var sent = {};
+    function beacon(name) {
+      if (sent[name]) return;
+      sent[name] = 1;
+      var img = new Image(1, 1);
+      img.src = BASE + name + '.svg?n=' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+    beacon('portfolio');
+    var DEPTHS = [25, 50, 75, 100];
+    function checkDepth() {
+      var el = doc, body = document.body;
+      var top = window.pageYOffset || el.scrollTop || body.scrollTop || 0;
+      var full = Math.max(el.scrollHeight || 0, body.scrollHeight || 0);
+      var seen = full > 0 ? ((top + window.innerHeight) / full) * 100 : 100;
+      for (var i = 0; i < DEPTHS.length; i++) {
+        var t = DEPTHS[i];
+        if (!sent['portfolio-depth-' + t] && seen >= t - (t === 100 ? 0.6 : 0)) beacon('portfolio-depth-' + t);
+      }
+    }
+    var depthTick = false;
+    function onDepthScroll() {
+      if (depthTick) return; depthTick = true;
+      requestAnimationFrame(function () { checkDepth(); depthTick = false; });
+    }
+    window.addEventListener('scroll', onDepthScroll, { passive: true });
+    window.addEventListener('resize', onDepthScroll, { passive: true });
+    window.addEventListener('load', checkDepth);
+    checkDepth();
+    document.addEventListener('click', function (ev) {
+      var el = ev.target;
+      while (el && el !== document && !(el.getAttribute && el.getAttribute('href'))) el = el.parentNode;
+      if (!el || el === document || !el.getAttribute) return;
+      var href = el.getAttribute('href') || '';
+      if (href.indexOf('wa.me') !== -1) beacon('portfolio-wa');
+      else if (href.indexOf('agenda-wellyson') !== -1) beacon('portfolio-book');
+    }, true);
+  })();
 })();
 </script>
 </body>
