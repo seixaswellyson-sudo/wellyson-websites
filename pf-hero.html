@@ -58,19 +58,16 @@ h1,h2,h3,p,figure{margin:0}
   background:var(--cream);color:var(--ink);border-radius:999px;font:500 .9rem/1 var(--sans);transition:top .25s var(--ease)}
 .skip:focus{top:12px}
 
-/* ---------- fixed header: transparent over the hero, frosted once scrolled ---------- */
+/* ---------- fixed header: opaque ink at every scroll position, hairline once scrolled ---------- */
 .site-head{
   position:fixed;inset:0 0 auto 0;z-index:50;
   display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
   padding:clamp(18px,1.7vw,26px) var(--pad);
+  background:#0B0708;
   transition:background .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease);
 }
-.site-head::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(11,7,8,.74) 0%,rgba(11,7,8,.28) 55%,rgba(11,7,8,0) 100%);
-  transition:opacity .5s var(--ease)}
-.site-head.is-stuck{background:rgba(11,7,8,.8);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
-  padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 rgba(244,234,225,.07),0 24px 60px -30px rgba(0,0,0,.9)}
-.site-head.is-stuck::before{opacity:0}
+.site-head.is-stuck{background:#0B0708;
+  padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 rgba(244,234,225,.08),0 24px 60px -30px rgba(0,0,0,.9)}
 .brand{display:inline-flex;flex-direction:column;font-family:var(--display);font-size:clamp(13px,1.02vw,15px);font-weight:400;
   line-height:1.02;letter-spacing:.085em;text-transform:uppercase;color:var(--cream);padding-top:2px}
 .brand span{display:block;white-space:nowrap}
@@ -91,9 +88,6 @@ h1,h2,h3,p,figure{margin:0}
 
 /* ---------- hero: full-bleed image, headline on the image, neon grid floor ---------- */
 .hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--ink)}
-.hero__bg{position:absolute;inset:0;z-index:-4}
-.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(.62) brightness(.5) contrast(1.06);transform:scale(1.06);animation:heroDrift 14s var(--ease) both}
-@keyframes heroDrift{from{transform:scale(1.12)}to{transform:scale(1.06)}}
 .hero__shade{position:absolute;inset:0;z-index:-3;pointer-events:none;
   background:
     linear-gradient(90deg,rgba(11,7,8,.97) 0%,rgba(11,7,8,.9) 34%,rgba(11,7,8,.58) 62%,rgba(11,7,8,.5) 100%),
@@ -322,11 +316,14 @@ section[id]{scroll-margin-top:56px}
   .hero__inner{padding-top:100px;padding-bottom:30px}
 }
 @media (max-width:900px){
-  .site-head{padding-top:16px;padding-bottom:14px}
-  .head__right{flex-direction:column;align-items:flex-end;gap:3px}
-  .nav{gap:clamp(13px,3.6vw,24px)}
-  .nav a{font-size:12px;padding:6px 0}
-  .lang button{padding:5px 2px}
+  .site-head{padding-top:16px;padding-bottom:14px;align-items:center;gap:12px}
+  .brand{min-height:44px;justify-content:center}
+  .head__right{flex-direction:row;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
+  .nav{gap:clamp(9px,2.4vw,20px);flex-wrap:nowrap}
+  .nav a{display:inline-flex;align-items:center;font-size:clamp(11px,2.95vw,12px);padding:0;min-height:44px;white-space:nowrap}
+  .nav a::after{bottom:13px}
+  .lang{gap:2px;flex:none}
+  .lang button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:28px;padding:0 2px}
   .hero__inner{grid-template-columns:minmax(0,1fr);align-items:end;gap:clamp(22px,4vh,36px);
     padding:clamp(108px,15vh,132px) var(--pad) clamp(28px,4.5vh,44px)}
   .hero__title{font-size:clamp(38px,11.6vw,78px);margin-bottom:16px}
@@ -362,8 +359,12 @@ section[id]{scroll-margin-top:56px}
 }
 @media (max-width:380px){
   .hero__title{font-size:clamp(35px,10vw,46px)}
-  .nav{gap:11px}
-  .nav a{font-size:11.5px}
+  .site-head{gap:8px}
+  .head__right{gap:7px}
+  .nav{gap:9px}
+  .nav a{font-size:11px}
+  .nav a[href="#index"]{display:none}
+  .lang button{min-width:26px;padding:0 1px}
 }
 @media (min-width:901px) and (max-height:740px){
   .hero__inner{padding-top:98px;padding-bottom:30px}
@@ -396,13 +397,12 @@ section[id]{scroll-margin-top:56px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero__bg img,.floor,.hero__cue i::after{animation:none !important}
+  .floor,.hero__cue i::after{animation:none !important}
   .fade,.fade-img{opacity:1 !important;transform:none !important;clip-path:none !important;transition:none !important}
   .shot,.shot:hover,.work-card__frame,.work-card__frame img,.btn{transition:none !important}
   .shot{opacity:1 !important;transform:rotate(var(--rot)) !important}
   .shot:hover,.shot:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.02) !important}
   .work-card,.work-card:nth-child(even){transform:none !important}
-  .hero__bg img{transform:scale(1.06)}
 }
 </style>
 </head>
@@ -431,9 +431,6 @@ section[id]{scroll-margin-top:56px}
 <main>
   <!-- ============ HERO ============ -->
   <section class="hero" id="index" aria-labelledby="hero-title">
-    <div class="hero__bg" aria-hidden="true">
-      <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" width="960" height="540" alt="" fetchpriority="high" decoding="async">
-    </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="floor-wrap" aria-hidden="true"><div class="floor"></div></div>
     <div class="halo" aria-hidden="true"></div>
@@ -651,7 +648,7 @@ section[id]{scroll-margin-top:56px}
         </a>
         <a class="work-card fade" style="--d:.1s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/skilledfx-academy-demo/" target="_blank" rel="noopener">
           <div class="work-card__frame">
-            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Skilled FX Academy: página escura com o título Trade Like Legends em dourado e botões de inscrição." data-i18n-alt="w2.alt">
+            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx-academy.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito Skilled FX Academy: página escura com o título Trade Like Legends em dourado e botões de inscrição." data-i18n-alt="w2.alt">
             <span class="badge" data-i18n="badge">conceito</span>
           </div>
           <div class="work-card__meta">
@@ -662,7 +659,7 @@ section[id]{scroll-margin-top:56px}
         </a>
         <a class="work-card fade" style="--d:.04s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/trocha-hardtec-sample/" target="_blank" rel="noopener">
           <div class="work-card__frame">
-            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito T-Rocha Hard Tec: página escura com o nome em letras grandes e botões para conhecer o curso e ver produtos." data-i18n-alt="w3.alt">
+            <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha-hardtec.webp" width="960" height="540" loading="lazy" decoding="async" alt="Site conceito T-Rocha Hard Tec: página escura com o nome em letras grandes e botões para conhecer o curso e ver produtos." data-i18n-alt="w3.alt">
             <span class="badge" data-i18n="badge">conceito</span>
           </div>
           <div class="work-card__meta">
