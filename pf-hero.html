@@ -179,15 +179,26 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 .sobre__side dd{font-size:15px;line-height:1.5;color:var(--text)}
 .sobre__side dd b{color:var(--accent);font-weight:600}
 
+/* ---------- a forma: estrela 2D chapada que gira, abre e inverte a pagina para preto ----------
+   Sem JS (ou com movimento reduzido): fica estatica, aberta e clara sobre o preto.
+   Com JS: a secao e alta (240vh), o miolo fica preso na tela e o progresso da rolagem
+   controla rotacao, abertura das linhas, escala, cor da forma e o fundo branco -> preto. */
+.star{position:relative;padding:clamp(72px,10vw,120px) 0;background:var(--ink);text-align:center}
+.star__sticky{display:flex;align-items:center;justify-content:center}
+.star__shape{display:block;width:min(64vmin,400px);height:auto;margin:0 auto;overflow:visible;color:#E8E8E8}
+.star__rot{transform-origin:0 0;transform-box:view-box}
+.star__arm line{stroke:currentColor;stroke-width:6;stroke-linecap:round}
+.star__arm circle,.star__core{fill:currentColor}
+.js .star{height:240vh;padding:0;background:#FFFFFF}
+.js .star__sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#FFFFFF;will-change:background-color}
+.js .star__shape{width:min(74vmin,520px);color:#2B2B2B}
+
 /* ---------- a foto: aparece uma vez, no fim, antes do contato ---------- */
 .foto{position:relative;overflow:hidden;padding:clamp(98px,12.5vw,172px) 0;background:var(--ink);text-align:center}
 .foto__bg{position:absolute;left:-8%;top:-14%;width:116%;height:128%;max-width:none;object-fit:cover;opacity:.5;z-index:0;
-  filter:blur(34px) saturate(1.1) brightness(.75);pointer-events:none}
-.foto::before,.foto::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:1}
-.foto::before{top:0;height:clamp(74px,11.5vw,150px);
-  background:linear-gradient(180deg,#FFFFFF 0%,rgba(255,255,255,.86) 22%,rgba(255,255,255,.42) 56%,rgba(255,255,255,0) 100%)}
-.foto::after{bottom:0;height:clamp(74px,11.5vw,150px);
-  background:linear-gradient(0deg,#FFFFFF 0%,rgba(255,255,255,.86) 22%,rgba(255,255,255,.42) 56%,rgba(255,255,255,0) 100%)}
+  filter:blur(34px) saturate(1.1) brightness(.75);pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 84%,transparent 100%)}
 .foto__word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;font-family:var(--display);font-weight:700;text-transform:uppercase;
   font-size:clamp(64px,14vw,200px);line-height:.8;letter-spacing:-.03em;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none;user-select:none}
 .foto__glow{position:absolute;left:50%;top:50%;z-index:0;width:min(560px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;will-change:transform;
@@ -248,6 +259,23 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
   margin:clamp(24px,3vw,36px) 0 0;padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,28px);
   background:rgba(17,17,17,.025);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:none;
   font-family:var(--body);font-size:13px;line-height:1.55}
+
+/* ---------- depois da forma a pagina segue preta ate o fim: foto, contato, rodape e cookies ---------- */
+.foto,.contato,.foot{
+  --bg:#0A0A0C;          /* fundo */
+  --surface:#131316;     /* painel de contato */
+  --text:#F5F5F5;        /* texto */
+  --text-72:rgba(245,245,245,.72);
+  --muted:#9B9B9B;       /* apoio */
+  --line:rgba(255,255,255,.13);
+  --elev:0 1px 2px rgba(0,0,0,.4),0 34px 60px -36px rgba(0,0,0,.85);
+  --elev-lg:0 1px 2px rgba(0,0,0,.45),0 60px 110px -55px rgba(0,0,0,.9)}
+.contato .btn--ghost{border-color:rgba(255,255,255,.28)}
+.contato .btn--ghost:hover,.contato .btn--ghost:focus-visible{border-color:var(--accent);background:rgba(225,19,19,.14)}
+.contato .kicker::after{background:rgba(255,255,255,.24)}
+.foot{box-shadow:none}
+.foot__base{border-top-color:rgba(255,255,255,.1)}
+.foot .consent,aside.pf-cookie-box{background:rgba(255,255,255,.045)}
 
 /* ---------- efeitos: entrada de cada texto e imagem (fade + subida suave) e efeitos no scroll ----------
    Tudo depende de html.js, então sem JavaScript a página aparece inteira. A animação usa fill-mode
@@ -310,6 +338,9 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .js .fx:not(.is-in),.js .fx-img:not(.is-in){opacity:1 !important;transform:none !important}
+  .js .star{height:auto;padding:clamp(72px,10vw,120px) 0;background:var(--ink)}
+  .js .star__sticky{position:static;height:auto;overflow:visible;background:transparent}
+  .js .star__shape{width:min(64vmin,400px)}
 }
 </style>
 </head>
@@ -457,6 +488,22 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     </div>
   </section>
 
+  <!-- ============ A FORMA: estrela 2D chapada que gira, abre e inverte a página para preto ============ -->
+  <section class="star" id="forma" aria-hidden="true">
+    <div class="star__sticky">
+      <svg class="star__shape" viewBox="-160 -160 320 320" focusable="false">
+        <g class="star__rot">
+          <circle class="star__core" r="13"/>
+          <g class="star__arm" transform="rotate(-90)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+          <g class="star__arm" transform="rotate(-18)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+          <g class="star__arm" transform="rotate(54)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+          <g class="star__arm" transform="rotate(126)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+          <g class="star__arm" transform="rotate(198)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
   <!-- ============ A FOTO: uma vez só, no fim, antes do contato ============ -->
   <section class="foto" aria-label="Wellyson Seixas">
     <img class="foto__bg" src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-work.webp" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async">
@@ -551,6 +598,31 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
   var fglow = document.querySelector('.foto__glow');
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  /* forma (estrela): progresso da rolagem dentro da secao -> rotacao, abertura, escala e inversao do fundo.
+     easing lento-rapido-lento; rolar para cima percorre o mesmo caminho ao contrario. */
+  var star = document.getElementById('forma');
+  var starStick = star ? star.querySelector('.star__sticky') : null;
+  var starShape = star ? star.querySelector('.star__shape') : null;
+  var starRot = star ? star.querySelector('.star__rot') : null;
+  var starArms = star ? [].slice.call(star.querySelectorAll('.star__arm')) : [];
+  function starEase(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function starMix(a, b, t) { return Math.round(a + (b - a) * t); }
+  function starSet(p) {
+    if (!star || !starStick || !starShape || !starRot) return;
+    p = Math.max(0, Math.min(1, p));
+    var e = starEase(p);
+    var len = (44 + e * 66).toFixed(1);
+    for (var i = 0; i < starArms.length; i++) {
+      var ln = starArms[i].querySelector('line'), dt = starArms[i].querySelector('circle');
+      if (ln) ln.setAttribute('x2', len);
+      if (dt) dt.setAttribute('cx', len);
+    }
+    starRot.style.transform = 'rotate(' + (e * 144).toFixed(2) + 'deg) scale(' + (0.86 + e * 0.38).toFixed(3) + ')';
+    var g = starMix(255, 10, e), c = e < 0.5 ? 43 : 232;
+    starStick.style.backgroundColor = 'rgb(' + g + ',' + g + ',' + starMix(255, 12, e) + ')';
+    starShape.style.color = 'rgb(' + c + ',' + c + ',' + c + ')';
+  }
+
   /* ---------- scroll: topo, barra de progresso e parallax (um rAF por quadro) ---------- */
   var raf = 0, fotoOn = false, allIn = false;
   function frame() {
@@ -566,6 +638,11 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
       bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     }
     if (reduce) return;
+    if (star && starStick) {
+      var sr = star.getBoundingClientRect();
+      var span = sr.height - vh;
+      starSet(span > 0 ? -sr.top / span : 1);
+    }
     if (glow && hero && y < vh * 1.2) {
       glow.style.setProperty('--gy', (y * 0.22).toFixed(1));
     }
@@ -615,6 +692,7 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     }
   }
 
+  if (reduce) starSet(1);
   frame();
 })();
 </script>
