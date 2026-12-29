@@ -126,20 +126,12 @@ h1,h2,h3,p,figure{margin:0}
 .hero__name{position:absolute;left:0;right:0;bottom:10%;z-index:0;text-align:center;font-family:var(--display);font-weight:400;
   font-size:clamp(96px,17vw,320px);line-height:.8;letter-spacing:-.02em;color:rgba(244,234,225,.12);white-space:nowrap;
   pointer-events:none;user-select:none}
-/* hero portrait: the transparent cut-out, standing in his own right-hand column above the name (z 0), never over the copy.
-   no box at all — no background, border, radius or mask: he stands straight on the nature photo with no edge.
-   the box is bottom-aligned just above the cards row and 30vh tall, so his head reaches about the middle of the hero */
-.hero__portrait{position:relative;z-index:2;grid-column:2;grid-row:1;align-self:end;justify-self:stretch;width:100%;height:clamp(180px,30vh,360px);margin-bottom:28px;
-  pointer-events:none;user-select:none}
-.hero__portrait img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
-  filter:grayscale(1) contrast(1.06) brightness(.97)}
-.hero__portrait.fade{transform:translateY(14px);transition:opacity 1.4s var(--ease) var(--d,0s),transform 1.4s var(--ease) var(--d,0s)}
-.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:1fr auto;align-items:end;
-  column-gap:clamp(20px,2.6vw,48px);row-gap:0;
+.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-items:end;
+  row-gap:clamp(20px,3vh,30px);
   width:100%;max-width:var(--max);margin:0 auto;min-height:100vh;min-height:100svh;
   padding:clamp(112px,11.5vh,150px) var(--pad) clamp(34px,5vh,58px)}
-/* the headline/paragraph column: left, full column width, bottom-aligned; the portrait and cards live in column 2 */
-.hero__copy{grid-column:1;grid-row:1 / 3;align-self:end;min-width:0}
+/* the headline/paragraph column: full width, bottom-aligned; the cards row sits below it, lower left */
+.hero__copy{grid-column:1;grid-row:1;align-self:end;min-width:0}
 .hero__eyebrow,.hero__sub,.hero__cta,.hero__cue{position:relative;z-index:3}
 .hero__eyebrow{font-family:var(--script);font-size:clamp(24px,2.3vw,36px);line-height:1.1;color:var(--red);font-weight:400;
   text-shadow:0 0 22px rgba(227,6,19,.6),0 0 60px rgba(227,6,19,.3);margin-bottom:clamp(8px,1vw,18px);padding-left:.12em}
@@ -195,9 +187,9 @@ html.js-reveal .hero__title:not(.is-in) .wi{transform:translateY(118%)}
 @keyframes cueRun{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
 
 /* hero screenshot cards: tilted, layered, each lit by a red underglow */
-/* the three demo cards: one row in the right column, in normal flow BELOW the portrait panel, never over his face or body */
-.hero__cards{z-index:2;grid-column:2;grid-row:2;align-self:end;justify-self:end;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-end;
-  gap:clamp(6px,1vw,14px);min-width:0;max-width:100%;padding-right:2px}
+/* the three demo cards: one row below the copy, lower left */
+.hero__cards{z-index:2;grid-column:1;grid-row:2;align-self:end;justify-self:start;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start;
+  gap:clamp(6px,1vw,14px);min-width:0;max-width:100%}
 .hero__cards .shot{width:clamp(104px,10.4vw,150px);flex:none}
 .shot{--rot:-3.2deg;position:relative;display:block;border-radius:12px;background:var(--ink-2);border:1px solid rgba(140,154,148,.34);overflow:hidden;
   box-shadow:0 24px 80px rgba(227,6,19,.38),0 2px 0 rgba(244,234,225,.06) inset;
@@ -497,7 +489,6 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   .hero__title{font-size:clamp(48px,5.5vw,70px)}
 }
 @media (min-width:901px) and (max-height:700px){
-  .hero__portrait{height:clamp(150px,30vh,260px)}
   .hero__inner{padding-top:100px;padding-bottom:30px}
 }
 @media (max-width:900px){
@@ -512,9 +503,6 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   .hero__inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-items:start;gap:0;
     padding:clamp(108px,15vh,132px) var(--pad) clamp(28px,4.5vh,44px)}
   .hero__copy{grid-column:1;grid-row:auto;align-self:auto;margin-bottom:clamp(22px,4vh,36px)}
-  .hero__portrait{grid-column:1;grid-row:auto;justify-self:stretch;width:100%;max-width:none;height:clamp(260px,48vh,500px);max-height:55vh;margin-bottom:calc(20px + .9525vw)}
-  .hero__copy{margin-bottom:0}
-  .hero__portrait{margin-bottom:20px}
   .hero__title{font-size:clamp(38px,11.6vw,78px);margin-bottom:16px}
   .hero__eyebrow{font-size:clamp(24px,5vw,34px);margin-bottom:8px}
   .hero__sub{max-width:32rem}
@@ -590,23 +578,17 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   .shot figcaption{padding:5px 6px 5px;gap:1px}
   .shot b{font-size:10px}
 }
-/* ---------- desktop hero: the cut-out stands bottom-right, running off the hero's bottom edge; the giant
-   WELLYSON sits behind his head and shoulders; the demo cards sit lower-left, clear of him ---------- */
+/* ---------- desktop hero: one full-width copy column (no portrait column), giant WELLYSON behind it,
+   the three demo cards in the lower left ---------- */
 @media (min-width:901px){
-  .hero__inner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:1fr auto;align-items:end;
-    gap:clamp(20px,3vh,30px) clamp(20px,2.6vw,48px);
+  .hero__inner{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-items:end;
+    gap:clamp(20px,3vh,30px) 0;
     padding:clamp(112px,11.5vh,150px) var(--pad) clamp(34px,5vh,58px)}
   .hero__copy{grid-column:1;grid-row:1;align-self:end;margin-bottom:0}
-  .hero__cards{grid-column:1;grid-row:2;align-self:end;justify-self:start;justify-content:flex-start;align-items:flex-end;padding-right:0}
-  .hero__cards .shot{width:150px}
-  /* cut-out: 80vh tall, right edge on the content edge, bottom pushed 13vh past the hero bottom so the frame
-     never ends in a flat cut; the top lands around the top third of the hero */
-  .hero__portrait{position:absolute;right:var(--pad);bottom:-13vh;z-index:2;width:auto;height:80vh;margin:0;
-    align-self:auto;justify-self:auto}
-  .hero__portrait img{width:auto;height:100%;max-width:none;object-fit:contain;object-position:50% 100%;
-    filter:none}
-  /* name: scaled so WELLYSON spans the hero behind his head and shoulders */
-  .hero__name{font-size:clamp(180px,28vw,600px);bottom:auto;top:calc(33vh - .8em)}
+  .hero__cards{--cg:clamp(6px,1vw,14px);grid-column:1;grid-row:2;align-self:end;justify-self:start;justify-content:flex-start;align-items:flex-end;gap:var(--cg);width:100%;padding-right:0}
+  .hero__cards .shot{width:min(150px,calc((100% - 2 * var(--cg)) / 3))}
+  /* name: scaled so WELLYSON spans the hero behind the copy */
+  .hero__name{font-size:clamp(180px,27vw,600px);bottom:auto;top:33vh}
   /* captions: room to breathe, stacked, nowrap — no clipped words on the 150px cards */
   .hero__cards .shot figcaption{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 10px 9px}
   .hero__cards .shot b{font-size:clamp(11px,.92vw,13.5px);letter-spacing:.04em;white-space:nowrap}
@@ -658,7 +640,7 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="floor-wrap" aria-hidden="true"><div class="floor"></div></div>
     <div class="halo" aria-hidden="true"></div>
-    <!-- his name: huge Anton wordmark between the background photo and the cut-out portrait, running behind him -->
+    <!-- his name: huge Anton wordmark between the background photo and the headline -->
     <div class="hero__name" aria-hidden="true">WELLYSON</div>
 
     <div class="hero__inner">
@@ -689,9 +671,6 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
         <p class="hero__cue fade" style="--d:.62s" aria-hidden="true"><i></i><span data-i18n="hero.cue">Role para explorar</span></p>
       </div>
 
-      <div class="hero__portrait fade" aria-hidden="true" style="--d:.45s">
-        <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo-cut.png" width="290" height="412" alt="" decoding="async" fetchpriority="high" draggable="false">
-      </div>
       <div class="hero__cards" role="list" aria-label="Projetos em destaque" data-i18n-aria="aria.shots">
         <a class="shot" role="listitem" style="--d:.56s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/english-together-site/" target="_blank" rel="noopener">
           <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" width="960" height="540" alt="English Together demo site" data-i18n-alt="s1.alt" decoding="async">
@@ -755,11 +734,11 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
         </div>
         <div class="fade" style="--d:.14s">
           <h3 data-i18n="intro.b.h">Como entrego</h3>
-          <p data-i18n="intro.b.p">Projeto fechado em 7 dias, com o domínio e a publicação no ar por minha conta.</p>
+          <p data-i18n="intro.b.p">Pronto em 7 dias, domínio e publicação por minha conta.</p>
         </div>
         <div class="fade" style="--d:.22s">
           <h3 data-i18n="intro.c.h">Pra quem</h3>
-          <p data-i18n="intro.c.p">Negócios locais que precisam de uma presença digital que vende, não de um cartão de visitas.</p>
+          <p data-i18n="intro.c.p">Negócios locais: um site que vende, não um cartão de visitas.</p>
         </div>
       </div>
     </div>
@@ -831,28 +810,28 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
             </span>
           </h2>
         </div>
-        <p class="lead process__lead fade" style="--d:.18s" data-i18n="process.lead">Quatro etapas, um contato direto. Você acompanha cada passo até a publicação.</p>
+        <p class="lead process__lead fade" style="--d:.18s" data-i18n="process.lead">Quatro etapas, contato direto, até publicar.</p>
       </div>
       <div class="steps">
         <div class="step fade" style="--d:.04s">
           <span class="step__n">01</span>
           <h3 data-i18n="step.1.h">Briefing</h3>
-          <p data-i18n="step.1.p">Entendo o negócio, a cidade, o cliente e a única ação que o site precisa provocar.</p>
+          <p data-i18n="step.1.p">O negócio, o cliente e a ação que o site precisa provocar.</p>
         </div>
         <div class="step fade" style="--d:.1s">
           <span class="step__n">02</span>
           <h3 data-i18n="step.2.h">Estrutura</h3>
-          <p data-i18n="step.2.p">Escrevo o texto e monto as seções antes de desenhar. Sem texto bom, não existe layout bom.</p>
+          <p data-i18n="step.2.p">Texto antes do desenho. Sem texto bom, não há layout bom.</p>
         </div>
         <div class="step fade" style="--d:.16s">
           <span class="step__n">03</span>
           <h3 data-i18n="step.3.h">Design e código</h3>
-          <p data-i18n="step.3.p">Construo a página com as suas cores, fotos reais e movimento no lugar certo.</p>
+          <p data-i18n="step.3.p">Suas cores, fotos reais e movimento no lugar certo.</p>
         </div>
         <div class="step fade" style="--d:.22s">
           <span class="step__n">04</span>
           <h3 data-i18n="step.4.h">Publicação</h3>
-          <p data-i18n="step.4.p">Testo no celular, no tablet e no computador. Depois coloco no ar, no seu domínio.</p>
+          <p data-i18n="step.4.p">Celular, tablet, computador: testado. Depois, no ar, no seu domínio.</p>
         </div>
       </div>
     </div>
@@ -999,27 +978,27 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
           </h2>
         </div>
         <div class="people__body">
-          <p class="fade" style="--d:.12s" data-i18n="people.p1">Sou o Wellyson. Faço sites em Blumenau, do primeiro rascunho até a publicação.</p>
-          <p class="fade" style="--d:.2s" data-i18n="people.p2">Cada projeto começa com uma conversa e um objetivo: mais gente chamando no WhatsApp, mais gente agendando, mais gente comprando. O design existe pra isso.</p>
-          <p class="fade" style="--d:.28s" data-i18n="people.p3">Trabalho sozinho e falo direto com você em todas as etapas. Sem intermediário, sem agência no meio.</p>
+          <p class="fade" style="--d:.12s" data-i18n="people.p1">Sou o Wellyson. Sites em Blumenau, do rascunho ao ar.</p>
+          <p class="fade" style="--d:.2s" data-i18n="people.p2">Todo projeto tem um objetivo: mais gente chamando, agendando, comprando. O design existe pra isso.</p>
+          <p class="fade" style="--d:.28s" data-i18n="people.p3">Trabalho sozinho e falo direto com você. Sem intermediário, sem agência.</p>
         </div>
       </div>
       <div class="people__notes">
         <div class="note fade" style="--d:.04s">
           <b><i>01</i><span data-i18n="note.1.h">Você fala comigo</span></b>
-          <p data-i18n="note.1.p">Sem gerente de conta e sem equipe no meio. Quem escreve é quem publica.</p>
+          <p data-i18n="note.1.p">Sem gerente, sem equipe. Eu escrevo, eu publico.</p>
         </div>
         <div class="note fade" style="--d:.1s">
           <b><i>02</i><span data-i18n="note.2.h">O texto vem primeiro</span></b>
-          <p data-i18n="note.2.p">As seções nascem antes do desenho. Se a frase não convence, o layout não salva.</p>
+          <p data-i18n="note.2.p">Se a frase não convence, o layout não salva.</p>
         </div>
         <div class="note fade" style="--d:.16s">
           <b><i>03</i><span data-i18n="note.3.h">Sem template</span></b>
-          <p data-i18n="note.3.p">Cada site começa em branco, com as cores, as fotos e os serviços do seu negócio.</p>
+          <p data-i18n="note.3.p">Página em branco, suas cores, fotos e serviços.</p>
         </div>
         <div class="note fade" style="--d:.22s">
           <b><i>04</i><span data-i18n="note.4.h">Publicado é o que vale</span></b>
-          <p data-i18n="note.4.p">Testo no celular e no computador. Só considero pronto quando está no ar, no seu domínio.</p>
+          <p data-i18n="note.4.p">Testo no celular e no computador. Pronto é no ar.</p>
         </div>
       </div>
     </div>
@@ -1039,13 +1018,13 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
           </h2>
           <div class="bio__body">
             <span class="lang-pt">
-              <p class="fade" style="--d:.14s">Eu sou o Wellyson, tenho 18 anos e moro em Blumenau, no sul do Brasil. Há três anos eu edito vídeo e cuido das redes sociais de negócios de outras pessoas, e agora eu também construo os sites: design, texto e publicação.</p>
+              <p class="fade" style="--d:.14s">Sou o Wellyson, 18 anos, de Blumenau, no sul do Brasil. Há três anos edito vídeo e cuido das redes de outros negócios; agora construo os sites também: design, texto e publicação.</p>
               <p class="fade" style="--d:.2s">Estudei marketing digital e redes sociais com a HubSpot, e edito no CapCut e no DaVinci Resolve.</p>
               <p class="fade" style="--d:.26s">Trabalho com poucos clientes ao mesmo tempo e respondo minhas próprias mensagens.</p>
             </span>
             <span class="lang-en">
-              <p class="fade" style="--d:.14s">I'm Wellyson, 18, from Blumenau in southern Brazil. I've spent three years editing video and running social media for other people's businesses, and now I build the sites too: design, copy and launch.</p>
-              <p class="fade" style="--d:.2s">I studied digital marketing and social media with HubSpot, and I edit in CapCut and DaVinci Resolve.</p>
+              <p class="fade" style="--d:.14s">I'm Wellyson, 18, from Blumenau, southern Brazil. Three years of video editing and social media for other businesses, now building sites too: design, copy, launch.</p>
+              <p class="fade" style="--d:.2s">I studied digital marketing and social media with HubSpot, and edit in CapCut and DaVinci Resolve.</p>
               <p class="fade" style="--d:.26s">I work with a few clients at a time and I answer my own messages.</p>
             </span>
           </div>
@@ -1088,7 +1067,7 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   <!-- ============ OFFER: FREE SAMPLE SITE ============ -->
   <section class="offer" id="offer" aria-labelledby="offer-title">
     <h2 class="display offer__title fade" id="offer-title" data-i18n="offer.h">Want to see your business as a website before you pay?</h2>
-    <p class="offer__lead fade" style="--d:.08s" data-i18n="offer.p">A first version of your site, made before you pay anything. If you like it, we go live.</p>
+    <p class="offer__lead fade" style="--d:.08s" data-i18n="offer.p">A first version of your site. Like it? We go live.</p>
     <div class="offer__cta fade" style="--d:.16s">
       <a class="btn btn--primary" href="https://wa.me/5547992130613" target="_blank" rel="noopener" data-sample-open aria-haspopup="dialog" aria-controls="sample-dialog"><span data-i18n="cta.sample">Get a free sample site</span><i aria-hidden="true"></i></a>
     </div>
@@ -1179,19 +1158,19 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
       's3.alt': 'Mannequin Café demo site', 's3.name': 'Mannequin Café', 's3.tag': 'Coffee shop',
       'intro.k': 'Profile',
       'intro.a.h': 'What I do', 'intro.a.p': 'Business websites, landing pages, menus, simple shops and booking pages.',
-      'intro.b.h': 'How I deliver', 'intro.b.p': 'A project finished in 7 days, with the domain and publishing handled by me.',
-      'intro.c.h': 'Who it\'s for', 'intro.c.p': 'Local businesses that need a digital presence that sells, not a digital business card.',
+      'intro.b.h': 'How I deliver', 'intro.b.p': 'Done in 7 days, domain and publishing on me.',
+      'intro.c.h': 'Who it\'s for', 'intro.c.p': 'Local businesses: a site that sells, not a business card.',
       'facts.k': 'Facts',
       'facts.1.h': 'Projects', 'facts.1.p': 'Complete websites, made by hand, from copy to publishing.',
       'facts.2.h': 'Demo sites', 'facts.2.p': 'Six demo projects I designed and built to show how I work.',
       'facts.3.h': 'Timeline', 'facts.3.p': '7 days to get the site live, with copy, design and publishing.',
       'facts.4.h': 'Service', 'facts.4.p': 'Blumenau, SC. All of Brazil, remote, directly with me.',
       'process.k': 'Process',
-      'process.lead': 'Four steps, one direct contact. You follow every step through to publishing.',
-      'step.1.h': 'Briefing', 'step.1.p': 'I understand the business, the city, the customer and the single action the site has to trigger.',
-      'step.2.h': 'Structure', 'step.2.p': 'I write the copy and lay out the sections before designing. No good copy, no good layout.',
-      'step.3.h': 'Design and code', 'step.3.p': 'I build the page with your colours, real photos and motion in the right place.',
-      'step.4.h': 'Publishing', 'step.4.p': 'I test on phone, tablet and desktop. Then I put it live, on your domain.',
+      'process.lead': 'Four steps, direct contact, through to publishing.',
+      'step.1.h': 'Briefing', 'step.1.p': 'The business, the customer, the one action the site must trigger.',
+      'step.2.h': 'Structure', 'step.2.p': 'Copy and sections before design. Bad copy, bad layout.',
+      'step.3.h': 'Design and code', 'step.3.p': 'Your colours, real photos, motion in the right place.',
+      'step.4.h': 'Publishing', 'step.4.p': 'Phone, tablet, desktop: tested. Then live on your domain.',
       'work.k': 'Work',
       'work.note': 'Demo sites I designed and built. Not client work.',
       'film.label': 'See how it looks', 'film.play': 'Play video', 'film.pause': 'Pause video',
@@ -1214,20 +1193,20 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
       'm.7': 'Light pages: fast even on bad 4G.',
       'm.8': 'Published and tested, not promised.',
       'people.k': 'People & Process',
-      'people.p1': 'I\'m Wellyson. I build websites in Blumenau, from the first draft to publishing.',
-      'people.p2': 'Every project starts with a conversation and a goal: more people messaging on WhatsApp, more people booking, more people buying. Design exists for that.',
-      'people.p3': 'I work alone and talk to you directly at every step. No middleman, no agency in between.',
-      'note.1.h': 'You talk to me', 'note.1.p': 'No account manager and no team in between. The one who writes is the one who publishes.',
-      'note.2.h': 'Copy comes first', 'note.2.p': 'Sections are born before the drawing. If the sentence doesn\'t convince, layout won\'t save it.',
-      'note.3.h': 'No templates', 'note.3.p': 'Every site starts blank, with your business\'s colours, photos and services.',
-      'note.4.h': 'Live is what counts', 'note.4.p': 'I test on phone and desktop. I only call it done when it is live, on your domain.',
+      'people.p1': 'I\'m Wellyson. I build sites in Blumenau, draft to live.',
+      'people.p2': 'Every project has a goal: more people messaging, booking, buying. Design exists for that.',
+      'people.p3': 'I work alone and talk to you directly. No middleman, no agency.',
+      'note.1.h': 'You talk to me', 'note.1.p': 'No account manager, no team. I write it, I publish it.',
+      'note.2.h': 'Copy comes first', 'note.2.p': 'If the sentence doesn\'t convince, layout won\'t save it.',
+      'note.3.h': 'No templates', 'note.3.p': 'Blank page, your colours, photos and services.',
+      'note.4.h': 'Live is what counts', 'note.4.p': 'Tested on phone and desktop. Done means live.',
       'bio.k': 'About me', 'bio.alt': 'Wellyson Seixas, black and white portrait',
       'contact.k': 'Contact',
       'contact.lead': 'Message me on WhatsApp and tell me what you need. Same-day reply.',
       'cta.book': 'Book a conversation',
       'cta.sample': 'Get a free sample site',
       'offer.h': 'Want to see your business as a website before you pay?',
-      'offer.p': 'A first version of your site, made before you pay anything. If you like it, we go live.',
+      'offer.p': 'A first version of your site. Like it? We go live.',
       'sample.title': 'Get a free sample site',
       'sample.lead': 'Tell me what you need. I open WhatsApp with your message ready to send.',
       'sample.f1': 'What do you want?',
@@ -1256,19 +1235,19 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
       's3.alt': 'Site de demonstração Mannequin Café', 's3.name': 'Mannequin Café', 's3.tag': 'Cafeteria',
       'intro.k': 'Perfil',
       'intro.a.h': 'O que faço', 'intro.a.p': 'Sites institucionais, landing pages, cardápios, lojas simples e páginas de agendamento.',
-      'intro.b.h': 'Como entrego', 'intro.b.p': 'Projeto fechado em 7 dias, com o domínio e a publicação no ar por minha conta.',
-      'intro.c.h': 'Pra quem', 'intro.c.p': 'Negócios locais que precisam de uma presença digital que vende, não de um cartão de visitas.',
+      'intro.b.h': 'Como entrego', 'intro.b.p': 'Pronto em 7 dias, domínio e publicação por minha conta.',
+      'intro.c.h': 'Pra quem', 'intro.c.p': 'Negócios locais: um site que vende, não um cartão de visitas.',
       'facts.k': 'Fatos',
       'facts.1.h': 'Projetos', 'facts.1.p': 'Sites completos, feitos à mão, do texto à publicação.',
       'facts.2.h': 'Sites de demonstração', 'facts.2.p': 'Seis projetos de demonstração que eu desenhei e construí para mostrar como eu trabalho.',
       'facts.3.h': 'Prazo', 'facts.3.p': '7 dias para o site no ar, com texto, design e publicação.',
       'facts.4.h': 'Atendimento', 'facts.4.p': 'Blumenau, SC. Brasil inteiro, à distância, direto comigo.',
       'process.k': 'Processo',
-      'process.lead': 'Quatro etapas, um contato direto. Você acompanha cada passo até a publicação.',
-      'step.1.h': 'Briefing', 'step.1.p': 'Entendo o negócio, a cidade, o cliente e a única ação que o site precisa provocar.',
-      'step.2.h': 'Estrutura', 'step.2.p': 'Escrevo o texto e monto as seções antes de desenhar. Sem texto bom, não existe layout bom.',
-      'step.3.h': 'Design e código', 'step.3.p': 'Construo a página com as suas cores, fotos reais e movimento no lugar certo.',
-      'step.4.h': 'Publicação', 'step.4.p': 'Testo no celular, no tablet e no computador. Depois coloco no ar, no seu domínio.',
+      'process.lead': 'Quatro etapas, contato direto, até publicar.',
+      'step.1.h': 'Briefing', 'step.1.p': 'O negócio, o cliente e a ação que o site precisa provocar.',
+      'step.2.h': 'Estrutura', 'step.2.p': 'Texto antes do desenho. Sem texto bom, não há layout bom.',
+      'step.3.h': 'Design e código', 'step.3.p': 'Suas cores, fotos reais e movimento no lugar certo.',
+      'step.4.h': 'Publicação', 'step.4.p': 'Celular, tablet, computador: testado. Depois, no ar, no seu domínio.',
       'work.k': 'Trabalhos',
       'work.note': 'Sites de demonstração que eu desenhei e construí. Não é trabalho de cliente.',
       'film.label': 'Veja como fica', 'film.play': 'Reproduzir vídeo', 'film.pause': 'Pausar vídeo',
@@ -1291,20 +1270,20 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
       'm.7': 'Página leve: carrega rápido até no 4G ruim.',
       'm.8': 'Publicado e testado, não prometido.',
       'people.k': 'Pessoas & Processo',
-      'people.p1': 'Sou o Wellyson. Faço sites em Blumenau, do primeiro rascunho até a publicação.',
-      'people.p2': 'Cada projeto começa com uma conversa e um objetivo: mais gente chamando no WhatsApp, mais gente agendando, mais gente comprando. O design existe pra isso.',
-      'people.p3': 'Trabalho sozinho e falo direto com você em todas as etapas. Sem intermediário, sem agência no meio.',
-      'note.1.h': 'Você fala comigo', 'note.1.p': 'Sem gerente de conta e sem equipe no meio. Quem escreve é quem publica.',
-      'note.2.h': 'O texto vem primeiro', 'note.2.p': 'As seções nascem antes do desenho. Se a frase não convence, o layout não salva.',
-      'note.3.h': 'Sem template', 'note.3.p': 'Cada site começa em branco, com as cores, as fotos e os serviços do seu negócio.',
-      'note.4.h': 'Publicado é o que vale', 'note.4.p': 'Testo no celular e no computador. Só considero pronto quando está no ar, no seu domínio.',
+      'people.p1': 'Sou o Wellyson. Sites em Blumenau, do rascunho ao ar.',
+      'people.p2': 'Todo projeto tem um objetivo: mais gente chamando, agendando, comprando. O design existe pra isso.',
+      'people.p3': 'Trabalho sozinho e falo direto com você. Sem intermediário, sem agência.',
+      'note.1.h': 'Você fala comigo', 'note.1.p': 'Sem gerente, sem equipe. Eu escrevo, eu publico.',
+      'note.2.h': 'O texto vem primeiro', 'note.2.p': 'Se a frase não convence, o layout não salva.',
+      'note.3.h': 'Sem template', 'note.3.p': 'Página em branco, suas cores, fotos e serviços.',
+      'note.4.h': 'Publicado é o que vale', 'note.4.p': 'Testo no celular e no computador. Pronto é no ar.',
       'bio.k': 'Sobre mim', 'bio.alt': 'Wellyson Seixas, retrato em preto e branco',
       'contact.k': 'Contato',
       'contact.lead': 'Me chama no WhatsApp e conta o que você precisa. Resposta no mesmo dia.',
       'cta.book': 'Agendar uma conversa',
       'cta.sample': 'Receba um site de amostra grátis',
       'offer.h': 'Quer ver teu negócio como site antes de pagar?',
-      'offer.p': 'Uma primeira versão do teu site, feita antes de pagar nada. Se gostar, a gente coloca no ar.',
+      'offer.p': 'Uma primeira versão do teu site. Se gostar, vai pro ar.',
       'sample.title': 'Receba um site de amostra grátis',
       'sample.lead': 'Me conta o que você precisa. Eu abro o WhatsApp com a tua mensagem pronta pra enviar.',
       'sample.f1': 'O que você quer?',
