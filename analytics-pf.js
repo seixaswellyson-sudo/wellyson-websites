@@ -5,7 +5,7 @@
   var EP = 'https://script.google.com/macros/s/AKfycbzcBMnN1Jps4zhwIpAhpyIRjlHTwki0V3Uao2sDwZQHz6r6VvxeVMps8HR9VHZVH38Ikw/exec';
   if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(EP)) return;
   var CONSENT = 'portfolio.pf.analytics.v1';
-  var SECTIONS = { inicio:'header.hero', processo:'#how', inclui:'#get', projetos:'#work', contato:'#contact', rodape:'footer' };
+  var SECTIONS = { inicio:'#index', processo:'#process', inclui:'#offer', projetos:'#work', contato:'#contact', rodape:'footer' };
   var NAMES = Object.keys(SECTIONS);
   if (location.hostname !== 'seixaswellyson-sudo.github.io' || location.pathname !== PATH ||
       !window.crypto || !crypto.getRandomValues || navigator.globalPrivacyControl ||
