@@ -60,9 +60,9 @@ h1,h2,h3,h4,p,figure,dl,dd{margin:0}
 html.is-dark .top{--text:#F5F5F5;--text-72:rgba(245,245,245,.72);--muted:#9B9B9B;--line:rgba(255,255,255,.12);
   background:rgba(10,10,12,.82)}
 html.is-dark .top.is-stuck{background:rgba(10,10,12,.93)}
-.top__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.top__in{display:flex;align-items:center;min-height:68px}
 .brand{display:inline-flex;align-items:baseline;font-family:var(--display);font-weight:700;text-transform:uppercase;
-  font-size:clamp(17px,1.7vw,20px);letter-spacing:.06em;line-height:1;color:var(--text);text-decoration:none;white-space:nowrap}
+  font-size:clamp(17px,1.7vw,20px);letter-spacing:.06em;line-height:1;color:var(--text);text-decoration:none;white-space:nowrap;margin-right:auto}
 .brand i{font-style:normal;color:var(--accent);margin-left:.06em;text-shadow:0 1px 12px rgba(225,19,19,.35)}
 .nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
 .nav a{position:relative;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--text-72);text-decoration:none;padding:6px 0}
@@ -72,6 +72,8 @@ html.is-dark .top.is-stuck{background:rgba(10,10,12,.93)}
 @media (max-width:520px){.nav{gap:14px}.nav a{font-size:13px}}
 /* seletor PT/EN */
 .top__end{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px)}
+.top__tools{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);margin-left:clamp(12px,1.6vw,22px)}
+.top__end .lang--panel{display:none}
 .lang{display:inline-flex;align-items:center;gap:7px;font-size:clamp(13px,1.05vw,15px);font-weight:600;letter-spacing:.02em;line-height:1;color:var(--muted);white-space:nowrap}
 .lang__label{font-weight:500;color:var(--muted)}
 .lang__sep{color:var(--muted);opacity:.55;font-weight:400}
@@ -345,8 +347,13 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
 /* ---------- menu hamburguer no celular (ate 640px): links + PT/EN dentro do painel ---------- */
 .menu-btn{display:none}
 @media (max-width:640px){
-  .top__in{position:relative}
-  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0 10px;
+  .top__in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "lang menu";align-items:center;column-gap:8px;min-height:68px;padding-top:6px;padding-bottom:6px}
+  .brand{grid-area:brand;margin-right:0;justify-self:start}
+  .top__tools{display:contents}
+  .lang--top{grid-area:lang;justify-self:end;font-size:14px}
+  .lang--top .lang__label{display:none}
+  .menu-btn{grid-area:menu;align-self:center}
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0 10px;place-self:center end;
     border:0;border-radius:10px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .menu-btn span{display:block;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .3s var(--ease),opacity .2s var(--ease)}
   .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -364,7 +371,7 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
   .top__end .nav{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%}
   .top__end .nav a{font-size:18px;font-weight:600;letter-spacing:0;color:var(--text);padding:15px 0;border-bottom:1px solid var(--line)}
   .top__end .nav a::after{display:none}
-  .top__end .lang{margin-top:16px;font-size:14px;align-self:flex-start}
+  .top__end .lang--panel{display:inline-flex;margin-top:16px;font-size:14px;align-self:flex-start}
 }
 @media (max-width:460px){.brand{font-size:16px}}
 @media (max-width:340px){.brand{font-size:14.5px}}
@@ -393,16 +400,24 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
         <a href="#sobre" data-i18n="navAbout">Sobre</a>
         <a href="#contato" data-i18n="navContact">Contato</a>
       </nav>
-      <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="langAria">
+      <div class="lang lang--panel" role="group" aria-label="Idioma" data-i18n-aria="langAria">
         <span class="lang__label" data-i18n="langLabel">Idioma</span>
         <button type="button" data-lang="pt" aria-pressed="true" data-i18n="langPt">Português</button>
         <span class="lang__sep" aria-hidden="true">|</span>
         <button type="button" data-lang="en" aria-pressed="false" data-i18n="langEn">English</button>
       </div>
     </div>
-    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile" data-i18n-aria="menuAria">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="top__tools">
+      <div class="lang lang--top" role="group" aria-label="Idioma" data-i18n-aria="langAria">
+        <span class="lang__label" data-i18n="langLabel">Idioma</span>
+        <button type="button" data-lang="pt" aria-pressed="true" data-i18n="langPt">Português</button>
+        <span class="lang__sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false" data-i18n="langEn">English</button>
+      </div>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile" data-i18n-aria="menuAria">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
