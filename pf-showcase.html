@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wellyson Seixas — Sites profissionais que convertem</title>
+<meta name="description" content="Sites profissionais que convertem visitantes em clientes. Eu cuido de estratégia, texto, design, imagens e publicação: você recebe o site pronto, no seu domínio. Blumenau, SC.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wellyson Seixas — Web Creator">
+<meta property="og:description" content="Sites profissionais que convertem visitantes em clientes. Você recebe o site pronto, no seu domínio.">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Wellyson Seixas — Web Creator (página nova, do zero)
+   Branco #FFFFFF · Preto #111111 · Vermelho #E11313 · Faixa preta #0A0A0C
+   Fontes: Space Grotesk (títulos), Inter (texto)
+   ============================================================ */
+:root{
+  --bg:#FFFFFF;          /* fundo branco puro */
+  --surface:#FFFFFF;     /* cards e painéis sobre o branco */
+  --text:#111111;        /* texto */
+  --accent:#E11313;      /* vermelho de destaque */
+  --muted:#6A6A6A;       /* apoio (textos secundários) */
+  --ink:#0A0A0C;         /* faixa preta de contraste */
+  --text-72:rgba(17,17,17,.72);
+  --line:rgba(17,17,17,.12);
+  --elev:0 1px 2px rgba(17,17,17,.05),0 34px 60px -36px rgba(17,17,17,.34);
+  --elev-lg:0 2px 3px rgba(17,17,17,.05),0 60px 110px -55px rgba(17,17,17,.34);
+  --display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+  --max:1160px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+::selection{background:var(--accent);color:#FFFFFF}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;padding:12px 18px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
+.skip:focus{left:0}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- topo ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.top.is-stuck{background:rgba(255,255,255,.93)}
+.top.is-stuck::after{opacity:1}
+/* pagina invertida para preto (rolagem dentro da forma): o topo muda de cor no mesmo instante que o resto */
+html.is-dark .top{--text:#F5F5F5;--text-72:rgba(245,245,245,.72);--muted:#9B9B9B;--line:rgba(255,255,255,.12);
+  background:rgba(10,10,12,.82)}
+html.is-dark .top.is-stuck{background:rgba(10,10,12,.93)}
+.top__in{display:flex;align-items:center;min-height:68px}
+.brand{display:inline-flex;align-items:baseline;font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(17px,1.7vw,20px);letter-spacing:.06em;line-height:1;color:var(--text);text-decoration:none;white-space:nowrap;margin-right:auto}
+.brand i{font-style:normal;color:var(--accent);margin-left:.06em;text-shadow:0 1px 12px rgba(225,19,19,.35)}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
+.nav a{position:relative;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--text-72);text-decoration:none;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.nav a:hover,.nav a:focus-visible{color:var(--text)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+@media (max-width:520px){.nav{gap:14px}.nav a{font-size:13px}}
+/* seletor PT/EN */
+.top__end{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px)}
+.top__tools{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);margin-left:clamp(12px,1.6vw,22px)}
+.top__end .lang--panel{display:none}
+.lang{display:inline-flex;align-items:center;gap:7px;font-size:clamp(13px,1.05vw,15px);font-weight:600;letter-spacing:.02em;line-height:1;color:var(--muted);white-space:nowrap}
+.lang__label{font-weight:500;color:var(--muted)}
+.lang__sep{color:var(--muted);opacity:.55;font-weight:400}
+.lang button{appearance:none;margin:0;border:0;background:none;color:var(--muted);font:inherit;letter-spacing:inherit;line-height:1;padding:6px 1px;cursor:pointer;position:relative}
+.lang button::after{content:"";position:absolute;left:1px;right:1px;bottom:0;height:1.6px;background:var(--accent);transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s var(--ease)}
+.lang button:hover{color:var(--text)}
+.lang button.is-on{color:var(--text)}
+.lang button.is-on::after{transform:scaleX(1);transform-origin:0 50%}
+.lang button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
+  font-family:var(--body);font-weight:600;font-size:16px;line-height:1;letter-spacing:.01em;text-decoration:none;white-space:nowrap;
+  border:1.5px solid transparent;transition:transform .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),color .35s var(--ease)}
+.btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.btn--accent{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(17,17,17,.08),0 18px 34px -18px rgba(225,19,19,.6)}
+.btn--accent:hover,.btn--accent:focus-visible{background:#FF1F1F;transform:translateY(-2px);box-shadow:0 2px 4px rgba(17,17,17,.1),0 26px 48px -18px rgba(225,19,19,.7)}
+.btn--accent:hover svg,.btn--accent:focus-visible svg{transform:translate(2px,-2px)}
+.btn--ghost{border-color:rgba(17,17,17,.24);background:transparent;color:var(--text)}
+.btn--ghost:hover,.btn--ghost:focus-visible{border-color:var(--accent);background:rgba(225,19,19,.04);transform:translateY(-2px)}
+
+/* ---------- títulos de seção ---------- */
+.sec{position:relative;padding:clamp(72px,10vw,132px) 0}
+.kicker{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.kicker b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--accent)}
+.kicker::after{content:"";width:34px;height:1px;background:rgba(17,17,17,.22)}
+.h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(36px,5.8vw,78px);line-height:.96;letter-spacing:.004em;
+  color:var(--text);margin-top:clamp(14px,1.6vw,22px);text-wrap:balance}
+.h2 em{font-style:normal;color:var(--accent);text-shadow:0 0 40px rgba(225,19,19,.26)}
+
+/* ---------- hero: simples — título + WhatsApp ---------- */
+.hero{position:relative;display:flex;align-items:center;overflow:hidden;
+  min-height:clamp(540px,90svh,940px);padding:clamp(64px,10vh,110px) 0 clamp(64px,9vh,100px)}
+.hero__glow{position:absolute;inset:-22% -14%;pointer-events:none;transform:translate3d(0,calc(var(--gy,0) * 1px),0);will-change:transform;
+  background:
+    radial-gradient(38% 44% at 80% 18%,rgba(225,19,19,.34) 0%,rgba(225,19,19,.14) 36%,rgba(225,19,19,.045) 62%,rgba(225,19,19,0) 86%),
+    radial-gradient(44% 48% at 10% 92%,rgba(225,19,19,.15) 0%,rgba(225,19,19,.05) 46%,rgba(225,19,19,0) 80%);
+  filter:blur(44px) saturate(1.08)}
+.hero__glow::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(44% 40% at 32% 54%,rgba(17,17,17,.09) 0%,rgba(17,17,17,.03) 46%,rgba(17,17,17,0) 80%);
+  filter:blur(38px)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,#FFFFFF 0%,rgba(255,255,255,0) 17%),
+    linear-gradient(0deg,#FFFFFF 0%,rgba(255,255,255,0) 19%),
+    linear-gradient(90deg,#FFFFFF 0%,rgba(255,255,255,0) 13%),
+    linear-gradient(270deg,#FFFFFF 0%,rgba(255,255,255,0) 15%)}
+.hero__in{position:relative;z-index:1;width:100%}
+.hero__eyebrow{display:inline-block;font-family:var(--display);font-weight:600;font-size:clamp(15px,1.55vw,20px);line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  text-shadow:0 1px 18px rgba(225,19,19,.16)}
+.hero__title{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(38px,6.1vw,94px);line-height:.98;letter-spacing:-.025em;
+  color:var(--text);margin-top:clamp(12px,1.4vw,20px);max-width:20ch;text-wrap:balance}
+.hero__title em{font-style:normal;color:var(--accent);text-shadow:0 0 50px rgba(225,19,19,.28)}
+.hero__sub{margin-top:clamp(18px,2.2vw,28px);max-width:36rem;font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:var(--text-72)}
+.hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:clamp(26px,3.4vw,40px)}
+.hero .btn{animation:rise .9s var(--ease) both}
+.hero__eyebrow{animation:rise .9s var(--ease) .06s both}
+.hero__title{animation:rise 1s var(--ease) .14s both}
+.hero__sub{animation:rise 1s var(--ease) .24s both}
+.hero__cta .btn:nth-child(1){animation-delay:.34s}
+.hero__cta .btn:nth-child(2){animation-delay:.42s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- projetos: destaque em video + faixa continua de videos ---------- */
+.proj{background:var(--bg);overflow:hidden}
+.proj__head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end;gap:clamp(20px,4vw,64px)}
+.proj__note{font-size:clamp(14px,1.1vw,16px);line-height:1.65;color:var(--muted);max-width:28rem;justify-self:end}
+.show{margin-top:clamp(32px,4.4vw,60px)}
+.show__lead{position:relative;width:100%;aspect-ratio:16/10;max-height:min(76vh,780px);overflow:hidden;border-radius:22px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--elev)}
+.show__lead video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.reel{--reel-gap:clamp(16px,1.8vw,28px);margin:var(--reel-gap) calc(50% - 50vw) 0;overflow:hidden}
+.reel__track{display:flex;width:max-content;animation:reel 48s linear infinite;will-change:transform}
+.reel__group{display:flex;gap:var(--reel-gap);padding-right:var(--reel-gap);flex:none}
+.reel__card{position:relative;flex:none;width:clamp(250px,27vw,440px);aspect-ratio:16/10;overflow:hidden;border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--elev)}
+.reel__card video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@keyframes reel{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+
+/* ---------- sobre mim (sem foto) ---------- */
+.sobre{background:var(--bg);box-shadow:0 -70px 90px -80px rgba(17,17,17,.32),0 70px 90px -80px rgba(17,17,17,.26)}
+.sobre__in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:start;gap:clamp(32px,5vw,88px)}
+.sobre__body{margin-top:clamp(22px,2.6vw,36px);max-width:40rem}
+.sobre__body p{font-size:clamp(16px,1.3vw,19px);line-height:1.72;color:var(--text-72)}
+.sobre__body p:first-child{color:var(--text)}
+.sobre__body p + p{margin-top:1em}
+.sobre__side{padding-top:clamp(4px,5.4vw,76px)}
+.sobre__side dl{display:grid;gap:0;border-top:1px solid var(--line);box-shadow:0 34px 54px -48px rgba(17,17,17,.5)}
+.sobre__side dl > div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.sobre__side dt{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.sobre__side dd{font-size:15px;line-height:1.5;color:var(--text)}
+.sobre__side dd b{color:var(--accent);font-weight:600}
+/* o que está incluído: bloco abaixo do texto e da tabela, dentro do Sobre */
+.inc{grid-column:1 / -1;margin-top:clamp(4px,1vw,12px);padding-top:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+.inc__kicker{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.inc__kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px rgba(225,19,19,.5)}
+.inc__title{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.5vw,48px);line-height:1;letter-spacing:-.005em;color:var(--text);margin-top:0;max-width:23ch;text-wrap:balance}
+.inc__title em{font-style:normal;color:var(--accent);text-shadow:0 0 40px rgba(225,19,19,.26)}
+.inc__list{counter-reset:inc;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px);margin:clamp(22px,3vw,36px) 0 0;padding:0;border-top:1px solid var(--line)}
+.inc__list li{counter-increment:inc;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:3px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--text-72)}
+.inc__list li::before{content:counter(inc,decimal-leading-zero);grid-row:1 / span 2;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--accent);padding-top:4px}
+.inc__list b{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.01em;line-height:1.25;color:var(--text)}
+.inc__list span{grid-column:2}
+
+/* ---------- a forma: estrela 2D chapada que gira, abre e inverte a pagina para preto ----------
+   Sem JS (ou com movimento reduzido): fica estatica, aberta e clara sobre o preto.
+   Com JS: a secao e alta (240vh), o miolo fica preso na tela e o progresso da rolagem
+   controla rotacao, abertura das linhas, escala, cor da forma e o fundo branco -> preto. */
+.star{position:relative;padding:clamp(72px,10vw,120px) 0;background:var(--ink);text-align:center}
+.star__sticky{display:flex;align-items:center;justify-content:center}
+.star__shape{display:block;width:min(64vmin,400px);height:auto;margin:0 auto;overflow:visible;color:#E8E8E8}
+.star__rot{transform-origin:0 0;transform-box:view-box}
+.star__arm line{stroke:currentColor;stroke-width:6;stroke-linecap:round}
+.star__arm circle,.star__core{fill:currentColor}
+.js .star{height:190vh;padding:0;background:var(--ink)}
+.js .star__sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:#FFFFFF}
+.js .star__shape{width:min(74vmin,520px);color:#2B2B2B}
+
+/* ---------- a foto: aparece uma vez, no fim, antes do contato ---------- */
+.foto{position:relative;overflow:hidden;padding:clamp(28px,4.5vw,64px) 0 clamp(56px,7vw,100px);background:var(--ink);text-align:center}
+.foto__word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(64px,14vw,200px);line-height:.8;letter-spacing:-.03em;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none;user-select:none}
+.foto__glow{position:absolute;left:50%;top:50%;z-index:0;width:min(560px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;will-change:transform;
+  background:radial-gradient(closest-side,rgba(225,19,19,.42) 0%,rgba(225,19,19,.14) 48%,rgba(225,19,19,0) 78%);filter:blur(38px)}
+.foto__parallax{position:relative;z-index:2;display:inline-block;will-change:transform}
+.foto__card{position:relative;display:block;width:min(290px,72vw);margin:0;border-radius:20px;overflow:hidden;
+  background:var(--ink);border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 30px 90px -34px rgba(225,19,19,.5),0 0 0 1px rgba(255,255,255,.08)}
+.foto__card img{width:100%;aspect-ratio:290/412;object-fit:cover;object-position:50% 30%}
+
+/* ---------- contato ---------- */
+.contato{background:var(--bg);padding-top:0}
+.contato__panel{position:relative;overflow:hidden;border-radius:26px;background:var(--surface);border:1px solid var(--line);
+  padding:clamp(32px,5.6vw,84px);
+  box-shadow:var(--elev-lg)}
+.contato__panel::before{content:"";position:absolute;right:-18%;top:-46%;width:min(620px,90%);aspect-ratio:1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(225,19,19,.16) 0%,rgba(225,19,19,.05) 46%,rgba(225,19,19,0) 80%);filter:blur(24px)}
+.contato__panel > *{position:relative;z-index:1}
+.contato__title{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.2vw,68px);line-height:.97;letter-spacing:.004em;
+  color:var(--text);margin-top:clamp(14px,1.6vw,22px);max-width:19ch;text-wrap:balance}
+.contato__title em{font-style:normal;color:var(--accent);text-shadow:0 0 42px rgba(225,19,19,.24)}
+.contato__lead{margin-top:clamp(16px,1.8vw,24px);max-width:34rem;font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:var(--text-72)}
+/* formulário: amostra grátis -> monta a mensagem e abre o WhatsApp (sem backend) */
+.form{margin-top:clamp(24px,3vw,36px);max-width:44rem}
+.form__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field--wide{grid-column:1 / -1}
+.field span{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea{width:100%;min-height:52px;margin:0;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.05);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45;
+  transition:border-color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+.field textarea{min-height:104px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgba(245,245,245,.36)}
+.field input:hover,.field textarea:hover{border-color:rgba(255,255,255,.3)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(225,19,19,.22)}
+.field input:focus-visible,.field textarea:focus-visible{outline:none}
+.form__foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
+.form__note{font-size:13px;line-height:1.5;color:var(--muted)}
+.form__status{margin-top:14px;font-size:14px;line-height:1.5;color:var(--text-72);min-height:1em}
+.form__status[hidden]{display:none}
+.form__status.is-error{color:#FF6B6B}
+.contato__alt{margin-top:clamp(18px,2.2vw,26px);font-size:14px;color:var(--muted)}
+.contato__alt a{color:var(--text);text-decoration:underline;text-decoration-color:rgba(225,19,19,.7);text-decoration-thickness:2px;text-underline-offset:4px;transition:color .3s var(--ease)}
+.contato__alt a:hover,.contato__alt a:focus-visible{color:var(--accent)}
+
+/* ---------- rodapé ---------- */
+.foot{position:relative;border-top:0;padding:clamp(44px,5.6vw,72px) 0 28px;background:var(--bg);box-shadow:0 -80px 90px -80px rgba(17,17,17,.3)}
+.foot__in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,64px);align-items:start}
+.foot__brand .brand{font-size:clamp(22px,2.4vw,30px)}
+.foot__brand p:last-child{margin-top:12px;max-width:24rem;font-size:14px;line-height:1.6;color:var(--muted)}
+.foot__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.foot__cols h4{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.foot__cols a{display:block;width:fit-content;font-size:15px;color:var(--text-72);text-decoration:none;padding:4px 0;transition:color .3s var(--ease)}
+.foot__cols a:hover,.foot__cols a:focus-visible{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin-top:clamp(32px,4vw,52px);padding-top:20px;
+  border-top:1px solid rgba(17,17,17,.08);font-size:13px;color:var(--muted)}
+
+/* ---------- aviso de cookies: fica no rodapé, nunca flutuando sobre o conteúdo ---------- */
+.consent{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;
+  margin-top:clamp(28px,3.4vw,44px);padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,28px);
+  border:1px solid var(--line);border-radius:18px;background:rgba(17,17,17,.025)}
+.consent[hidden]{display:none}
+.consent__copy{max-width:46rem}
+.consent__title{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
+.consent__note{margin-top:6px;font-size:13px;line-height:1.55;color:var(--muted)}
+.consent__row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.consent__row[hidden]{display:none}
+.consent .btn{min-height:42px;padding:0 18px;font-size:14px}
+.consent__state{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;line-height:1.4;color:var(--muted)}
+.consent__state[hidden]{display:none}
+.consent__change{appearance:none;border:0;background:none;padding:2px 0;font:inherit;color:var(--text);cursor:pointer;line-height:1.4;
+  text-decoration:underline;text-decoration-color:rgba(225,19,19,.55);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.consent__change:hover,.consent__change:focus-visible{color:var(--accent)}
+/* o aviso remoto (analytics-consent-pf.js) também é reposicionado aqui dentro pelo JS */
+aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-index:auto;width:auto;max-width:none;box-sizing:border-box;
+  margin:clamp(24px,3vw,36px) 0 0;padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,28px);
+  background:rgba(17,17,17,.025);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:none;
+  font-family:var(--body);font-size:13px;line-height:1.55}
+
+/* ---------- depois da forma a pagina segue preta ate o fim: foto, contato, rodape e cookies ---------- */
+.foto,.contato,.foot{
+  --bg:#0A0A0C;          /* fundo */
+  --surface:#131316;     /* painel de contato */
+  --text:#F5F5F5;        /* texto */
+  --text-72:rgba(245,245,245,.72);
+  --muted:#9B9B9B;       /* apoio */
+  --line:rgba(255,255,255,.13);
+  --elev:0 1px 2px rgba(0,0,0,.4),0 34px 60px -36px rgba(0,0,0,.85);
+  --elev-lg:0 1px 2px rgba(0,0,0,.45),0 60px 110px -55px rgba(0,0,0,.9)}
+.contato .btn--ghost{border-color:rgba(255,255,255,.28)}
+.contato .btn--ghost:hover,.contato .btn--ghost:focus-visible{border-color:var(--accent);background:rgba(225,19,19,.14)}
+.consent .btn--ghost{border-color:rgba(255,255,255,.28)}
+.consent .btn--ghost:hover,.consent .btn--ghost:focus-visible{border-color:var(--accent);background:rgba(225,19,19,.14)}
+.contato .kicker::after{background:rgba(255,255,255,.24)}
+.foot{box-shadow:none}
+.foot__base{border-top-color:rgba(255,255,255,.1)}
+.foot .consent,aside.pf-cookie-box{background:rgba(255,255,255,.045)}
+
+/* ---------- efeitos: entrada de cada texto e imagem (fade + subida suave) e efeitos no scroll ----------
+   Tudo depende de html.js, então sem JavaScript a página aparece inteira. A animação usa fill-mode
+   "backwards": antes de entrar o bloco fica escondido, depois de entrar volta ao estilo normal (os hovers
+   e transições de cada elemento continuam valendo, sem conflito). */
+.js .fx:not(.is-in),.js .fx-img:not(.is-in){opacity:0}
+.js .fx.is-in{animation:fx-rise .75s var(--ease) var(--d,0s) backwards}
+.js .fx-img.is-in{animation:fx-rise-img .9s var(--ease) var(--d,0s) backwards}
+@keyframes fx-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fx-rise-img{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* barra fina de progresso da rolagem, presa no topo da tela */
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:80;pointer-events:none;background:rgba(17,17,17,.07)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#FF3B3B);box-shadow:0 0 14px rgba(225,19,19,.55);
+  transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+/* ---------- responsivo ---------- */
+@media (max-width:860px){
+  .proj__head{grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
+  .proj__note{justify-self:start}
+  .sobre__in{grid-template-columns:minmax(0,1fr);gap:clamp(28px,6vw,44px)}
+  .sobre__side{padding-top:0}
+  .inc__list{grid-template-columns:minmax(0,1fr)}
+  .foot__in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .form__grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hero{min-height:0;padding:clamp(34px,8vw,54px) 0 clamp(36px,9vw,58px)}
+  .btn{min-height:50px;padding:0 22px;font-size:15px}
+  .hero__title{max-width:100%;font-size:clamp(28px,9.1vw,38px)}
+}
+/* ---------- menu hamburguer no celular (ate 640px): links + PT/EN dentro do painel ---------- */
+.menu-btn{display:none}
+@media (max-width:640px){
+  .top__in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "lang menu";align-items:center;column-gap:8px;min-height:68px;padding-top:6px;padding-bottom:6px}
+  .brand{grid-area:brand;margin-right:0;justify-self:start}
+  .top__tools{display:contents}
+  .lang--top{grid-area:lang;justify-self:end;font-size:14px}
+  .lang--top .lang__label{display:none}
+  .menu-btn{grid-area:menu;align-self:center}
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0 10px;place-self:center end;
+    border:0;border-radius:10px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu-btn span{display:block;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .3s var(--ease),opacity .2s var(--ease)}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .top__end{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;
+    padding:2px var(--pad) 20px;background:#FFFFFF;border-bottom:1px solid var(--line);
+    box-shadow:0 26px 40px -26px rgba(17,17,17,.32);
+    opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;
+    transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s linear .28s}
+  .top__end.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto;
+    transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s}
+  html.is-dark .top__end{background:#0A0A0C}
+  .top__end .nav{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%}
+  .top__end .nav a{font-size:18px;font-weight:600;letter-spacing:0;color:var(--text);padding:15px 0;border-bottom:1px solid var(--line)}
+  .top__end .nav a::after{display:none}
+  .top__end .lang--panel{display:inline-flex;margin-top:16px;font-size:14px;align-self:flex-start}
+}
+@media (max-width:460px){.brand{font-size:16px}}
+@media (max-width:340px){.brand{font-size:14.5px}}
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .js .fx:not(.is-in),.js .fx-img:not(.is-in){opacity:1 !important;transform:none !important}
+  .js .star{height:auto;padding:clamp(72px,10vw,120px) 0;background:var(--ink)}
+  .js .star__sticky{position:static;height:auto;overflow:visible;background:transparent}
+  .js .star__shape{width:min(64vmin,400px)}
+  .reel{overflow-x:auto;scroll-snap-type:x mandatory}
+  .reel__track{animation:none !important;transform:none !important}
+  .reel__group[aria-hidden="true"]{display:none}
+  .reel__card{scroll-snap-align:start}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="top" id="topo">
+  <div class="wrap top__in">
+    <a class="brand" href="#inicio" aria-label="Wellyson Seixas — início" data-i18n-aria="brandAria">Wellyson Seixas<i>.</i></a>
+    <div class="top__end" id="menu-mobile">
+      <nav class="nav" aria-label="Navegação principal" data-i18n-aria="navAria">
+        <a href="#projetos" data-i18n="navWork">Projetos</a>
+        <a href="#sobre" data-i18n="navAbout">Sobre</a>
+        <a href="#contato" data-i18n="navContact">Contato</a>
+      </nav>
+      <div class="lang lang--panel" role="group" aria-label="Idioma" data-i18n-aria="langAria">
+        <span class="lang__label" data-i18n="langLabel">Idioma</span>
+        <button type="button" data-lang="pt" aria-pressed="true" data-i18n="langPt">Português</button>
+        <span class="lang__sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false" data-i18n="langEn">English</button>
+      </div>
+    </div>
+    <div class="top__tools">
+      <div class="lang lang--top" role="group" aria-label="Idioma" data-i18n-aria="langAria">
+        <span class="lang__label" data-i18n="langLabel">Idioma</span>
+        <button type="button" data-lang="pt" aria-pressed="true" data-i18n="langPt">Português</button>
+        <span class="lang__sep" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" aria-pressed="false" data-i18n="langEn">English</button>
+      </div>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile" data-i18n-aria="menuAria">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ============ HERO: simples — título + WhatsApp ============ -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <p class="hero__eyebrow" data-i18n="heroEyebrow">Sites profissionais</p>
+      <h1 class="hero__title" id="hero-title" data-i18n="heroTitle">Sites profissionais que convertem visitantes em <em>clientes.</em></h1>
+      <p class="hero__sub" data-i18n="heroSub">Eu cuido de tudo: estratégia, texto, design, imagens e publicação. Você recebe o site pronto, no seu domínio, feito pra ser encontrado no Google e escolhido pelo cliente.</p>
+      <div class="hero__cta">
+        <a class="btn btn--accent" href="#contato" data-i18n="ctaSample">Quero minha amostra grátis</a>
+        <a class="btn btn--ghost" href="https://wa.me/5547992130613?text=Oi+Wellyson%2C+quero+um+site" target="_blank" rel="noopener">
+          <span data-i18n="ctaWa">Chamar no WhatsApp</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJETOS: destaque em video (site-plum) + faixa continua (ember, anim, gloss) ============ -->
+  <section class="sec proj" id="projetos" aria-labelledby="projetos-title">
+    <div class="wrap">
+      <div class="proj__head">
+        <div>
+          <p class="kicker fx"><b>01</b><span data-i18n="kickerWork">Projetos</span></p>
+          <h2 class="h2 fx" style="--d:.08s" id="projetos-title" data-i18n="projTitle">Projetos <em>selecionados.</em></h2>
+        </div>
+        <p class="proj__note fx" style="--d:.18s" data-i18n="projNote">Sites de demonstração que eu desenhei e construí. Não é trabalho de cliente.</p>
+      </div>
+
+      <div class="show">
+        <div class="show__lead fx fx-img">
+          <video src="site-plum.mp4" width="1280" height="800" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+        </div>
+      </div>
+
+      <div class="reel">
+        <div class="reel__track">
+          <div class="reel__group">
+            <div class="reel__card"><video src="site-ember.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-anim.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-gloss.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-ember.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-anim.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-gloss.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+          </div>
+          <div class="reel__group" aria-hidden="true">
+            <div class="reel__card"><video src="site-ember.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-anim.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-gloss.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-ember.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-anim.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-gloss.mp4" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE MIM (sem foto) ============ -->
+  <section class="sec sobre" id="sobre" aria-labelledby="sobre-title">
+    <div class="wrap sobre__in">
+      <div>
+        <p class="kicker fx"><b>02</b><span data-i18n="kickerAbout">Sobre mim</span></p>
+        <h2 class="h2 fx" style="--d:.08s" id="sobre-title" data-i18n="aboutTitle">Sobre <em>mim.</em></h2>
+        <div class="sobre__body">
+          <p class="fx" style="--d:.14s" data-i18n="aboutP1">Sou o Wellyson, 18 anos, de Blumenau, no sul do Brasil. Há três anos edito vídeo e cuido das redes de outros negócios; agora construo os sites também: design, texto e publicação.</p>
+          <p class="fx" style="--d:.24s" data-i18n="aboutP2">Estudei marketing digital e redes sociais com a HubSpot, e edito no CapCut e no DaVinci Resolve.</p>
+          <p class="fx" style="--d:.34s" data-i18n="aboutP3">Trabalho com poucos clientes ao mesmo tempo e respondo minhas próprias mensagens.</p>
+        </div>
+      </div>
+
+      <aside class="sobre__side" aria-label="Resumo" data-i18n-aria="sideAria">
+        <dl>
+          <div class="fx" style="--d:.1s"><dt data-i18n="dtBase">Base</dt><dd data-i18n="ddBase">Blumenau, SC · atendimento remoto</dd></div>
+          <div class="fx" style="--d:.18s"><dt data-i18n="dtExp">Experiência</dt><dd data-i18n="ddExp">3 anos em vídeo e redes sociais</dd></div>
+          <div class="fx" style="--d:.26s"><dt data-i18n="dtTools">Ferramentas</dt><dd data-i18n="ddTools">CapCut, DaVinci Resolve, HubSpot</dd></div>
+          <div class="fx" style="--d:.34s"><dt data-i18n="dtDelivery">Entrega</dt><dd data-i18n="ddDelivery">Site pronto, no seu domínio</dd></div>
+        </dl>
+      </aside>
+
+      <div class="inc" aria-labelledby="inc-title">
+        <h3 class="inc__title fx" id="inc-title" data-i18n="svcTitle">O que eu <em>faço.</em></h3>
+        <ul class="inc__list">
+          <li class="fx" style="--d:.04s"><b data-i18n="svc1t">Estratégia</b><span data-i18n="svc1d">Quem é seu cliente e o que faz ele escolher você.</span></li>
+          <li class="fx" style="--d:.08s"><b data-i18n="svc2t">Texto que vende</b><span data-i18n="svc2d">Cada seção responde uma dúvida e leva ao contato.</span></li>
+          <li class="fx" style="--d:.12s"><b data-i18n="svc3t">Design sob medida</b><span data-i18n="svc3d">Sem template.</span></li>
+          <li class="fx" style="--d:.16s"><b data-i18n="svc4t">Imagens que valorizam o negócio</b></li>
+          <li class="fx" style="--d:.2s"><b data-i18n="svc5t">Publicação</b><span data-i18n="svc5d">Domínio, hospedagem e site no ar sem você mexer em nada.</span></li>
+          <li class="fx" style="--d:.24s"><b data-i18n="svc6t">Ser encontrado</b><span data-i18n="svc6d">SEO, GEO e AEO: estrutura pro Google e pras respostas de IA citarem você.</span></li>
+          <li class="fx" style="--d:.28s"><b data-i18n="svc7t">Depois do ar</b><span data-i18n="svc7d">Rastreamento, painel do cliente e 30 dias de acompanhamento.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A FORMA: estrela 2D chapada que gira, abre e inverte a página para preto ============ -->
+  <section class="star" id="forma" aria-hidden="true">
+    <div class="star__sticky">
+      <svg class="star__shape" viewBox="-160 -160 320 320" focusable="false">
+        <g class="star__rot">
+          <circle class="star__core" r="13"/>
+          <g class="star__arm" transform="rotate(-90)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+          <g class="star__arm" transform="rotate(-18)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+          <g class="star__arm" transform="rotate(54)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+          <g class="star__arm" transform="rotate(126)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+          <g class="star__arm" transform="rotate(198)"><line x1="0" y1="0" x2="44" y2="0"/><circle cx="44" cy="0" r="6.5"/></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ A FOTO: uma vez só, no fim, antes do contato ============ -->
+  <section class="foto" aria-label="Wellyson Seixas">
+    <div class="foto__word" aria-hidden="true">Wellyson</div>
+    <div class="foto__glow" aria-hidden="true"></div>
+    <div class="foto__parallax">
+      <figure class="foto__card fx fx-img">
+        <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo.webp" width="290" height="412" loading="lazy" decoding="async" alt="Wellyson Seixas, retrato em preto e branco">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ CONTATO ============ -->
+  <section class="sec contato" id="contato" aria-labelledby="contato-title">
+    <div class="wrap">
+      <div class="contato__panel">
+        <p class="kicker fx"><b>03</b><span data-i18n="kickerContact">Contato</span></p>
+        <h2 class="contato__title fx" style="--d:.08s" id="contato-title" data-i18n="contactTitle">Receba uma amostra do seu site, de <em>graça.</em></h2>
+        <p class="contato__lead fx" style="--d:.16s" data-i18n="contactLead">Me conta do seu negócio. Eu monto uma página dele e você vê como ficaria antes de decidir.</p>
+        <form class="form fx" style="--d:.24s" id="amostra-form" novalidate>
+          <div class="form__grid">
+            <label class="field">
+              <span data-i18n="fBiz">Nome do negócio</span>
+              <input type="text" name="negocio" autocomplete="organization" required maxlength="80" data-i18n-ph="phBiz" placeholder="Ex.: Padaria da esquina">
+            </label>
+            <label class="field">
+              <span data-i18n="fCity">Cidade</span>
+              <input type="text" name="cidade" autocomplete="address-level2" required maxlength="60" data-i18n-ph="phCity" placeholder="Ex.: Blumenau, SC">
+            </label>
+            <label class="field field--wide">
+              <span data-i18n="fWhat">O que o negócio faz</span>
+              <textarea name="oque" rows="3" required maxlength="400" data-i18n-ph="phWhat" placeholder="Ex.: vendo pães e bolos por encomenda"></textarea>
+            </label>
+            <label class="field field--wide">
+              <span data-i18n="fContact">Contato (WhatsApp ou e-mail)</span>
+              <input type="text" name="contato" required maxlength="100" data-i18n-ph="phContact" placeholder="Ex.: (47) 99999-0000 ou voce@email.com">
+            </label>
+          </div>
+          <div class="form__foot">
+            <button class="btn btn--accent" type="submit" data-i18n="fSubmit">Receber minha amostra</button>
+            <p class="form__note" data-i18n="fNote">Grátis. A mensagem abre pronta no WhatsApp.</p>
+          </div>
+          <p class="form__status" id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+        <p class="contato__alt fx" style="--d:.3s"><span data-i18n="altAsk">Prefere escrever?</span> <a href="mailto:seixaswellyson@gmail.com">seixaswellyson@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <p class="brand fx">Wellyson Seixas<i>.</i></p>
+      <p class="fx" style="--d:.08s" data-i18n="footTagline">Sites profissionais que convertem. Blumenau, SC — atendimento remoto.</p>
+    </div>
+    <div class="foot__cols">
+      <div class="fx" style="--d:.12s">
+        <h4 data-i18n="kickerContact">Contato</h4>
+        <a href="https://wa.me/5547992130613" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:seixaswellyson@gmail.com" data-i18n="footEmail">E-mail</a>
+      </div>
+      <div class="fx" style="--d:.2s">
+        <h4 data-i18n="footSocial">Redes</h4>
+        <a href="https://github.com/seixaswellyson-sudo" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://seixaswellyson-sudo.github.io/wellyson-websites/" target="_blank" rel="noopener" data-i18n="footPortfolio">Portfólio</a>
+      </div>
+    </div>
+  </div>
+  <aside class="consent fx" style="--d:.26s" id="consent">
+    <div class="consent__copy">
+      <p class="consent__title" data-i18n="consentTitle">Análise opcional</p>
+      <p class="consent__note" data-i18n="consentText">Posso medir de forma anônima as páginas, seções e botões visitados? Não grava a tela nem o texto de formulários. Você pode mudar isso quando quiser.</p>
+    </div>
+    <div class="consent__row" id="consent-actions">
+      <button type="button" class="btn btn--ghost" data-consent="rejected" data-i18n="consentNo">Recusar</button>
+      <button type="button" class="btn btn--accent" data-consent="accepted" data-i18n="consentYes">Permitir análise</button>
+    </div>
+    <p class="consent__state" id="consent-state" hidden>
+      <span id="consent-state-text" data-i18n="consentStateOff">Análise desativada.</span>
+      <button type="button" class="consent__change" id="consent-change" data-i18n="consentChange">Alterar preferência</button>
+    </p>
+  </aside>
+  <div class="wrap foot__base fx" style="--d:.28s">
+    <span>© 2026 Wellyson Seixas</span>
+    <span data-i18n="footBase">Feito do zero, sem templates.</span>
+  </div>
+</footer>
+
+<script>
+/* Efeitos da página (sem dependências):
+   1. .fx / .fx-img — cada texto e imagem entra com fade + subida suave quando aparece na tela
+      (o CSS só esconde esses blocos quando html.js existe; sem JS, ou com movimento reduzido, tudo aparece);
+   2. topo ganha borda ao rolar;
+   3. barra fina de progresso no topo;
+   4. parallax leve no brilho do hero e na seção da foto (só enquanto estão na tela).
+   O hero não usa .fx: a entrada dele é feita em CSS puro (keyframes), por isso fica simples e imediato. */
+(function () {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+
+  var top = document.getElementById('topo');
+  var bar = document.querySelector('.progress i');
+  var hero = document.getElementById('inicio');
+  var glow = document.querySelector('.hero__glow');
+  var foto = document.querySelector('.foto');
+  var par = document.querySelector('.foto__parallax');
+  var word = document.querySelector('.foto__word');
+  var fglow = document.querySelector('.foto__glow');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* forma (estrela): progresso da rolagem dentro da secao -> rotacao, abertura, escala e inversao do fundo.
+     easing lento-rapido-lento; rolar para cima percorre o mesmo caminho ao contrario. */
+  var star = document.getElementById('forma');
+  var starStick = star ? star.querySelector('.star__sticky') : null;
+  var starShape = star ? star.querySelector('.star__shape') : null;
+  var starRot = star ? star.querySelector('.star__rot') : null;
+  var starArms = star ? [].slice.call(star.querySelectorAll('.star__arm')) : [];
+  function starEase(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function starSet(p) {
+    if (!star || !starStick || !starShape || !starRot) return;
+    p = Math.max(0, Math.min(1, p));
+    var e = starEase(p);
+    var len = (44 + e * 66).toFixed(1);
+    for (var i = 0; i < starArms.length; i++) {
+      var ln = starArms[i].querySelector('line'), dt = starArms[i].querySelector('circle');
+      if (ln) ln.setAttribute('x2', len);
+      if (dt) dt.setAttribute('cx', len);
+    }
+    starRot.style.transform = 'rotate(' + (e * 144).toFixed(2) + 'deg) scale(' + (0.86 + e * 0.38).toFixed(3) + ')';
+    /* inversao direta no meio do caminho: branco -> preto num passo so, sem passar por cinza;
+       a forma, o fundo da secao e o topo (classe no html) trocam juntos no mesmo quadro */
+    var dark = p >= 0.5;
+    starStick.style.backgroundColor = dark ? '#0A0A0C' : '#FFFFFF';
+    starShape.style.color = dark ? '#E8E8E8' : '#2B2B2B';
+    if (!reduce) doc.classList.toggle('is-dark', dark);
+  }
+
+  /* ---------- scroll: topo, barra de progresso e parallax (um rAF por quadro) ---------- */
+  var raf = 0, fotoOn = false, allIn = false;
+  function frame() {
+    raf = 0;
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    var vh = window.innerHeight || 1;
+    /* chegou ao fim da página: nenhum texto ou imagem pode continuar escondido */
+    if (!allIn && items && items.length && y + vh >= doc.scrollHeight - 4) { allIn = true; showAll(); }
+    if (top) top.classList.toggle('is-stuck', y > 6);
+    if (bar) {
+      var max = Math.max(1, doc.scrollHeight - vh);
+      var p = Math.min(1, Math.max(0, y / max));
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+    if (reduce) {
+      /* movimento reduzido: a forma e estatica; o topo escurece quando a faixa preta chega nele */
+      if (star) doc.classList.toggle('is-dark', star.getBoundingClientRect().top <= (top ? top.offsetHeight * 0.5 : 34));
+      return;
+    }
+    if (glow && hero && y < vh * 1.2) {
+      glow.style.setProperty('--gy', (y * 0.22).toFixed(1));
+    }
+    if (star && starStick) {
+      var sr = star.getBoundingClientRect();
+      var span = sr.height - starStick.offsetHeight;
+      starSet(span > 0 ? -sr.top / span : 1);
+    }
+    if (fotoOn && foto && par) {
+      var r = foto.getBoundingClientRect();
+      var t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
+      par.style.transform = 'translate3d(0,' + (t * -38).toFixed(1) + 'px,0)';
+      if (word) word.style.transform = 'translate(-50%,-50%) translate3d(0,' + (t * 78).toFixed(1) + 'px,0)';
+      if (fglow) fglow.style.transform = 'translate(-50%,-50%) scale(' + (1 + Math.abs(t) * 0.22).toFixed(3) + ')';
+    }
+  }
+  function queue() { if (!raf) raf = window.requestAnimationFrame(frame); }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
+  window.addEventListener('load', queue);
+
+  if (!reduce && foto && 'IntersectionObserver' in window) {
+    try {
+      new IntersectionObserver(function (en) {
+        fotoOn = en[0].isIntersecting;
+        if (fotoOn) queue();
+      }, { rootMargin: '25% 0px 25% 0px' }).observe(foto);
+    } catch (e) { fotoOn = true; }
+  } else { fotoOn = true; }
+
+  /* ---------- entrada de textos e imagens ---------- */
+  var items = [].slice.call(document.querySelectorAll('.fx, .fx-img'));
+  function showAll() { items.forEach(function (el) { el.classList.add('is-in'); }); }
+  if (items.length) {
+    if (reduce || !('IntersectionObserver' in window)) {
+      showAll();
+    } else {
+      try {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.1 });
+        items.forEach(function (el) { io.observe(el); });
+        /* rede de segurança: o que já está na tela (ou na borda de baixo) depois do load nunca fica invisível */
+        window.addEventListener('load', function () {
+          window.setTimeout(function () {
+            items.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in'); });
+          }, 650);
+        });
+      } catch (e) { showAll(); }
+    }
+  }
+
+  /* vídeos dos projetos (destaque + faixa): tocam sozinhos em câmera lenta (0.5x),
+     só enquanto estão na tela; com movimento reduzido ficam parados no primeiro quadro. */
+  var pvids = [].slice.call(document.querySelectorAll('.proj video'));
+  if (pvids.length) {
+    var SLOW = 0.5;
+    var vSlow = function (v) { try { v.defaultPlaybackRate = SLOW; v.playbackRate = SLOW; } catch (e) {} };
+    var vOn = function (v, on) {
+      if (on && !reduce) {
+        vSlow(v);
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      } else { try { v.pause(); } catch (e) {} }
+    };
+    pvids.forEach(function (v) {
+      v.muted = true;
+      vSlow(v);
+      v.addEventListener('loadedmetadata', function () { vSlow(v); });
+      v.addEventListener('play', function () { vSlow(v); });
+    });
+    if (reduce) {
+      pvids.forEach(function (v) { try { v.pause(); } catch (e) {} });
+    } else if ('IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { vOn(en.target, en.isIntersecting); });
+      }, { rootMargin: '120px 0px' });
+      pvids.forEach(function (v) { vio.observe(v); });
+    } else {
+      pvids.forEach(function (v) { vOn(v, true); });
+    }
+  }
+
+  if (reduce) starSet(1);
+  frame();
+})();
+</script>
+
+
+<script>
+/* Idioma (PT/EN), aviso de cookies no rodapé e ajustes de consentimento.
+   - cada texto traduzível tem data-i18n; o PT vem do próprio HTML, o EN do dicionário abaixo;
+   - a escolha de idioma fica em localStorage('portfolio.lang');
+   - o aviso de cookies é um bloco do rodapé (nunca flutuando). Se o script remoto de consentimento
+     injetar .pf-cookie-box, ele é movido para dentro do rodapé e o bloco local é escondido. */
+(function () {
+  var nodes = [].slice.call(document.querySelectorAll('[data-i18n]'));
+  var arias = [].slice.call(document.querySelectorAll('[data-i18n-aria]'));
+  var phs = [].slice.call(document.querySelectorAll('[data-i18n-ph]'));
+  var ptText = {}, ptAria = {}, ptPh = {};
+  nodes.forEach(function (el) { ptText[el.getAttribute('data-i18n')] = el.innerHTML; });
+  arias.forEach(function (el) { ptAria[el.getAttribute('data-i18n-aria')] = el.getAttribute('aria-label'); });
+  phs.forEach(function (el) { ptPh[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder') || ''; });
+
+  var enText = {
+    skip: 'Skip to content',
+    langLabel: 'Language', langPt: 'Portuguese', langEn: 'English',
+    navWork: 'Work', navAbout: 'About', navContact: 'Contact',
+    heroEyebrow: 'Professional websites',
+    heroTitle: 'Professional websites that turn visitors into <em>clients.</em>',
+    heroSub: 'I handle everything: strategy, copy, design, images and publishing. You get the finished site, on your own domain, built to be found on Google and chosen by customers.',
+    ctaSample: 'I want my free sample', ctaWa: 'Chat on WhatsApp',
+    kickerWork: 'Work', kickerAbout: 'About me', kickerContact: 'Contact',
+    projTitle: 'Selected <em>work.</em>',
+    projNote: 'Demo sites I designed and built. Not client work.',
+    cardNew: 'Latest', cardGo: 'Visit site',
+    tagFuneraria: 'Funeral services · Joinville', tagEnglish: 'English school', tagNails: 'Nail course',
+    tagDental: 'Dental clinic', tagCafe: 'Coffee shop',
+    aboutTitle: 'About <em>me.</em>',
+    aboutP1: 'I am Wellyson, 18, from Blumenau in southern Brazil. I have edited video and run other businesses’ social media for three years; now I build the sites too: design, copy and publishing.',
+    aboutP2: 'I studied digital marketing and social media with HubSpot, and I edit in CapCut and DaVinci Resolve.',
+    aboutP3: 'I work with a few clients at a time and answer my own messages.',
+    dtBase: 'Based in', ddBase: 'Blumenau, SC · remote service',
+    dtExp: 'Experience', ddExp: '3 years in video and social media',
+    dtTools: 'Tools', ddTools: 'CapCut, DaVinci Resolve, HubSpot',
+    dtDelivery: 'Delivery', ddDelivery: 'Finished site, on your own domain',
+    contactTitle: 'Get a sample of your own site, <em>for free.</em>',
+    contactLead: "Tell me about your business. I'll build a page for it and you'll see how it could look before deciding.",
+    altAsk: 'Prefer email?',
+    fBiz: 'Business name', fCity: 'City', fWhat: 'What the business does', fContact: 'Contact (WhatsApp or email)',
+    fSubmit: 'Get my free sample', fNote: 'Free. The message opens ready in WhatsApp.',
+    svcTitle: 'What I <em>do.</em>',
+    svc1t: 'Strategy', svc1d: 'Who your customer is and what makes them choose you.',
+    svc2t: 'Copy that sells', svc2d: 'Every section answers one question and leads to contact.',
+    svc3t: 'Custom design', svc3d: 'No template.',
+    svc4t: 'Images that showcase the business',
+    svc5t: 'Publishing', svc5d: 'Domain, hosting and the site live without you touching a thing.',
+    svc6t: 'Getting found', svc6d: 'SEO, GEO and AEO: structure for Google and for AI answers to cite you.',
+    svc7t: 'After launch', svc7d: 'Tracking, client dashboard and 30 days of follow-up.',
+    footTagline: 'Professional websites that convert. Blumenau, SC — remote service.',
+    footSocial: 'Social', footEmail: 'Email', footPortfolio: 'Portfolio',
+    footBase: 'Built from scratch, no templates.',
+    consentTitle: 'Analytics preferences',
+    consentText: 'May I anonymously measure the pages, sections and buttons people visit? No screen recordings and no form text. You can change this any time.',
+    consentNo: 'Decline', consentYes: 'Allow analytics', consentChange: 'Change preference'
+  };
+  var enPh = {
+    phBiz: 'e.g. Corner Bakery', phCity: 'e.g. Blumenau, SC',
+    phWhat: 'e.g. I sell breads and cakes made to order', phContact: 'e.g. (47) 99999-0000 or you@email.com'
+  };
+  var enAria = {
+    brandAria: 'Wellyson Seixas — home',
+    navAria: 'Main navigation',
+    langAria: 'Language',
+    menuAria: 'Open menu',
+    sideAria: 'Summary',
+    ariaFuneraria: 'Open the Funerária Noiva do Mar site (opens in a new tab)',
+    ariaEnglish: 'Open the English Together site (opens in a new tab)',
+    ariaThais: 'Open the Thais Teles site (opens in a new tab)',
+    ariaAria: 'Open the Aria Odontologia site (opens in a new tab)',
+    ariaMannequin: 'Open the Mannequin Café site (opens in a new tab)'
+  };
+
+  /* ---------- aviso de cookies ---------- */
+  var CKEY = 'portfolio.pf.analytics.v1';
+  var panel = document.getElementById('consent');
+  var actions = document.getElementById('consent-actions');
+  var stateBox = document.getElementById('consent-state');
+  var stateText = document.getElementById('consent-state-text');
+  var changeBtn = document.getElementById('consent-change');
+  function readChoice() { try { return localStorage.getItem(CKEY); } catch (e) { return null; } }
+  function isEn() { return document.documentElement.lang.indexOf('en') === 0; }
+  function renderConsent() {
+    if (!panel) return;
+    var choice = readChoice(), done = choice === 'accepted' || choice === 'rejected';
+    if (actions) actions.hidden = done;
+    if (stateBox) stateBox.hidden = !done;
+    if (stateText && done) stateText.textContent = choice === 'accepted' ? (isEn() ? 'Analytics on.' : 'Análise ativada.') : (isEn() ? 'Analytics off.' : 'Análise desativada.');
+  }
+  function choose(value) {
+    try { localStorage.setItem(CKEY, value); } catch (e) {}
+    renderConsent();
+    try { window.dispatchEvent(new Event('pf-analytics-choice')); } catch (e) {}
+  }
+  if (panel) {
+    [].slice.call(panel.querySelectorAll('[data-consent]')).forEach(function (b) {
+      b.addEventListener('click', function () { choose(b.getAttribute('data-consent')); });
+    });
+    if (changeBtn) changeBtn.addEventListener('click', function () {
+      if (actions) actions.hidden = false;
+      if (stateBox) stateBox.hidden = true;
+      var first = actions && actions.querySelector('button');
+      if (first) first.focus();
+    });
+  }
+  /* se o aviso remoto de consentimento entrar, ele vive no rodapé e o bloco local sai de cena */
+  function adoptRemote() {
+    var box = document.querySelector('.pf-cookie-box');
+    if (!box) return;
+    var foot = document.querySelector('.foot');
+    if (!foot) return;
+    var base = document.querySelector('.foot__base');
+    if (!foot.contains(box)) foot.insertBefore(box, base || null);
+    if (panel) panel.hidden = true;
+  }
+  adoptRemote();
+  try { new MutationObserver(adoptRemote).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+
+  /* ---------- idioma ---------- */
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  function apply(lang) {
+    var useEn = lang === 'en';
+    nodes.forEach(function (el) {
+      if (el.id === 'consent-state-text') return;
+      var key = el.getAttribute('data-i18n'), value = useEn ? enText[key] : ptText[key];
+      if (value != null && el.innerHTML !== value) el.innerHTML = value;
+    });
+    arias.forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria'), value = useEn ? enAria[key] : ptAria[key];
+      if (value != null) el.setAttribute('aria-label', value);
+    });
+    phs.forEach(function (el) {
+      var key = el.getAttribute('data-i18n-ph'), value = useEn ? enPh[key] : ptPh[key];
+      if (value != null) el.setAttribute('placeholder', value);
+    });
+    if (fStatus) { fStatus.hidden = true; fStatus.textContent = ''; fStatus.classList.remove('is-error'); }
+    document.documentElement.lang = useEn ? 'en' : 'pt-BR';
+    buttons.forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderConsent();
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-lang');
+      try { localStorage.setItem('portfolio.lang', lang); } catch (e) {}
+      apply(lang);
+    });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('portfolio.lang'); } catch (e) {}
+  apply(saved === 'en' ? 'en' : 'pt');
+
+  /* ---------- formulario da amostra gratis: monta a mensagem com os campos e abre o WhatsApp (sem backend) ---------- */
+  var form = document.getElementById('amostra-form');
+  var fStatus = document.getElementById('form-status');
+  if (form) {
+    var fFields = [].slice.call(form.querySelectorAll('input, textarea'));
+    var say = function (text, isErr) {
+      if (!fStatus) return;
+      fStatus.hidden = !text;
+      fStatus.textContent = text || '';
+      fStatus.classList.toggle('is-error', !!isErr);
+    };
+    fFields.forEach(function (el) {
+      el.addEventListener('input', function () {
+        if (fStatus && !fStatus.hidden && fStatus.classList.contains('is-error')) say('', false);
+      });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = {}, firstBad = null;
+      fFields.forEach(function (el) {
+        var val = (el.value || '').replace(/^\s+|\s+$/g, '');
+        v[el.name] = val;
+        if (!val && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        say(isEn() ? 'Please fill in all four fields.' : 'Preencha os quatro campos para continuar.', true);
+        firstBad.focus();
+        return;
+      }
+      var msg = isEn()
+        ? 'Hi Wellyson! I want a free sample.\n\nBusiness: ' + v.negocio + '\nCity: ' + v.cidade + '\nWhat the business does: ' + v.oque + '\nContact: ' + v.contato
+        : 'Olá, Wellyson! Quero receber uma amostra grátis.\n\nNegócio: ' + v.negocio + '\nCidade: ' + v.cidade + '\nO que o negócio faz: ' + v.oque + '\nContato: ' + v.contato;
+      var url = 'https://wa.me/5547992130613?text=' + encodeURIComponent(msg);
+      say(isEn() ? 'Opening WhatsApp with your message…' : 'Abrindo o WhatsApp com a sua mensagem…', false);
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+  }
+
+  /* ---------- menu hamburguer no celular ---------- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var menuBox = document.getElementById('menu-mobile');
+  function setMenu(open) {
+    if (!menuBtn || !menuBox) return;
+    menuBox.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (menuBtn && menuBox) {
+    menuBtn.addEventListener('click', function () { setMenu(!menuBox.classList.contains('is-open')); });
+    [].slice.call(menuBox.querySelectorAll('a')).forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    [].slice.call(menuBox.querySelectorAll('.lang button')).forEach(function (b) {
+      b.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menuBox.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!menuBox.classList.contains('is-open')) return;
+      if (menuBox.contains(e.target) || menuBtn.contains(e.target)) return;
+      setMenu(false);
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth > 640) setMenu(false); });
+  }
+})();
+</script>
+
+
+<!-- analytics: consentimento primeiro, depois a medição (como estava na versão anterior) -->
+<script src="https://seixaswellyson-sudo.github.io/wellyson-websites/analytics-consent-pf.js" defer></script>
+<script src="https://seixaswellyson-sudo.github.io/wellyson-websites/analytics-pf.js" defer></script>
+</body>
+</html>
