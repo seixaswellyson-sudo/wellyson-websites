@@ -773,6 +773,81 @@
     max-width: 62ch;
   }
 
+  /* ================= Scroll gallery ================= */
+  .gallery {
+    background: var(--bg);
+    padding: clamp(56px, 8vw, 96px) 32px clamp(72px, 9vw, 112px);
+  }
+  .gallery-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .gallery-eyebrow {
+    margin: 0 0 28px;
+    text-align: left;
+  }
+  .gallery-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+  .gallery-bands {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .gallery-band {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  .gallery-images {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .gallery-media {
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 16 / 10;
+    background: rgba(242, 236, 225, 0.05);
+  }
+  .gallery-images--wide .gallery-media { aspect-ratio: 21 / 9; }
+  .gallery-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.14);
+    will-change: transform;
+  }
+  .gallery-caption {
+    margin: 18px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--cream);
+    opacity: 0;
+    transform: translateY(18px);
+    max-width: 64ch;
+    text-align: left;
+    will-change: opacity, transform;
+  }
+
+  @media (min-width: 640px) {
+    .gallery-images--two { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 899px) {
+    .gallery { padding-inline: 20px; }
+  }
+  @media (max-width: 699px) {
+    .gallery-images { gap: 16px; }
+    .gallery-caption { margin-top: 14px; }
+  }
+
   @media (min-width: 640px) and (max-width: 1023px) {
     .work-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -879,6 +954,11 @@
     .work-card:focus-visible .work-card-media img,
     .work-card:hover .work-card-link,
     .work-card:focus-visible .work-card-link { transform: none !important; }
+    .gallery-img { transform: scale(1) !important; }
+    .gallery-caption {
+      opacity: 0.72 !important;
+      transform: none !important;
+    }
   }
 </style>
 </head>
@@ -1074,6 +1154,37 @@
       <p class="work-note" data-i18n="workNote">These are demos I designed and built. They are not the brands' official sites.</p>
     </div>
   </section>
+
+  <section class="gallery" id="gallery" aria-label="Gallery" data-i18n-aria="galleryLabel">
+    <div class="gallery-inner">
+      <p class="eyebrow gallery-eyebrow"><span data-i18n="galleryEyebrow">IN THE MAKING</span></p>
+
+      <div class="gallery-bands">
+        <figure class="gallery-band" data-gallery-band>
+          <div class="gallery-images gallery-images--two">
+            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="Screenshot of the English Together online English course website demo" data-i18n-alt="galleryEnglishAlt" loading="lazy" decoding="async"></div>
+            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="Screenshot of the SkilledFX Academy trading course website demo" data-i18n-alt="gallerySkilledAlt" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption class="gallery-caption" data-i18n="galleryCaptionOne">Two course sites: one sells English lessons, one sells trading education. Same job, different voice.</figcaption>
+        </figure>
+
+        <figure class="gallery-band" data-gallery-band>
+          <div class="gallery-images gallery-images--wide">
+            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-work.webp" alt="Screenshot of selected website work by Wellyson Seixas" data-i18n-alt="galleryWorkAlt" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption class="gallery-caption" data-i18n="galleryCaptionTwo">Design, copy and code come from one person, so the site and the offer say the same thing.</figcaption>
+        </figure>
+
+        <figure class="gallery-band" data-gallery-band>
+          <div class="gallery-images gallery-images--two">
+            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="Screenshot of the Aria Odontologia dental clinic website demo" data-i18n-alt="galleryAriaAlt" loading="lazy" decoding="async"></div>
+            <div class="gallery-media"><img class="gallery-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="Screenshot of the Thais Teles nail course website demo" data-i18n-alt="galleryThaisAlt" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption class="gallery-caption" data-i18n="galleryCaptionThree">A dental clinic and a nail course. Both built so someone can book from a phone in under a minute.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 </main>
 <script>
 (function () {
@@ -1120,7 +1231,17 @@
       workSkilledAlt: "Screenshot of the SkilledFX Academy trading course website demo",
       workThaisAlt: "Screenshot of the Thais Teles nail course website demo",
       workCafeAlt: "Screenshot of the Mannequin Cafe website sample",
-      workTrochaAlt: "Screenshot of the Trocha Hardtec industrial supplier website sample"
+      workTrochaAlt: "Screenshot of the Trocha Hardtec industrial supplier website sample",
+      galleryLabel: "Gallery",
+      galleryEyebrow: "IN THE MAKING",
+      galleryCaptionOne: "Two course sites: one sells English lessons, one sells trading education. Same job, different voice.",
+      galleryCaptionTwo: "Design, copy and code come from one person, so the site and the offer say the same thing.",
+      galleryCaptionThree: "A dental clinic and a nail course. Both built so someone can book from a phone in under a minute.",
+      galleryEnglishAlt: "Screenshot of the English Together online English course website demo",
+      gallerySkilledAlt: "Screenshot of the SkilledFX Academy trading course website demo",
+      galleryWorkAlt: "Screenshot of selected website work by Wellyson Seixas",
+      galleryAriaAlt: "Screenshot of the Aria Odontologia dental clinic website demo",
+      galleryThaisAlt: "Screenshot of the Thais Teles nail course website demo"
     },
     pt: {
       title: "Wellyson Seixas — Sites feitos para você",
@@ -1162,7 +1283,17 @@
       workSkilledAlt: "Captura de tela do demo do site do curso de trading SkilledFX Academy",
       workThaisAlt: "Captura de tela do demo da página do curso de unhas Thais Teles",
       workCafeAlt: "Captura de tela da amostra do site do Mannequin Cafe",
-      workTrochaAlt: "Captura de tela da amostra do site do fornecedor industrial Trocha Hardtec"
+      workTrochaAlt: "Captura de tela da amostra do site do fornecedor industrial Trocha Hardtec",
+      galleryLabel: "Galeria",
+      galleryEyebrow: "EM PRODUÇÃO",
+      galleryCaptionOne: "Dois sites de cursos: um vende aulas de inglês, o outro, educação sobre trading. O mesmo objetivo, vozes diferentes.",
+      galleryCaptionTwo: "Design, texto e código vêm de uma só pessoa, então o site e a oferta dizem a mesma coisa.",
+      galleryCaptionThree: "Uma clínica odontológica e um curso de unhas. Ambos feitos para alguém agendar pelo celular em menos de um minuto.",
+      galleryEnglishAlt: "Captura de tela do demo do site do curso de inglês online English Together",
+      gallerySkilledAlt: "Captura de tela do demo do site do curso de trading SkilledFX Academy",
+      galleryWorkAlt: "Captura de tela de trabalhos selecionados de Wellyson Seixas",
+      galleryAriaAlt: "Captura de tela do demo do site da clínica odontológica Aria Odontologia",
+      galleryThaisAlt: "Captura de tela do demo da página do curso de unhas Thais Teles"
     }
   };
 
@@ -1520,6 +1651,72 @@
     revealWorkGrid();
     setStatCountsFinal();
     statsCounted = true;
+  }
+
+  /* ---------- Scroll gallery: scale + caption driven by scrollY ---------- */
+  var galleryBands = Array.prototype.slice.call(document.querySelectorAll("[data-gallery-band]")).map(function (band) {
+    return {
+      el: band,
+      imgs: Array.prototype.slice.call(band.querySelectorAll(".gallery-img")),
+      caption: band.querySelector(".gallery-caption"),
+      scale: 1.14,
+      captionP: 0
+    };
+  });
+
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function easeInOutCubic(p) {
+    return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  }
+  function setGalleryFinal() {
+    galleryBands.forEach(function (band) {
+      band.scale = 1;
+      band.captionP = 1;
+      band.imgs.forEach(function (img) { img.style.transform = "scale(1)"; });
+      if (band.caption) {
+        band.caption.style.opacity = "0.72";
+        band.caption.style.transform = "none";
+      }
+    });
+  }
+  function updateGallery() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    galleryBands.forEach(function (band) {
+      var rect = band.el.getBoundingClientRect();
+      var bandTop = rect.top + scrollY;
+      var bandH = rect.height || 1;
+      /* Image: 1.14 -> 1 across the band's whole trip through the viewport. */
+      var imgP = clamp01((scrollY + vh - bandTop) / (vh + bandH));
+      var targetScale = 1.14 - 0.14 * easeInOutCubic(imgP);
+      /* Caption: fades in as the band's centre reaches the viewport middle. */
+      var centreDoc = bandTop + bandH / 2;
+      var capStart = centreDoc - vh * 0.78;
+      var capP = clamp01((scrollY - capStart) / (vh * 0.28));
+      var targetCap = easeInOutCubic(capP);
+      /* Small lerp so motion glides instead of snapping to scroll steps. */
+      band.scale += (targetScale - band.scale) * 0.08;
+      band.captionP += (targetCap - band.captionP) * 0.08;
+      var s = Math.max(1, Math.min(1.14, band.scale)).toFixed(4);
+      band.imgs.forEach(function (img) { img.style.transform = "scale(" + s + ")"; });
+      if (band.caption) {
+        band.caption.style.opacity = String((band.captionP * 0.72).toFixed(3));
+        band.caption.style.transform = "translateY(" + ((1 - band.captionP) * 18).toFixed(2) + "px)";
+      }
+    });
+  }
+  function galleryFrame() {
+    if (reducedMotion.matches) { setGalleryFinal(); return; }
+    updateGallery();
+    window.requestAnimationFrame(galleryFrame);
+  }
+  if (galleryBands.length) {
+    if (reducedMotion.matches) {
+      setGalleryFinal();
+    } else {
+      updateGallery();
+      window.requestAnimationFrame(galleryFrame);
+    }
   }
 
   /* ---------- Init ---------- */
