@@ -122,25 +122,25 @@ h1,h2,h3,p,figure{margin:0}
   background:radial-gradient(closest-side,rgba(227,6,19,.4) 0%,rgba(227,6,19,.36) 36%,rgba(227,6,19,.2) 62%,rgba(227,6,19,0) 86%);
   filter:blur(90px);
 }
-/* hero portrait: the real photo on the right, feathered into the page, above the headline so the type passes behind him */
-/* his name: one huge Anton wordmark across the hero, above the photo (z 0) and below the portrait (inside .hero__inner, z 1) */
+/* his name: one huge Anton wordmark across the hero, above the photo (z 0) and below the portrait panel (inside .hero__inner, z 1) */
 .hero__name{position:absolute;left:0;right:0;bottom:10%;z-index:0;text-align:center;font-family:var(--display);font-weight:400;
   font-size:clamp(96px,17vw,320px);line-height:.8;letter-spacing:-.02em;color:rgba(244,234,225,.12);white-space:nowrap;
   pointer-events:none;user-select:none}
-.hero__portrait{position:absolute;z-index:2;top:clamp(94px,11vh,126px);right:clamp(120px,27%,420px);height:clamp(420px,64vh,640px);aspect-ratio:290/412;pointer-events:none;user-select:none}
-.hero__portrait::before{content:"";position:absolute;inset:-8% -10%;z-index:-1;pointer-events:none;opacity:.8;
-  background:radial-gradient(50% 46% at 50% 34%,rgba(227,6,19,.42) 0%,rgba(227,6,19,.18) 46%,rgba(227,6,19,0) 76%);filter:blur(18px)}
-.hero__portrait img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 12%;
-  filter:grayscale(1) contrast(1.06) brightness(.97);
-  /* soft oval feather so the cut-out never reads as a dark rectangle over the hero photo */
-  -webkit-mask-image:radial-gradient(120% 100% at 50% 38%,#000 52%,transparent 100%);
-  mask-image:radial-gradient(120% 100% at 50% 38%,#000 52%,transparent 100%);
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+/* hero portrait: a designed panel in its own right-hand column, above the name, never over the copy.
+   rounded top, hairline edge, and the bottom quarter faded into the page so it never ends in a hard edge */
+.hero__portrait{position:relative;z-index:2;grid-column:2;grid-row:1;align-self:end;justify-self:stretch;width:100%;height:clamp(300px,52vh,520px);
+  pointer-events:none;user-select:none;background:var(--ink-2);border-radius:18px 18px 0 0;border:1px solid rgba(244,234,225,.14);overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 75%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 75%,rgba(0,0,0,0) 100%)}
+.hero__portrait img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;
+  filter:grayscale(1) contrast(1.06) brightness(.97)}
 .hero__portrait.fade{transform:translateY(14px);transition:opacity 1.4s var(--ease) var(--d,0s),transform 1.4s var(--ease) var(--d,0s)}
-.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:clamp(24px,3vw,56px);
+.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:1fr auto;align-items:end;
+  column-gap:clamp(20px,2.6vw,48px);row-gap:clamp(10px,1.6vh,20px);
   width:100%;max-width:var(--max);margin:0 auto;min-height:100vh;min-height:100svh;
   padding:clamp(112px,11.5vh,150px) var(--pad) clamp(34px,5vh,58px)}
-.hero__copy{min-width:0}
+/* the headline/paragraph column: left, full column width, bottom-aligned; the portrait and cards live in column 2 */
+.hero__copy{grid-column:1;grid-row:1 / 3;align-self:end;min-width:0}
 .hero__eyebrow,.hero__sub,.hero__cta,.hero__cue{position:relative;z-index:3}
 .hero__eyebrow{font-family:var(--script);font-size:clamp(24px,2.3vw,36px);line-height:1.1;color:var(--red);font-weight:400;
   text-shadow:0 0 22px rgba(227,6,19,.6),0 0 60px rgba(227,6,19,.3);margin-bottom:clamp(8px,1vw,18px);padding-left:.12em}
@@ -196,10 +196,10 @@ html.js-reveal .hero__title:not(.is-in) .wi{transform:translateY(118%)}
 @keyframes cueRun{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
 
 /* hero screenshot cards: tilted, layered, each lit by a red underglow */
-/* the three demo cards: one row along the bottom of the hero, below his shoulders, ~190px wide each, never over his face or body */
-.hero__cards{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(26px,4.2vh,48px);display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-end;
-  gap:clamp(10px,1.5vw,22px);min-width:0;pointer-events:none}
-.hero__cards .shot{width:clamp(150px,13.2vw,190px);flex:none;pointer-events:auto}
+/* the three demo cards: one row in the right column, in normal flow BELOW the portrait panel, never over his face or body */
+.hero__cards{z-index:2;grid-column:2;grid-row:2;align-self:end;justify-self:end;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-end;
+  gap:clamp(6px,1vw,14px);min-width:0;max-width:100%}
+.hero__cards .shot{width:clamp(104px,10.4vw,150px);flex:none}
 .shot{--rot:-3.2deg;position:relative;display:block;border-radius:12px;background:var(--ink-2);border:1px solid rgba(140,154,148,.34);overflow:hidden;
   box-shadow:0 24px 80px rgba(227,6,19,.38),0 2px 0 rgba(244,234,225,.06) inset;
   opacity:1;transform:rotate(var(--rot));
@@ -485,29 +485,18 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
 .foot__mark i{font-style:normal;color:var(--red);text-shadow:0 0 14px rgba(227,6,19,.8)}
 
 /* ---------- tablet & phone: the same page, tighter, hero stays one clear column ---------- */
-@media (min-width:701px) and (max-width:900px){
-  .hero__portrait{display:none}
-}
-/* phones (below 700px): the portrait is on the right side of the hero, 46vh tall, bottom-aligned, 0.9 opacity, same mask.
-   z-index 1 lifts it above the headline words (so the type passes behind him) while staying under the cards
-   (also 1, but later in the DOM) and under the eyebrow/sub/buttons/cue (3).
-   right:-6.48vh is the old 20% rightward shift (20% of a 46vh-tall 290/412 box = 6.48vh), kept as a plain offset. */
+/* phones (below 700px): the name switches to 26vw so the word still fits */
 @media (max-width:700px){
   /* every section except the hero and the footer: 60px top and bottom on phones */
   .sec,.offer,.contact,.film{padding-top:60px;padding-bottom:60px}
   .hero__inner{min-height:100vh;min-height:100svh;align-content:start}
-  .hero__portrait{display:block;top:auto;bottom:0;left:auto;right:-6.48vh;height:46vh;z-index:1}
-  .hero__portrait.fade.is-in{opacity:.9}
   .hero__name{font-size:26vw}
 }
 @media (max-width:1100px) and (min-width:901px){
   .hero__title{font-size:clamp(48px,5.5vw,70px)}
 }
-@media (min-width:901px) and (max-width:1000px){
-  .hero__cards .shot{width:128px}
-}
 @media (min-width:901px) and (max-height:700px){
-  .hero__portrait{height:clamp(360px,58vh,640px)}
+  .hero__portrait{height:clamp(240px,47vh,420px)}
   .hero__inner{padding-top:100px;padding-bottom:30px}
 }
 @media (max-width:900px){
@@ -519,12 +508,14 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
   .nav a::after{bottom:13px}
   .lang{gap:2px;flex:none}
   .lang button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:28px;padding:0 2px}
-  .hero__inner{grid-template-columns:minmax(0,1fr);align-items:end;gap:clamp(22px,4vh,36px);
+  .hero__inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-items:start;gap:clamp(22px,4vh,36px);
     padding:clamp(108px,15vh,132px) var(--pad) clamp(28px,4.5vh,44px)}
+  .hero__copy{grid-column:1;grid-row:auto;align-self:auto}
+  .hero__portrait{grid-column:1;grid-row:auto;justify-self:stretch;width:100%;max-width:none;height:clamp(280px,58vh,520px)}
   .hero__title{font-size:clamp(38px,11.6vw,78px);margin-bottom:16px}
   .hero__eyebrow{font-size:clamp(24px,5vw,34px);margin-bottom:8px}
   .hero__sub{max-width:32rem}
-  .hero__cards{position:relative;left:auto;right:auto;bottom:auto;flex-direction:row;align-items:flex-start;justify-content:center;gap:0;width:100%;padding:0 2px;pointer-events:auto}
+  .hero__cards{grid-column:1;grid-row:auto;justify-self:stretch;flex-direction:row;align-items:flex-start;justify-content:center;gap:0;width:100%;max-width:none;padding:0 2px}
   .shot{border-radius:9px;flex:none}
   .shot figcaption{flex-direction:column;align-items:flex-start;gap:2px;padding:7px 8px 8px}
   .shot b{font-size:clamp(10px,2.8vw,13px);letter-spacing:.05em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -640,13 +631,10 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="floor-wrap" aria-hidden="true"><div class="floor"></div></div>
     <div class="halo" aria-hidden="true"></div>
-    <!-- his name: huge Anton wordmark between the background photo and the portrait, running behind his head and shoulders -->
+    <!-- his name: huge Anton wordmark between the background photo and the portrait panel, running behind him -->
     <div class="hero__name" aria-hidden="true">WELLYSON</div>
 
     <div class="hero__inner">
-      <div class="hero__portrait fade" aria-hidden="true" style="--d:.45s">
-        <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo.webp" width="290" height="412" alt="" decoding="async" fetchpriority="high" draggable="false">
-      </div>
       <div class="hero__copy">
         <p class="hero__eyebrow fade" style="--d:.05s" data-i18n="hero.eyebrow">Done-for-you websites.</p>
         <h1 class="hero__title" id="hero-title">
@@ -674,6 +662,9 @@ html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px)
         <p class="hero__cue fade" style="--d:.62s" aria-hidden="true"><i></i><span data-i18n="hero.cue">Role para explorar</span></p>
       </div>
 
+      <div class="hero__portrait fade" aria-hidden="true" style="--d:.45s">
+        <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo.webp" width="290" height="412" alt="" decoding="async" fetchpriority="high" draggable="false">
+      </div>
       <div class="hero__cards" role="list" aria-label="Projetos em destaque" data-i18n-aria="aria.shots">
         <a class="shot" role="listitem" style="--d:.56s" href="https://seixaswellyson-sudo.github.io/wellyson-websites-demos/english-together-site/" target="_blank" rel="noopener">
           <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" width="960" height="540" alt="English Together demo site" data-i18n-alt="s1.alt" decoding="async">
