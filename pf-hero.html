@@ -992,6 +992,232 @@
     .process-intro { margin-bottom: 36px; }
   }
 
+  /* ================= Contact ================= */
+  .contact {
+    background: var(--bg);
+    padding: clamp(72px, 10vw, 128px) 32px clamp(80px, 10vw, 120px);
+  }
+  .contact-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .contact-media { min-width: 0; }
+  .contact-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 18px;
+    filter: grayscale(1);
+    transition: filter 600ms ease;
+    background: rgba(242, 236, 225, 0.05);
+  }
+  .contact-media:hover .contact-img { filter: grayscale(0); }
+  .contact-eyebrow {
+    margin: 0 0 20px;
+    text-align: left;
+  }
+  .contact-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--crimson);
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+  .contact-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 5.5vw, 70px);
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    color: var(--cream);
+    max-width: 640px;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+  .contact-title .reveal-inner {
+    animation: none;
+    transform: translateY(115%);
+    transition: transform 800ms var(--ease);
+  }
+  .contact-title.is-inview .reveal-inner { transform: translateY(0); }
+  .contact-intro {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--cream-80);
+    max-width: 56ch;
+    margin: 0 0 34px;
+    text-wrap: balance;
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+  .contact-actions.is-inview {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .contact-actions .btn {
+    min-height: 52px;
+    padding: 0 28px;
+  }
+  .contact-based {
+    margin: 22px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--cream);
+    opacity: 0.55;
+  }
+
+  /* ================= Footer ================= */
+  .site-footer {
+    background: var(--bg);
+    border-top: 1px solid rgba(242, 236, 225, 0.12);
+    padding: clamp(56px, 8vw, 88px) 32px 0;
+  }
+  .footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .footer-col {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s var(--ease) calc(var(--i) * 60ms),
+      transform 0.7s var(--ease) calc(var(--i) * 60ms);
+  }
+  .site-footer.is-inview .footer-col {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .footer-logo {
+    display: block;
+    width: 96px;
+    height: auto;
+    margin-bottom: 18px;
+  }
+  .footer-tagline {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cream-65);
+    max-width: 32ch;
+    margin: 0;
+  }
+  .footer-heading {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--cream);
+    margin: 0 0 16px;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .footer-links a:hover { color: var(--crimson); }
+  .footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer-list li {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cream-65);
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 24px;
+    border-top: 1px solid rgba(242, 236, 225, 0.12);
+    margin-top: 56px;
+    padding: 8px 0 26px;
+  }
+  .footer-copy {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--cream-65);
+  }
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 20px;
+  }
+  .footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--cream-65);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .footer-legal a:hover { color: var(--cream); }
+
+  @media (min-width: 1024px) {
+    .contact-grid {
+      grid-template-columns: 42% 1fr;
+      gap: clamp(48px, 6vw, 88px);
+    }
+  }
+  @media (min-width: 900px) {
+    .footer-cols {
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px;
+    }
+  }
+  @media (max-width: 899px) {
+    .contact { padding-inline: 20px; }
+    .site-footer { padding-inline: 20px; }
+  }
+  @media (max-width: 699px) {
+    .contact-grid { gap: 32px; }
+    .contact-intro { margin-bottom: 28px; }
+    .footer-bottom { margin-top: 44px; }
+  }
+
   @media (min-width: 640px) and (max-width: 1023px) {
     .work-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -1109,6 +1335,12 @@
       transform: none !important;
     }
     .process-step-num { transform: none !important; }
+    .contact-actions,
+    .contact-title .reveal-inner,
+    .footer-col {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 </style>
 </head>
@@ -1391,7 +1623,71 @@
       </div>
     </div>
   </section>
+
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="contact-inner">
+      <div class="contact-grid">
+        <div class="contact-media">
+          <img class="contact-img" src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo.webp" alt="Photo of Wellyson Seixas" data-i18n-alt="contactAlt" loading="lazy" decoding="async">
+        </div>
+
+        <div class="contact-content">
+          <p class="eyebrow contact-eyebrow"><span data-i18n="contactEyebrow">CONTACT</span></p>
+
+          <h2 class="contact-title reveal-mask" id="contactTitle"><span class="reveal-inner" data-i18n="contactTitle">Tell me about the business.</span></h2>
+
+          <p class="contact-intro" data-i18n="contactIntro">One call, no deck, no pressure. Tell me what the business does and who it needs to reach, and I will tell you honestly whether a new site is the answer.</p>
+
+          <div class="contact-actions" id="contactActions">
+            <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
+            <a class="btn btn-ghost" href="https://wa.me/5547992130613" target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp</a>
+          </div>
+
+          <p class="contact-based" data-i18n="contactBased">Based in Brazil, working in English and Portuguese.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div class="footer-col" style="--i:0">
+        <img class="footer-logo" src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-logo.webp" alt="Wellyson Seixas" data-i18n-alt="logoAlt" width="176" height="101">
+        <p class="footer-tagline" data-i18n="footerTagline">Done-for-you websites, built from scratch.</p>
+      </div>
+
+      <nav class="footer-col" style="--i:1" aria-label="Explore" data-i18n-aria="footerExplore">
+        <h2 class="footer-heading" data-i18n="footerExplore">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="#work" data-i18n="navWork">Work</a></li>
+          <li><a href="#process" data-i18n="navProcess">Process</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col" style="--i:2">
+        <h2 class="footer-heading" data-i18n="footerServices">Services</h2>
+        <ul class="footer-list">
+          <li data-i18n="footerLanding">Landing pages</li>
+          <li data-i18n="footerFullSite">Full site design and build</li>
+          <li data-i18n="footerCopyLine">Copy in English and Portuguese</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy" data-i18n="footerCopyright">© 2026 Wellyson Seixas</p>
+      <div class="footer-legal">
+        <a href="/wellyson-websites/privacy.html" data-i18n="footerPrivacy">Privacy</a>
+        <a href="/wellyson-websites/terms.html" data-i18n="footerTerms">Terms</a>
+        <a href="/wellyson-websites/accessibility.html" data-i18n="footerAccessibility">Accessibility</a>
+        <a href="#top" data-i18n="footerBackTop">Back to top</a>
+      </div>
+    </div>
+  </div>
+</footer>
 <script>
 (function () {
   "use strict";
@@ -1463,7 +1759,23 @@
       processDaysFour: "Day 6-7",
       processStepFourTitle: "Build and launch",
       processStepFourBody: "Coded from scratch, tested on a phone, live on your domain.",
-      processAlt: "Image illustrating the website building process"
+      processAlt: "Image illustrating the website building process",
+      contactEyebrow: "CONTACT",
+      contactTitle: "Tell me about the business.",
+      contactIntro: "One call, no deck, no pressure. Tell me what the business does and who it needs to reach, and I will tell you honestly whether a new site is the answer.",
+      contactBased: "Based in Brazil, working in English and Portuguese.",
+      contactAlt: "Photo of Wellyson Seixas",
+      footerTagline: "Done-for-you websites, built from scratch.",
+      footerExplore: "Explore",
+      footerServices: "Services",
+      footerLanding: "Landing pages",
+      footerFullSite: "Full site design and build",
+      footerCopyLine: "Copy in English and Portuguese",
+      footerPrivacy: "Privacy",
+      footerTerms: "Terms",
+      footerAccessibility: "Accessibility",
+      footerBackTop: "Back to top",
+      footerCopyright: "© 2026 Wellyson Seixas"
     },
     pt: {
       title: "Wellyson Seixas — Sites feitos para você",
@@ -1531,7 +1843,23 @@
       processDaysFour: "Day 6-7",
       processStepFourTitle: "Construção e lançamento",
       processStepFourBody: "Código feito do zero, testado no celular, publicado no seu domínio.",
-      processAlt: "Imagem que ilustra o processo de criação de sites"
+      processAlt: "Imagem que ilustra o processo de criação de sites",
+      contactEyebrow: "CONTATO",
+      contactTitle: "Conte-me sobre o seu negócio.",
+      contactIntro: "Uma conversa, sem slides, sem pressão. Conte o que o negócio faz e para quem ele precisa chegar, e direi com sinceridade se um site novo é a resposta.",
+      contactBased: "Baseado no Brasil, trabalhando em inglês e português.",
+      contactAlt: "Foto de Wellyson Seixas",
+      footerTagline: "Sites feitos para você, criados do zero.",
+      footerExplore: "Explorar",
+      footerServices: "Serviços",
+      footerLanding: "Landing pages",
+      footerFullSite: "Design e construção de sites completos",
+      footerCopyLine: "Texto em inglês e português",
+      footerPrivacy: "Privacidade",
+      footerTerms: "Termos",
+      footerAccessibility: "Acessibilidade",
+      footerBackTop: "Voltar ao topo",
+      footerCopyright: "© 2026 Wellyson Seixas"
     }
   };
 
@@ -1994,6 +2322,61 @@
   } else {
     revealProcessTitle();
     revealProcessSteps();
+  }
+
+  /* ---------- Contact heading/buttons + footer reveal (once, in view) ---------- */
+  var contactTitleEl = document.getElementById("contactTitle");
+  var contactActionsEl = document.getElementById("contactActions");
+  var siteFooterEl = document.getElementById("siteFooter");
+
+  function revealContactTitle() {
+    if (contactTitleEl) { contactTitleEl.classList.add("is-inview"); }
+  }
+  function revealContactActions() {
+    if (contactActionsEl) { contactActionsEl.classList.add("is-inview"); }
+  }
+  function revealFooter() {
+    if (siteFooterEl) { siteFooterEl.classList.add("is-inview"); }
+  }
+
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    if (contactTitleEl) {
+      var contactTitleObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            revealContactTitle();
+            contactTitleObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      contactTitleObserver.observe(contactTitleEl);
+    }
+    if (contactActionsEl) {
+      var contactActionsObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            revealContactActions();
+            contactActionsObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      contactActionsObserver.observe(contactActionsEl);
+    }
+    if (siteFooterEl) {
+      var footerObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            revealFooter();
+            footerObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      footerObserver.observe(siteFooterEl);
+    }
+  } else {
+    revealContactTitle();
+    revealContactActions();
+    revealFooter();
   }
 
   /* ---------- Init ---------- */
