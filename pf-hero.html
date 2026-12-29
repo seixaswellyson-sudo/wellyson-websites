@@ -121,10 +121,26 @@ h1,h2,h3,p,figure{margin:0}
   background:radial-gradient(closest-side,rgba(227,6,19,.4) 0%,rgba(227,6,19,.36) 36%,rgba(227,6,19,.2) 62%,rgba(227,6,19,0) 86%);
   filter:blur(90px);
 }
+/* hero portrait: the real photo on the right, feathered into the page, above the headline so the type passes behind him */
+.hero__portrait{position:absolute;z-index:2;top:clamp(94px,11vh,126px);right:clamp(120px,27%,420px);height:clamp(420px,64vh,640px);aspect-ratio:290/412;pointer-events:none;user-select:none}
+.hero__portrait::before{content:"";position:absolute;inset:-8% -10%;z-index:-1;pointer-events:none;opacity:.8;
+  background:radial-gradient(50% 46% at 50% 34%,rgba(227,6,19,.42) 0%,rgba(227,6,19,.18) 46%,rgba(227,6,19,0) 76%);filter:blur(18px)}
+.hero__portrait img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 12%;
+  filter:grayscale(1) contrast(1.06) brightness(.97);
+  -webkit-mask-image:radial-gradient(72% 58% at 50% 33%,#000 0%,#000 42%,rgba(0,0,0,.86) 60%,rgba(0,0,0,.46) 80%,rgba(0,0,0,0) 100%),
+    linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 15%,#000 85%,rgba(0,0,0,0) 100%),
+    linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.3) 90%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(72% 58% at 50% 33%,#000 0%,#000 42%,rgba(0,0,0,.86) 60%,rgba(0,0,0,.46) 80%,rgba(0,0,0,0) 100%),
+    linear-gradient(90deg,rgba(0,0,0,0) 0%,#000 15%,#000 85%,rgba(0,0,0,0) 100%),
+    linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.3) 90%,rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.hero__portrait.fade{transform:translateY(14px);transition:opacity 1.4s var(--ease) var(--d,0s),transform 1.4s var(--ease) var(--d,0s)}
 .hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:clamp(24px,3vw,56px);
   width:100%;max-width:var(--max);margin:0 auto;min-height:100vh;min-height:100svh;
   padding:clamp(112px,11.5vh,150px) var(--pad) clamp(34px,5vh,58px)}
 .hero__copy{min-width:0}
+.hero__eyebrow,.hero__sub,.hero__cta,.hero__cue{position:relative;z-index:3}
 .hero__eyebrow{font-family:var(--script);font-size:clamp(24px,2.3vw,36px);line-height:1.1;color:var(--red);font-weight:400;
   text-shadow:0 0 22px rgba(227,6,19,.6),0 0 60px rgba(227,6,19,.3);margin-bottom:clamp(8px,1vw,18px);padding-left:.12em}
 .hero__title{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--cream);
@@ -178,7 +194,7 @@ html[lang="pt-BR"] .lang-en{display:none !important}
 @keyframes cueRun{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
 
 /* hero screenshot cards: tilted, layered, each lit by a red underglow */
-.hero__cards{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-width:0;padding-bottom:4px}
+.hero__cards{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-width:0;padding-bottom:4px}
 .shot{--rot:-3.2deg;position:relative;display:block;border-radius:12px;background:var(--ink-2);border:1px solid rgba(244,234,225,.14);overflow:hidden;
   box-shadow:0 24px 80px rgba(227,6,19,.38),0 2px 0 rgba(244,234,225,.06) inset;
   opacity:0;transform:rotate(var(--rot)) translateY(30px);
@@ -315,6 +331,18 @@ section[id]{scroll-margin-top:56px}
 .contact::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(120px,11vw,170px);z-index:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(11,7,8,0) 0%,rgba(11,7,8,.55) 48%,var(--ink) 100%)}
 
+/* offer: free sample site — the last push before the footer, full-width, dark with a red underglow rising from below */
+.offer{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);text-align:center;
+  padding:clamp(100px,13vw,210px) var(--pad) clamp(104px,14vw,220px)}
+.offer::before{content:"";position:absolute;left:50%;bottom:-36%;width:min(1180px,128vw);aspect-ratio:1.7;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(227,6,19,.38) 0%,rgba(227,6,19,.2) 42%,rgba(227,6,19,.06) 70%,rgba(227,6,19,0) 100%);filter:blur(26px)}
+.offer__title{max-width:22ch;margin:0 auto;font-size:clamp(34px,5vw,80px);line-height:.96}
+.offer__lead{max-width:36rem;margin:clamp(20px,2.4vw,30px) auto 0;font-size:clamp(15.5px,1.25vw,19px);line-height:1.62;color:var(--cream-70)}
+.offer__cta{display:flex;justify-content:center;margin-top:clamp(30px,3.6vw,46px)}
+@media (max-width:400px){
+  .offer__cta .btn{max-width:100%;white-space:normal;line-height:1.22;padding:12px 20px;text-align:center}
+}
+
 /* film — the intro video sits under the hero on a dark card (#120C0D), 24px radius, thin red underglow, label above */
 .film{position:relative;z-index:1;background:var(--ink);padding:clamp(40px,5vw,68px) 0 clamp(12px,1.4vw,20px)}
 .film__inner{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
@@ -371,7 +399,13 @@ section[id]{scroll-margin-top:56px}
 .foot__mark{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--cream)}
 .foot__mark i{font-style:normal;color:var(--red);text-shadow:0 0 14px rgba(227,6,19,.8)}
 
+@media (min-width:901px){
+  .hero__cards{transform:scale(.9);transform-origin:100% 100%}
+}
 /* ---------- tablet & phone: the same page, tighter, hero stays one clear column ---------- */
+@media (max-width:900px){
+  .hero__portrait{display:none}
+}
 @media (max-width:1100px) and (min-width:901px){
   .hero__title{font-size:clamp(48px,5.5vw,70px)}
   .shot:nth-child(1){width:74%}
@@ -514,6 +548,9 @@ section[id]{scroll-margin-top:56px}
     <div class="halo" aria-hidden="true"></div>
 
     <div class="hero__inner">
+      <div class="hero__portrait fade" aria-hidden="true" style="--d:.45s">
+        <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-photo.webp" width="290" height="412" alt="" decoding="async" fetchpriority="high" draggable="false">
+      </div>
       <div class="hero__copy">
         <p class="hero__eyebrow fade" style="--d:.05s" data-i18n="hero.eyebrow">Done-for-you websites.</p>
         <h1 class="hero__title" id="hero-title">
@@ -535,8 +572,8 @@ section[id]{scroll-margin-top:56px}
         </h1>
         <p class="hero__sub fade" style="--d:.4s" data-i18n="hero.sub">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</p>
         <div class="hero__cta fade" style="--d:.5s">
-          <a class="btn btn--primary" href="https://wa.me/5547992130613?text=Oi+Wellyson%2C+quero+um+site" target="_blank" rel="noopener"><span data-i18n="cta.whatsapp">Chamar no WhatsApp</span><i aria-hidden="true"></i></a>
-          <a class="btn btn--ghost" href="#work" data-i18n="cta.work">Ver trabalhos</a>
+          <a class="btn btn--primary" data-wa-offer href="https://wa.me/5547992130613?text=Hi%20Wellyson%2C%20I%20want%20a%20free%20sample%20site%20for%20my%20business.%20My%20business%20is%3A%20" target="_blank" rel="noopener"><span data-i18n="cta.sample">Get a free sample site</span><i aria-hidden="true"></i></a>
+          <a class="btn btn--ghost" href="#work" data-i18n="cta.work">See the work</a>
         </div>
         <p class="hero__cue fade" style="--d:.62s" aria-hidden="true"><i></i><span data-i18n="hero.cue">Role para explorar</span></p>
       </div>
@@ -933,6 +970,15 @@ section[id]{scroll-margin-top:56px}
       </div>
     </div>
   </section>
+
+  <!-- ============ OFFER: FREE SAMPLE SITE ============ -->
+  <section class="offer" id="offer" aria-labelledby="offer-title">
+    <h2 class="display offer__title fade" id="offer-title" data-i18n="offer.h">Want to see your business as a website before you pay?</h2>
+    <p class="offer__lead fade" style="--d:.08s" data-i18n="offer.p">A first version of your site, made before you pay anything. If you like it, we go live.</p>
+    <div class="offer__cta fade" style="--d:.16s">
+      <a class="btn btn--primary" data-wa-offer href="https://wa.me/5547992130613?text=Hi%20Wellyson%2C%20I%20want%20a%20free%20sample%20site%20for%20my%20business.%20My%20business%20is%3A%20" target="_blank" rel="noopener"><span data-i18n="cta.sample">Get a free sample site</span><i aria-hidden="true"></i></a>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -1042,6 +1088,10 @@ section[id]{scroll-margin-top:56px}
       'contact.k': 'Contact',
       'contact.lead': 'Message me on WhatsApp and tell me what you need. Same-day reply.',
       'cta.book': 'Book a conversation',
+      'cta.sample': 'Get a free sample site',
+      'offer.msg': 'Hi Wellyson, I want a free sample site for my business. My business is: ',
+      'offer.h': 'Want to see your business as a website before you pay?',
+      'offer.p': 'A first version of your site, made before you pay anything. If you like it, we go live.',
       'wa.aria': 'Message Wellyson on WhatsApp',
       'foot.nav': 'Navigation', 'foot.social': 'Social', 'foot.portfolio': 'Portfolio', 'foot.contact': 'Contact',
       'foot.reply': 'Same-day reply', 'foot.base': 'Base', 'foot.br': 'Brazil', 'foot.remote': 'Remote service',
@@ -1108,6 +1158,10 @@ section[id]{scroll-margin-top:56px}
       'contact.k': 'Contato',
       'contact.lead': 'Me chama no WhatsApp e conta o que você precisa. Resposta no mesmo dia.',
       'cta.book': 'Agendar uma conversa',
+      'cta.sample': 'Receba um site de amostra grátis',
+      'offer.msg': 'Oi Wellyson, quero um site de amostra grátis pro meu negócio. Meu negócio é: ',
+      'offer.h': 'Quer ver teu negócio como site antes de pagar?',
+      'offer.p': 'Uma primeira versão do teu site, feita antes de pagar nada. Se gostar, a gente coloca no ar.',
       'wa.aria': 'Chamar Wellyson no WhatsApp',
       'foot.nav': 'Navegação', 'foot.social': 'Redes', 'foot.portfolio': 'Portfólio', 'foot.contact': 'Contato',
       'foot.reply': 'Resposta no mesmo dia', 'foot.base': 'Base', 'foot.br': 'Brasil', 'foot.remote': 'Atendimento remoto',
@@ -1130,6 +1184,9 @@ section[id]{scroll-margin-top:56px}
     for (i = 0; i < list.length; i++) { k = list[i].getAttribute('data-i18n-aria'); if (d[k] != null) list[i].setAttribute('aria-label', d[k]); }
     list = document.querySelectorAll('[data-i18n-alt]');
     for (i = 0; i < list.length; i++) { k = list[i].getAttribute('data-i18n-alt'); if (d[k] != null) list[i].setAttribute('alt', d[k]); }
+    /* the free-sample CTA opens WhatsApp with a prefilled message in the current language */
+    list = document.querySelectorAll('[data-wa-offer]');
+    if (d['offer.msg']) for (i = 0; i < list.length; i++) list[i].setAttribute('href', 'https://wa.me/5547992130613?text=' + encodeURIComponent(d['offer.msg']));
     var meta = document.querySelector('meta[name="description"]'); if (meta && d['meta.desc']) meta.setAttribute('content', d['meta.desc']);
     var btns = document.querySelectorAll('.lang button');
     for (i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-lang') === lang ? 'true' : 'false');
@@ -1204,7 +1261,7 @@ section[id]{scroll-margin-top:56px}
   /* ---------- tiny nav: highlight the section in view ---------- */
   var navLinks = [].slice.call(document.querySelectorAll('.nav a'));
   var sections = [].slice.call(document.querySelectorAll('main section[id]'));
-  var sectionToNav = { index: 'index', film: 'index', about: 'about', facts: 'about', process: 'about', work: 'work', method: 'about', people: 'about', bio: 'about', contact: 'contact' };
+  var sectionToNav = { index: 'index', film: 'index', about: 'about', facts: 'about', process: 'about', work: 'work', method: 'about', people: 'about', bio: 'about', contact: 'contact', offer: 'contact' };
   function spy() {
     var y = (window.pageYOffset || doc.scrollTop) + window.innerHeight * 0.38;
     var cur = 'index';
