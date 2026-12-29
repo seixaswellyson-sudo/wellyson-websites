@@ -371,6 +371,51 @@ html.modal-open{overflow:hidden}
 }
 @keyframes sheetIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
+/* analytics consent bar: the remote consent script (analytics-consent-pf.js) injects .pf-cookie-box as a big card.
+   Here it becomes a slim bottom bar: full width, 52px tall, ink with a cream hairline, one 12px line on the left,
+   Allow / Decline / x on the right. It only shows once the hero is scrolled past (html.hero-past, set below),
+   stays under the floating WhatsApp button (z-index 40) and, on phones/tablets, keeps its buttons clear of that button. */
+html body .pf-cookie-box{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:35;width:100%;max-width:none;height:auto;
+  min-height:calc(52px + env(safe-area-inset-bottom, 0px));margin:0;
+  padding:0 max(16px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-left, 0px));
+  display:flex;align-items:center;gap:10px;box-sizing:border-box;
+  background:#0B0708;color:#F4EAE1;border:0;border-top:1px solid rgba(244,234,225,.12);border-radius:0;box-shadow:none;
+  font:400 12px/1.3 var(--sans);letter-spacing:.005em}
+html:not(.hero-past) body .pf-cookie-box{display:none}
+html body .pf-cookie-box > strong,
+html body .pf-cookie-box > p{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+html body .pf-cookie-box .pf-bar__text{flex:1 1 auto;min-width:0;font:400 12px/1.3 var(--sans);color:rgba(244,234,225,.82);letter-spacing:.005em}
+html body .pf-cookie-box .pf-cookie-actions{display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:0;margin:0}
+html body .pf-cookie-box .pf-cookie-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 9px;border:0;border-radius:999px;background:none;
+  color:#F4EAE1;font:500 12px/1 var(--sans);letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:color .25s var(--ease),background .25s var(--ease)}
+html body .pf-cookie-box .pf-cookie-actions .pf-bar__decline{color:rgba(244,234,225,.62)}
+html body .pf-cookie-box .pf-cookie-actions button:hover{color:#fff;background:rgba(244,234,225,.08)}
+html body .pf-cookie-box .pf-cookie-actions .pf-bar__close{position:relative;width:40px;padding:0;font-size:0;color:transparent;border-radius:50%}
+html body .pf-cookie-box .pf-cookie-actions .pf-bar__close::before,
+html body .pf-cookie-box .pf-cookie-actions .pf-bar__close::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;border-radius:2px;background:rgba(244,234,225,.72);transform:rotate(45deg);transition:background .25s var(--ease)}
+html body .pf-cookie-box .pf-cookie-actions .pf-bar__close::after{transform:rotate(-45deg)}
+html body .pf-cookie-box .pf-cookie-actions .pf-bar__close:hover{color:transparent;background:rgba(244,234,225,.08)}
+html body .pf-cookie-box .pf-cookie-actions .pf-bar__close:hover::before,
+html body .pf-cookie-box .pf-cookie-actions .pf-bar__close:hover::after{background:#fff}
+html body .pf-cookie-box .pf-cookie-actions button:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+/* the bar is fixed over the last 52px of the page: while it is actually on screen, give the page room to scroll clear of it */
+html.consent-on body{padding-bottom:calc(52px + env(safe-area-inset-bottom, 0px))}
+@media (max-width:900px){
+  /* phones/tablets: the WhatsApp button sits bottom-right (16px margin, 56px wide) - keep the bar's buttons left of it */
+  html body .pf-cookie-box{padding-right:calc(84px + env(safe-area-inset-right, 0px));gap:6px}
+  html body .pf-cookie-box .pf-cookie-actions button{padding:0 6px;font-size:11.5px}
+  html body .pf-cookie-box .pf-cookie-actions .pf-bar__close{width:34px}
+}
+@media (max-width:520px){
+  /* narrow: let the question take up to two lines inside the same 52px bar, and drop the "Optional analytics: " lead-in
+     (the full original wording stays in the DOM for screen readers) so the question itself is not cut off */
+  html body .pf-cookie-box .pf-bar__text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  html body .pf-cookie-box .pf-bar__lead{display:none}
+  html body .pf-cookie-box .pf-bar__ask::first-letter{text-transform:uppercase}
+  html body .pf-cookie-box .pf-cookie-actions button{padding:0 5px;font-size:11px}
+  html body .pf-cookie-box .pf-cookie-actions .pf-bar__close{width:30px}
+}
+
 /* film — the intro video sits under the hero on a dark card (#120C0D), 24px radius, thin red underglow, label above */
 .film{position:relative;z-index:1;background:var(--ink);padding:clamp(40px,5vw,68px) 0 clamp(12px,1.4vw,20px)}
 .film__inner{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
@@ -1431,6 +1476,84 @@ html.modal-open{overflow:hidden}
       document.body.appendChild(a); a.click(); a.remove();
       close();
     });
+  })();
+
+  /* ---------- analytics consent bar ----------
+     The remote consent script (analytics-consent-pf.js) still owns the choice, the copy and the footer
+     "Analytics preferences" button. Here we only present its .pf-cookie-box as a slim bottom bar and keep it
+     hidden until the hero has scrolled past, so it never sits over the hero copy. */
+  (function () {
+    var TEXT = {
+      en: ['Optional analytics: ', 'allow anonymous measurement?'],
+      pt: ['Análise opcional: ', 'permitir medição anônima?']
+    };
+    var heroEl = document.getElementById('index');
+    var box = null, lead = null, ask = null, past = null, raf = 0;
+
+    function paintLine() {
+      if (!lead) return;
+      var t = TEXT[String(doc.lang || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'];
+      lead.textContent = t[0];
+      ask.textContent = t[1];
+    }
+    function pastHero() { return !heroEl || heroEl.getBoundingClientRect().bottom <= 1; }
+    function sync() {
+      var p = pastHero();
+      if (p !== past) { past = p; doc.classList.toggle('hero-past', p); }
+      var on = !!(box && !box.hidden && p);
+      if (on !== doc.classList.contains('consent-on')) doc.classList.toggle('consent-on', on);
+    }
+    function measure() { raf = 0; sync(); }
+    function queue() { if (!raf) raf = requestAnimationFrame(measure); }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    window.addEventListener('load', queue);
+
+    function adopt(el) {
+      if (!el || el === box) return;
+      box = el;
+      var row = box.querySelector('.pf-cookie-actions');
+      var line = document.createElement('span');
+      line.className = 'pf-bar__text';
+      line.setAttribute('aria-hidden', 'true');
+      lead = document.createElement('span'); lead.className = 'pf-bar__lead';
+      ask = document.createElement('span'); ask.className = 'pf-bar__ask';
+      line.appendChild(lead); line.appendChild(ask);
+      if (row) {
+        var btns = row.querySelectorAll('button');
+        if (btns.length >= 2) {
+          btns[0].classList.add('pf-bar__decline');
+          btns[1].classList.add('pf-bar__allow');
+          row.insertBefore(btns[1], btns[0]);   /* Allow first, then Decline, then the x */
+        }
+        if (btns.length >= 3) btns[2].classList.add('pf-bar__close');
+        box.insertBefore(line, row);
+      } else {
+        box.appendChild(line);
+      }
+      paintLine();
+      new MutationObserver(sync).observe(box, { attributes: true, attributeFilter: ['hidden'] });
+      new MutationObserver(paintLine).observe(doc, { attributes: true, attributeFilter: ['lang'] });
+      sync();
+    }
+
+    var boxNow = document.querySelector('.pf-cookie-box');
+    if (boxNow) adopt(boxNow);
+    else {
+      var mo = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          for (var j = 0; j < muts[i].addedNodes.length; j++) {
+            var n = muts[i].addedNodes[j];
+            if (n.nodeType !== 1) continue;
+            if (n.classList && n.classList.contains('pf-cookie-box')) { adopt(n); mo.disconnect(); return; }
+            var nested = n.querySelector && n.querySelector('.pf-cookie-box');
+            if (nested) { adopt(nested); mo.disconnect(); return; }
+          }
+        }
+      });
+      mo.observe(document.body, { childList: true });
+    }
+    sync();
   })();
 
 })();
