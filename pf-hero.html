@@ -334,33 +334,98 @@
     background: var(--bg);
     display: flex;
     flex-direction: column;
+    isolation: isolate;
   }
-  .hero-media {
+  .hero-grid {
     position: absolute;
-    inset: 0;
+    inset: -24% -22%;
     z-index: 0;
+    pointer-events: none;
+    perspective: 1600px;
+    -webkit-mask-image: radial-gradient(120% 100% at 50% 50%, #000 30%, rgba(0,0,0,.55) 62%, transparent 100%);
+    mask-image: radial-gradient(120% 100% at 50% 50%, #000 30%, rgba(0,0,0,.55) 62%, transparent 100%);
   }
-  .hero-media img {
+  .hero-grid-plane {
+    width: 210%;
+    margin-left: -55%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(10px, 1.1vw, 18px);
+    transform-style: preserve-3d;
+    transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translateZ(0);
+    will-change: transform;
+    animation: heroGridDrift 60s linear infinite alternate;
+  }
+  .hero-grid-shift {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(10px, 1.1vw, 18px);
+    transform: translate3d(var(--gx, 0px), var(--gy, 0px), 0);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .hero-grid-card {
     display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(242, 236, 225, .14);
+    background: #14110f;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+  }
+  .hero-grid-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center center;
+    object-position: top center;
+    display: block;
+    opacity: .82;
+    filter: saturate(.9) contrast(.95);
   }
-  .hero-shade {
+  .hero-grid-card:nth-child(3n+2) { transform: translateY(28px); }
+  .hero-grid-card:nth-child(3n) { transform: translateY(-18px); }
+  @keyframes heroGridDrift {
+    from { transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translate3d(0, 0, 0); }
+    to { transform: rotateX(16deg) rotateY(-16deg) rotateZ(-3deg) translate3d(-3%, -4%, 0); }
+  }
+  .hero::after {
+    content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
-    background:
-      radial-gradient(ellipse 62% 48% at 50% 36%, rgba(10, 9, 8, 0.34), rgba(10, 9, 8, 0.66) 72%, rgba(10, 9, 8, 0.82) 100%),
-      radial-gradient(ellipse 42% 34% at 84% 68%, rgba(255, 166, 66, 0.1), transparent 70%),
-      linear-gradient(180deg, rgba(10, 9, 8, 0.78) 0%, rgba(10, 9, 8, 0.42) 30%, rgba(10, 9, 8, 0.5) 58%, rgba(10, 9, 8, 0.94) 100%);
+    background: radial-gradient(115% 85% at 50% 45%, rgba(10,9,8,.62) 0%, rgba(10,9,8,.88) 55%, var(--bg) 100%);
     pointer-events: none;
+  }
+  @media (max-width: 899px) {
+    .hero-grid { inset: -12% -60%; }
+    .hero-grid-plane, .hero-grid-shift {
+      width: 150%;
+      margin-left: -25%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hero-grid-plane {
+      transform: rotateX(12deg) rotateY(-10deg);
+      animation-duration: 75s;
+      animation-name: heroGridDriftMobile;
+    }
+    .hero::after {
+      background: radial-gradient(120% 90% at 50% 42%, rgba(10,9,8,.80) 0%, rgba(10,9,8,.94) 55%, var(--bg) 100%);
+    }
+    .hero-grid-card img { opacity: .8; }
+    @keyframes heroGridDriftMobile {
+      from { transform: rotateX(12deg) rotateY(-10deg) translate3d(0, 0, 0); }
+      to { transform: rotateX(12deg) rotateY(-10deg) translate3d(-3%, -4%, 0); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-grid-plane { animation: none; }
   }
 
   .hero-inner {
     position: relative;
-    z-index: 4;
+    z-index: 2;
     width: 100%;
     max-width: 1240px;
     margin: 0 auto;
@@ -372,8 +437,7 @@
     flex: 1;
     pointer-events: none;
   }
-  .hero-inner a,
-  .hero-inner .orbit-card { pointer-events: auto; }
+  .hero-inner a { pointer-events: auto; }
 
   /* Masked line reveals: eyebrow / h1 / sub, staggered 80ms */
   .reveal-mask {
@@ -489,99 +553,6 @@
   @keyframes cue-drift {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(4px); }
-  }
-
-  /* ================= Orbit (desktop) ================= */
-  .orbit {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0;
-    animation: orbit-in 900ms ease 500ms forwards;
-  }
-  @keyframes orbit-in { to { opacity: 1; } }
-
-  .orbit-card {
-    position: absolute;
-    left: 50%;
-    top: 40%;
-    transform: translate(-50%, -50%);
-    min-height: 44px;
-    padding: 10px 14px 11px;
-    border-radius: 14px;
-    border: 1px solid var(--cream-18);
-    background: rgba(10, 9, 8, 0.58);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
-    color: var(--cream);
-    cursor: pointer;
-    transition: border-color 0.3s ease, background-color 0.3s ease;
-    will-change: transform;
-  }
-  .orbit-card::before {
-    content: "";
-    display: block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--crimson);
-    margin-bottom: 5px;
-  }
-  .orbit-card:hover,
-  .orbit-card:focus-visible {
-    border-color: rgba(242, 236, 225, 0.55);
-    background: rgba(10, 9, 8, 0.78);
-  }
-  .orbit-card-name {
-    display: block;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-  .orbit-card-tag {
-    display: block;
-    margin-top: 2px;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.35;
-    color: var(--cream-65);
-    white-space: nowrap;
-  }
-  .orbit-card--1 { left: 11%; top: 33%; }
-  .orbit-card--2 { left: 72%; top: 13%; }
-  .orbit-card--3 { left: 78%; top: 52%; }
-
-  /* ================= Orbit strip (mobile) ================= */
-  .orbit-strip {
-    display: none;
-    width: 100%;
-    max-width: 100vw;
-    overflow: hidden;
-    margin: 0 0 24px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  }
-  .strip-track {
-    display: flex;
-    gap: 12px;
-    width: max-content;
-    padding: 2px 6px;
-    animation: strip-scroll 38s linear infinite;
-  }
-  .orbit-strip:hover .strip-track,
-  .orbit-strip:focus-within .strip-track { animation-play-state: paused; }
-  @keyframes strip-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  .strip-track .orbit-card {
-    position: static;
-    transform: none;
-    flex: none;
   }
 
   /* ================= Stats strip ================= */
@@ -1269,29 +1240,6 @@
     .header-actions { gap: 8px; }
     .header-book { padding: 0 16px; }
 
-    .orbit { display: none; }
-    .orbit-strip {
-      display: block;
-      padding-inline: 20px;
-      margin-inline: auto;
-      overflow: visible;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    .strip-track {
-      animation: none;
-      width: 100%;
-      justify-content: center;
-    }
-    .strip-track .orbit-card {
-      flex: 1 1 0;
-      min-width: 0;
-      padding: 10px 10px 11px;
-    }
-    .strip-track .orbit-card[aria-hidden="true"] { display: none; }
-    .orbit-strip .orbit-card-name,
-    .orbit-strip .orbit-card-tag { white-space: normal; }
-
     .hero-inner { padding: 100px 20px 20px; }
     .eyebrow { margin-bottom: 20px; }
     .hero-title {
@@ -1324,13 +1272,11 @@
     }
     .reveal-inner,
     .hero-actions,
-    .scroll-cue-wrap,
-    .orbit {
+    .scroll-cue-wrap {
       opacity: 1 !important;
       transform: none !important;
     }
     .hero-actions { transform: none !important; }
-    .strip-track { animation: none !important; }
     .scroll-cue .cue-arrow { animation: none !important; }
     .mobile-menu-link { opacity: 1; transform: none; }
     .work-card,
@@ -1405,25 +1351,31 @@
 
 <main>
   <section class="hero" id="hero" aria-label="Wellyson Seixas">
-    <picture class="hero-media">
-      <source media="(max-width: 899px)" srcset="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-hero-portrait.webp">
-      <img src="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-hero-landscape.webp" alt="" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="hero-shade" aria-hidden="true"></div>
-
-    <div class="orbit" id="orbit" aria-label="Selected work">
-      <article class="orbit-card orbit-card--1" data-orbit-card tabindex="0">
-        <span class="orbit-card-name">English Together</span>
-        <span class="orbit-card-tag" data-i18n="tagOnline">online course</span>
-      </article>
-      <article class="orbit-card orbit-card--2" data-orbit-card tabindex="0">
-        <span class="orbit-card-name">Skilled FX</span>
-        <span class="orbit-card-tag" data-i18n="tagTrading">trading course</span>
-      </article>
-      <article class="orbit-card orbit-card--3" data-orbit-card tabindex="0">
-        <span class="orbit-card-name">Thais Teles</span>
-        <span class="orbit-card-tag" data-i18n="tagNail">nail course</span>
-      </article>
+    <div class="hero-grid" aria-hidden="true">
+      <div class="hero-grid-plane" id="heroGridPlane">
+        <div class="hero-grid-shift">
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-thais-teles.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-aria-odontologia.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-mannequin-cafe.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-trocha.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-english-together.webp" alt="" loading="eager" decoding="async"></span>
+          <span class="hero-grid-card"><img src="https://seixaswellyson-sudo.github.io/wellyson-websites/demo-skilledfx.webp" alt="" loading="eager" decoding="async"></span>
+        </div>
+      </div>
     </div>
 
     <div class="hero-inner">
@@ -1432,35 +1384,6 @@
       <h1 class="hero-title reveal-mask" id="heroTitle"><span class="reveal-inner" id="heroTitleText" data-i18n="heroTitle">I build websites that turn visitors into leads.</span></h1>
 
       <p class="hero-sub reveal-mask"><span class="reveal-inner" data-i18n="heroSub">Design, copy and launch, done for you. Your site live in 7 days, built from scratch, no templates.</span></p>
-
-      <div class="orbit-strip" aria-label="Selected work">
-        <div class="strip-track">
-          <article class="orbit-card">
-            <span class="orbit-card-name">English Together</span>
-            <span class="orbit-card-tag" data-i18n="tagOnline">online course</span>
-          </article>
-          <article class="orbit-card">
-            <span class="orbit-card-name">Skilled FX</span>
-            <span class="orbit-card-tag" data-i18n="tagTrading">trading course</span>
-          </article>
-          <article class="orbit-card">
-            <span class="orbit-card-name">Thais Teles</span>
-            <span class="orbit-card-tag" data-i18n="tagNail">nail course</span>
-          </article>
-          <article class="orbit-card" aria-hidden="true">
-            <span class="orbit-card-name">English Together</span>
-            <span class="orbit-card-tag" data-i18n="tagOnline">online course</span>
-          </article>
-          <article class="orbit-card" aria-hidden="true">
-            <span class="orbit-card-name">Skilled FX</span>
-            <span class="orbit-card-tag" data-i18n="tagTrading">trading course</span>
-          </article>
-          <article class="orbit-card" aria-hidden="true">
-            <span class="orbit-card-name">Thais Teles</span>
-            <span class="orbit-card-tag" data-i18n="tagNail">nail course</span>
-          </article>
-        </div>
-      </div>
 
       <div class="hero-actions">
         <a class="btn btn-cream" href="https://seixaswellyson-sudo.github.io/agenda-wellyson/" target="_blank" rel="noopener" data-i18n="bookCall">Book a call</a>
@@ -2044,122 +1967,81 @@
     }
   });
 
-  /* ---------- Orbit: cards circle the headline, kept upright ---------- */
-  var orbit = document.getElementById("orbit");
-  var headline = document.getElementById("heroTitle");
-  var hero = document.getElementById("hero");
-  var orbitCards = orbit ? Array.prototype.slice.call(orbit.querySelectorAll("[data-orbit-card]")) : [];
-  var LAP_MS = 50000; /* 50 seconds per lap */
-  var orbitPaused = false;
-  var orbitAngle = Math.PI * 0.95; /* first card starts at the left of the headline */
-  var lastTime = null;
+  /* ---------- Hero grid: pointer parallax (transform only) ---------- */
+  var heroGridPlane = document.getElementById("heroGridPlane");
+  var heroGridReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var heroGridCoarsePointer = window.matchMedia("(pointer: coarse)");
+  var heroGridTargetX = 0;
+  var heroGridTargetY = 0;
+  var heroGridX = 0;
+  var heroGridY = 0;
+  var heroGridRafId = null;
+  var heroGridViewportW = window.innerWidth || 1;
+  var heroGridViewportH = window.innerHeight || 1;
 
-  function positionOrbitCards() {
-    if (!orbit || !headline || !hero || !orbitCards.length) { return; }
-    if (window.getComputedStyle(orbit).display === "none") { return; }
-    var heroRect = hero.getBoundingClientRect();
-    var headRect = headline.getBoundingClientRect();
-    var cx = headRect.left - heroRect.left + headRect.width / 2;
-    var cy = headRect.top - heroRect.top + headRect.height / 2;
-
-    var maxHalfW = 0;
-    var maxHalfH = 0;
-    orbitCards.forEach(function (card) {
-      maxHalfW = Math.max(maxHalfW, card.offsetWidth / 2);
-      maxHalfH = Math.max(maxHalfH, card.offsetHeight / 2);
-    });
-    if (!maxHalfW) { return; }
-
-    /* Ellipse radii, pulled in close around the headline. */
-    var rxNeeded = headRect.width / 2 + maxHalfW + 26;
-    var rxMax = heroRect.width / 2 - maxHalfW - 10;
-    var rx = Math.max(120, Math.min(rxNeeded, rxMax));
-    var ry = headRect.height / 2 + maxHalfH + 32;
-
-    /* Text blocks a card must never sit on: eyebrow, headline, sub, buttons. */
-    var protectedRects = [".eyebrow", ".hero-sub", ".hero-actions"].reduce(function (acc, sel) {
-      var el = hero.querySelector(sel);
-      if (el) {
-        var r = el.getBoundingClientRect();
-        acc.push({ l: r.left - heroRect.left, t: r.top - heroRect.top, r: r.right - heroRect.left, b: r.bottom - heroRect.top });
-      }
-      return acc;
-    }, [{ l: headRect.left - heroRect.left, t: headRect.top - heroRect.top, r: headRect.right - heroRect.left, b: headRect.bottom - heroRect.top }]);
-
-    orbitCards.forEach(function (card, i) {
-      var a = orbitAngle + i * (Math.PI * 2 / orbitCards.length);
-      var x = cx + rx * Math.cos(a);
-      var y = cy + ry * Math.sin(a);
-      var halfW = card.offsetWidth / 2;
-      var halfH = card.offsetHeight / 2;
-      /* Push the card out of any text block it would overlap, along the
-         shortest exit, then keep it inside the hero. */
-      for (var iter = 0; iter < 4; iter++) {
-        var moved = false;
-        protectedRects.forEach(function (rc) {
-          var pushLeft = (x + halfW) - rc.l;
-          var pushRight = rc.r - (x - halfW);
-          var pushUp = (y + halfH) - rc.t;
-          var pushDown = rc.b - (y - halfH);
-          if (pushLeft > 0 && pushRight > 0 && pushUp > 0 && pushDown > 0) {
-            moved = true;
-            var min = Math.min(pushLeft, pushRight, pushUp, pushDown);
-            if (min === pushLeft) { x -= pushLeft + 6; }
-            else if (min === pushRight) { x += pushRight + 6; }
-            else if (min === pushUp) { y -= pushUp + 6; }
-            else { y += pushDown + 6; }
-          }
-        });
-        if (!moved) { break; }
-      }
-      x = Math.max(halfW + 10, Math.min(heroRect.width - halfW - 10, x));
-      y = Math.max(halfH + 10, Math.min(heroRect.height - halfH - 10, y));
-      card.style.left = "0px";
-      card.style.top = "0px";
-      /* translate only — no rotation, so every card stays upright */
-      card.style.transform = "translate(-50%, -50%) translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px)";
-    });
+  function heroGridIsDisabled() {
+    return heroGridReducedMotion.matches || heroGridCoarsePointer.matches;
   }
-
-  function orbitFrame(timestamp) {
-    if (lastTime === null) { lastTime = timestamp; }
-    var delta = timestamp - lastTime;
-    lastTime = timestamp;
-    if (!orbitPaused && !reducedMotion.matches) {
-      orbitAngle += (delta / LAP_MS) * Math.PI * 2;
+  function heroGridFrame() {
+    heroGridX += (heroGridTargetX - heroGridX) * 0.06;
+    heroGridY += (heroGridTargetY - heroGridY) * 0.06;
+    if (Math.abs(heroGridTargetX - heroGridX) < 0.05) { heroGridX = heroGridTargetX; }
+    if (Math.abs(heroGridTargetY - heroGridY) < 0.05) { heroGridY = heroGridTargetY; }
+    if (heroGridPlane) {
+      heroGridPlane.style.setProperty("--gx", heroGridX.toFixed(2) + "px");
+      heroGridPlane.style.setProperty("--gy", heroGridY.toFixed(2) + "px");
     }
-    positionOrbitCards();
-    if (!reducedMotion.matches) {
-      window.requestAnimationFrame(orbitFrame);
+    if (heroGridX !== heroGridTargetX || heroGridY !== heroGridTargetY) {
+      heroGridRafId = window.requestAnimationFrame(heroGridFrame);
+    } else {
+      heroGridRafId = null;
     }
   }
-
-  orbitCards.forEach(function (card) {
-    card.addEventListener("pointerenter", function () { orbitPaused = true; });
-    card.addEventListener("pointerleave", function () { orbitPaused = false; });
-    card.addEventListener("focusin", function () { orbitPaused = true; });
-    card.addEventListener("focusout", function () { orbitPaused = false; });
-  });
-
-  function startOrbit() {
-    lastTime = null;
-    positionOrbitCards();
-    if (!reducedMotion.matches) {
-      window.requestAnimationFrame(orbitFrame);
+  function queueHeroGridFrame() {
+    if (heroGridRafId === null && !heroGridIsDisabled()) {
+      heroGridRafId = window.requestAnimationFrame(heroGridFrame);
     }
   }
-  if (typeof reducedMotion.addEventListener === "function") {
-    reducedMotion.addEventListener("change", function () {
-      lastTime = null;
-      positionOrbitCards();
-      if (!reducedMotion.matches) { window.requestAnimationFrame(orbitFrame); }
-    });
+  function stopHeroGrid() {
+    heroGridTargetX = 0;
+    heroGridTargetY = 0;
+    heroGridX = 0;
+    heroGridY = 0;
+    if (heroGridRafId !== null) {
+      window.cancelAnimationFrame(heroGridRafId);
+      heroGridRafId = null;
+    }
+    if (heroGridPlane) {
+      heroGridPlane.style.setProperty("--gx", "0px");
+      heroGridPlane.style.setProperty("--gy", "0px");
+    }
   }
-  window.addEventListener("resize", positionOrbitCards);
-  window.addEventListener("load", function () { positionOrbitCards(); moveHighlightToActive(); });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(positionOrbitCards);
+  if (heroGridPlane) {
+    window.addEventListener("pointermove", function (event) {
+      if (heroGridIsDisabled()) { return; }
+      var nx = (event.clientX / heroGridViewportW) - 0.5;
+      var ny = (event.clientY / heroGridViewportH) - 0.5;
+      heroGridTargetX = Math.max(-16, Math.min(16, nx * 2 * 16));
+      heroGridTargetY = Math.max(-10, Math.min(10, ny * 2 * 10));
+      queueHeroGridFrame();
+    }, { passive: true });
+    window.addEventListener("resize", function () {
+      heroGridViewportW = window.innerWidth || 1;
+      heroGridViewportH = window.innerHeight || 1;
+    }, { passive: true });
+    if (typeof heroGridReducedMotion.addEventListener === "function") {
+      heroGridReducedMotion.addEventListener("change", function () {
+        if (heroGridIsDisabled()) { stopHeroGrid(); }
+      });
+    }
+    if (typeof heroGridCoarsePointer.addEventListener === "function") {
+      heroGridCoarsePointer.addEventListener("change", function () {
+        if (heroGridIsDisabled()) { stopHeroGrid(); }
+      });
+    }
+    if (heroGridIsDisabled()) { stopHeroGrid(); }
   }
+
 
   /* ---------- Stats count-up + work reveals (once, in view) ---------- */
   var statsSection = document.getElementById("stats");
@@ -2413,7 +2295,6 @@
   /* ---------- Init ---------- */
   applyLanguage(currentLang);
   setActiveLink(navLinks[0]);
-  startOrbit();
 })();
 </script>
 </body>
