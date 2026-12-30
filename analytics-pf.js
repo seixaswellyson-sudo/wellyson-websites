@@ -96,12 +96,12 @@
     if (el.closest('.pf-cookie-box,.pf-cookie-pref,#consent')) return '';
     var where = anchorGroup(el);
     if (el.tagName === 'BUTTON') {
-      if (el.type === 'submit') return 'formulario:enviar';
+      if (el.type === 'submit') return 'form:enviar';
       if (el.classList.contains('menu-btn')) return 'menu:abrir';
       var lang = el.getAttribute('data-lang');
       if (lang) return 'idioma:' + lang;
       if (el.id === 'snd') return 'video:som';
-      return 'botao:' + (el.id || String(el.className).split(' ')[0] || 'sem-nome') + ':' + where;
+      return 'botao:' + (el.id || String(el.className).split(' ')[0] || 'sem-nome');
     }
     var href = el.getAttribute('href') || '';
     if (href.charAt(0) === '#') {
@@ -118,8 +118,8 @@
       if (demo && HOSTS[demo[1]]) return HOSTS[demo[1]];
       var single = /^\/([a-z0-9-]+)\/$/.exec(u.pathname);
       if (single && HOSTS[single[1]]) return HOSTS[single[1]];
-      if (u.hostname === location.hostname && u.pathname === '/wellyson-websites/') return 'portfolio:versao-antiga';
-      if (u.hostname === 'github.com') return 'perfil:github';
+      if (u.hostname === location.hostname && u.pathname === '/wellyson-websites/') return 'link:portfolio-antigo';
+      if (u.hostname === 'github.com') return 'link:github';
       return 'link:' + u.hostname;
     } catch (ignore) {}
     return '';
