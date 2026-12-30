@@ -1,6 +1,0 @@
-{
-  "routes": [
-    { "src": "/", "dest": "/pf-showcase.html" },
-    { "handle": "filesystem" }
-  ]
-}
