@@ -451,18 +451,18 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
       <div class="reel">
         <div class="reel__track">
                     <div class="reel__group">
-            <div class="reel__card"><video src="site-nbe.mp4?v=14" poster="poster-nbe.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-clm.mp4?v=14" poster="poster-clm.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-kay9.mp4?v=14" poster="poster-kay9.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-milano.mp4?v=14" poster="poster-milano.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-bxkedby.mp4?v=14" poster="poster-bxkedby.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-nbe.mp4?v=14" poster="poster-nbe.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-clm.mp4?v=14" poster="poster-clm.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-kay9.mp4?v=14" poster="poster-kay9.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-milano.mp4?v=14" poster="poster-milano.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-bxkedby.mp4?v=14" poster="poster-bxkedby.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
           </div>
                     <div class="reel__group" aria-hidden="true">
-            <div class="reel__card"><video src="site-nbe.mp4?v=14" poster="poster-nbe.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-clm.mp4?v=14" poster="poster-clm.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-kay9.mp4?v=14" poster="poster-kay9.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-milano.mp4?v=14" poster="poster-milano.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
-            <div class="reel__card"><video src="site-bxkedby.mp4?v=14" poster="poster-bxkedby.webp?v=14" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-nbe.mp4?v=14" poster="poster-nbe.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-clm.mp4?v=14" poster="poster-clm.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-kay9.mp4?v=14" poster="poster-kay9.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-milano.mp4?v=14" poster="poster-milano.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
+            <div class="reel__card"><video src="site-bxkedby.mp4?v=14" poster="poster-bxkedby.webp" width="1280" height="800" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></div>
           </div>
         </div>
       </div>
@@ -735,7 +735,7 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
 
   /* vídeos dos projetos (destaque + faixa): tocam sozinhos em velocidade natural,
      só enquanto estão na tela; com movimento reduzido ficam parados no primeiro quadro. */
-  var pvids = [].slice.call(document.querySelectorAll('.proj video'));
+  var pvids = [].slice.call(document.querySelectorAll('.proj video')).filter(function (v) { return !v.closest('.reel'); });
   if (pvids.length) {
     var SLOW = 1;
     var vSlow = function (v) { try { v.defaultPlaybackRate = SLOW; v.playbackRate = SLOW; } catch (e) {} };
@@ -999,5 +999,71 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
 <!-- analytics: consentimento primeiro, depois a medição (como estava na versão anterior) -->
 <script src="https://seixaswellyson-sudo.github.io/wellyson-websites/analytics-consent-pf.js" defer></script>
 <script src="https://seixaswellyson-sudo.github.io/wellyson-websites/analytics-pf.js" defer></script>
+<script>
+/* Faixa de projetos: cada card ja esta rodando antes de entrar na tela (nunca aparece congelado).
+   - quando a faixa chega perto da viewport, os cinco clipes sao precarregados;
+   - um card comeca a tocar ~3 s antes de aparecer: a folga vem da propria velocidade da faixa
+     (largura de um grupo / duracao da animacao) e, no celular, de pelo menos uma largura de tela;
+   - fora dessa folga o video pausa, para nao gastar bateria nem dados. */
+(function () {
+  var reel = document.querySelector('.reel');
+  if (!reel) return;
+  var vids = [].slice.call(reel.querySelectorAll('video'));
+  if (!vids.length) return;
+  var track = reel.querySelector('.reel__track');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var warmed = false;
+
+  function warm() {
+    if (warmed) return;
+    warmed = true;
+    vids.forEach(function (v) {
+      v.muted = true;
+      v.preload = 'auto';
+      try { v.load(); } catch (e) {}
+    });
+  }
+
+  function lead() {
+    var vw = reel.clientWidth || window.innerWidth;
+    var L = Math.max(420, vw);
+    if (track) {
+      var cs = getComputedStyle(track);
+      var dur = parseFloat(cs.animationDuration) || 0;
+      if (cs.animationName && cs.animationName !== 'none' && dur > 0) {
+        var speed = (track.scrollWidth / 2) / dur;   /* px por segundo */
+        L = Math.max(L, speed * 3);                  /* 3 segundos de folga */
+      }
+    }
+    return L;
+  }
+
+  var queued = false;
+  function tick() {
+    queued = false;
+    if (!reel.isConnected) return;
+    var box = reel.getBoundingClientRect();
+    var vh = window.innerHeight;
+    if (box.bottom > -vh && box.top < vh * 2) warm();
+    var inRange = box.bottom > -vh * 0.5 && box.top < vh * 1.5;
+    var L = lead();
+    vids.forEach(function (v) {
+      var r = v.getBoundingClientRect();
+      var near = inRange && r.right > box.left - L && r.left < box.right + L;
+      if (near) {
+        if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      } else if (!v.paused) {
+        try { v.pause(); } catch (e) {}
+      }
+    });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
+  if (reduce) { vids.forEach(function (v) { try { v.pause(); } catch (e) {} }); return; }
+  window.setInterval(queue, 150);
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  queue();
+})();
+</script>
 </body>
 </html>
