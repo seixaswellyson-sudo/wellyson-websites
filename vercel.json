@@ -1,8 +1,6 @@
 {
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/pf-showcase.html"
-    }
+  "routes": [
+    { "src": "/", "dest": "/pf-showcase.html" },
+    { "handle": "filesystem" }
   ]
 }
