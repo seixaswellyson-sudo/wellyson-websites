@@ -13,11 +13,11 @@
   var PAGES = [
     { host:/^seixaswellyson-sudo\.github\.io$/, path:'/wellyson-websites/pf-showcase.html', page:'/wellyson-websites/pf-showcase.html', sections:SEC_SHOWCASE },
     { host:/^seixaswellyson-sudo\.github\.io$/, path:'/wellyson-websites/pf-hero.html', page:'/wellyson-websites/pf-hero.html', sections:SEC_HERO },
-    { host:/(^|\.)vercel\.app$/, path:'/', page:'/wellyson-websites/pf-showcase.html', sections:SEC_SHOWCASE }
+    { host:/(^|\.)vercel\.app$/, path:null, page:'/wellyson-websites/pf-showcase.html', sections:SEC_SHOWCASE }
   ];
   var site = null, i;
   for (i = 0; i < PAGES.length; i++) {
-    if (PAGES[i].host.test(location.hostname) && PAGES[i].path === location.pathname) { site = PAGES[i]; break; }
+    if (PAGES[i].host.test(location.hostname) && (PAGES[i].path === null || PAGES[i].path === location.pathname)) { site = PAGES[i]; break; }
   }
   if (!site || !window.crypto || !crypto.getRandomValues || navigator.globalPrivacyControl ||
       navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
