@@ -1050,10 +1050,12 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
     var vh = window.innerHeight;
     if (box.bottom > -vh && box.top < vh * 2) warm();
     var inRange = box.bottom > -vh * 0.5 && box.top < vh * 1.5;
-    var L = lead();
+    /* so toca o que esta de fato na tela: no maximo ~4 cards por vez (10 videos ao mesmo tempo
+       travavam a decodificacao no celular) */
+    var L = Math.min(lead(), Math.max(120, window.innerWidth * 0.35));
     vids.forEach(function (v) {
       var r = v.getBoundingClientRect();
-      var near = inRange && r.right > box.left - L && r.left < box.right + L;
+      var near = inRange && r.right > -L && r.left < window.innerWidth + L;
       if (near) {
         if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       } else if (!v.paused) {
