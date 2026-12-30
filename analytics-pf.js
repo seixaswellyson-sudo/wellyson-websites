@@ -33,7 +33,7 @@
     var id = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (v) {
       return v.toString(16).padStart(2, '0');
     }).join('');
-    return TEST ? 'TEST-' + id.slice(0, 12) : id;
+    return TEST ? 'ffffffff' + id.slice(8) : id;
   }
   var page = null, seq, depth, travel, spans, active, stamp, stopped, seen, frame;
   function send(kind, metrics) {
