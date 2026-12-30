@@ -145,6 +145,7 @@ html.is-dark .top.is-stuck{background:rgba(10,10,12,.93)}
 .show__lead{position:relative;display:block;width:100%;aspect-ratio:16/10;max-height:min(76vh,780px);overflow:hidden;border-radius:22px;
   background:var(--surface);border:1px solid var(--line);box-shadow:var(--elev);text-decoration:none;color:inherit}
 .show__lead img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.show__lead picture{display:block;width:100%;height:100%}
 .show__lead:hover img{transform:scale(1.02)}
 .show__lead__cta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:9px;
   min-height:44px;padding:13px 22px;border-radius:999px;background:rgba(10,10,12,.74);border:1px solid rgba(255,255,255,.3);
@@ -443,7 +444,7 @@ aside.pf-cookie-box{position:static;left:auto;right:auto;top:auto;bottom:auto;z-
 
       <div class="show">
         <a class="show__lead fx fx-img" href="https://seixaswellyson-sudo.github.io/funeraria-noiva-do-mar/" target="_blank" rel="noopener" aria-label="Ver o site Funerária Noiva do Mar">
-          <img src="fun-hero.webp" width="1200" height="750" alt="Funerária Noiva do Mar — site desenhado por Wellyson" loading="eager" decoding="async">
+          <picture><source media="(max-width:640px)" srcset="fun-hero-m.webp?v=1"><img src="fun-hero.webp?v=2" width="1200" height="750" alt="Funerária Noiva do Mar — site desenhado por Wellyson" loading="eager" decoding="async"></picture>
           <span class="show__lead__cta">Clique para ver o site</span>
         </a>
       </div>
